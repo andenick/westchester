@@ -92,6 +92,9 @@ Output/*.zip
 *.pmtiles
 *.geojson
 
+# EXCEPTION: small reference geography committed for the public webmap
+!Technical/src/webmap/public/data/*.geojson
+
 # Deliverable packages with large shapefiles
 Output/Taylor_ArcGIS_Replication_Package_v1.0/
 

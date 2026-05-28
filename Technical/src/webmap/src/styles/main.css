@@ -7,7 +7,7 @@ body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Sego
 #sidebar { background: #F1F1EE; padding: 16px; overflow-y: auto; border-right: 1px solid #EAEAE3; }
 #sidebar:empty::before { content: "Click a segment for details"; color: #666; font-size: 14px; }
 #map { position: relative; }
-#legend { position: absolute; bottom: 16px; left: 336px; background: white; padding: 8px 12px; border: 1px solid #EAEAE3; border-radius: 6px; font-size: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+#legend { position: absolute; bottom: 16px; left: 336px; background: white; padding: 8px 12px; border: 1px solid #EAEAE3; border-radius: 6px; font-size: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); z-index: 2; }
 @media (max-width: 768px) { #app { grid-template-columns: 1fr; grid-template-rows: 1fr 240px; } #sidebar { grid-row: 2; border-right: none; border-top: 1px solid #EAEAE3; } #legend { left: 16px; } }
 
 /* Sidewalk segment popup attribute card (Task 1.4) */

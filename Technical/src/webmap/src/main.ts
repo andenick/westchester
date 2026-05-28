@@ -1,5 +1,6 @@
 import type maplibregl from 'maplibre-gl';
 import { initMap } from './map';
+import { addMunicipalityLayer } from './layers/municipalities';
 import { addSidewalkLayer } from './layers/sidewalks';
 import { initSidebar } from './ui/sidebar';
 import { initLegend } from './ui/legend';
@@ -8,6 +9,9 @@ import './styles/main.css';
 const map = initMap('map');
 
 map.on('load', () => {
+  // Order matters: municipality outlines render beneath sidewalks so the
+  // colour-coded coverage lines always sit on top of the context geography.
+  addMunicipalityLayer(map);
   addSidewalkLayer(map);
   initSidebar(map);
   initLegend();
