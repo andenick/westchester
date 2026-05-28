@@ -1,12 +1,14 @@
 import type maplibregl from 'maplibre-gl';
 import { initMap } from './map';
 import { addSidewalkLayer } from './layers/sidewalks';
+import { initSidebar } from './ui/sidebar';
 import './styles/main.css';
 
 const map = initMap('map');
 
 map.on('load', () => {
   addSidewalkLayer(map);
+  initSidebar(map);
 });
 
 // Expose the map instance in dev and test builds so Playwright can introspect

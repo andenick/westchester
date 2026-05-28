@@ -9,3 +9,13 @@ body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Sego
 #map { position: relative; }
 #legend { position: absolute; bottom: 16px; left: 336px; background: white; padding: 8px 12px; border: 1px solid #EAEAE3; border-radius: 6px; font-size: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
 @media (max-width: 768px) { #app { grid-template-columns: 1fr; grid-template-rows: 1fr 240px; } #sidebar { grid-row: 2; border-right: none; border-top: 1px solid #EAEAE3; } #legend { left: 16px; } }
+
+/* Sidewalk segment popup attribute card (Task 1.4) */
+.popup-attributes h3 { margin: 0 0 12px; font-size: 16px; font-weight: 700; color: #1A6B3E; }
+.popup-attributes dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 0 0 16px; font-size: 14px; }
+.popup-attributes dt { color: #666; font-weight: 600; }
+.popup-attributes dd { margin: 0; color: #222; font-variant-numeric: tabular-nums; }
+.popup-attributes .close-btn { background: #1A6B3E; color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+.popup-attributes .close-btn:hover { background: #155233; }
+.popup-attributes .close-btn:focus { outline: 2px solid #2C5F7F; outline-offset: 2px; }
+#sidebar.open { background: #FFFFFF; }
