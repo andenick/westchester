@@ -1,9 +1,17 @@
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: #FAFAF7; color: #222; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: #FAFAF7;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
 #topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid #EAEAE3; background: white; }
 #topbar h1 { margin: 0; font-size: 18px; font-weight: 700; color: #1A6B3E; }
 #topbar nav a { color: #2C5F7F; text-decoration: none; margin-left: 16px; font-size: 14px; }
-#app { display: grid; grid-template-columns: 320px 1fr; height: calc(100vh - 49px); }
+#app { display: grid; grid-template-columns: 320px 1fr; height: calc(100vh - 49px); flex: 0 0 auto; min-height: 0; }
 #sidebar { background: #F1F1EE; padding: 16px; overflow-y: auto; border-right: 1px solid #EAEAE3; }
 #map { position: relative; }
 #legend { position: absolute; bottom: 16px; left: 336px; background: white; padding: 8px 12px; border: 1px solid #EAEAE3; border-radius: 6px; font-size: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); z-index: 2; }
@@ -203,10 +211,53 @@ body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Sego
 
 .print-only { display: none; }
 
+/* Summary stats panel (Task 1.11) — mounted below #app, full-width */
+#stats-panel {
+  background: white;
+  border-top: 1px solid #EAEAE3;
+  padding: 16px 24px;
+  font-size: 14px;
+  color: #222;
+}
+.stats-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.stats-title { margin: 0; font-size: 16px; font-weight: 700; color: #1A6B3E; }
+.stats-title small { color: #666; font-weight: 400; font-size: 12px; margin-left: 8px; }
+.stats-toggle { background: transparent; border: 1px solid #DDD; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; color: #2C5F7F; font-family: inherit; }
+.stats-toggle:hover { background: #F1F1EE; }
+.stats-toggle:focus { outline: 2px solid #2C5F7F; outline-offset: 1px; }
+.stats-headline { list-style: none; margin: 0; padding: 0; display: flex; gap: 32px; flex-wrap: wrap; }
+.stats-headline li { display: flex; flex-direction: column; }
+.stats-num { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; color: #1A6B3E; line-height: 1.1; }
+.stats-label { font-size: 12px; color: #666; }
+.stats-body { margin-top: 16px; }
+.stats-body h4 { margin: 12px 0 6px; font-size: 13px; font-weight: 700; color: #155233; text-transform: uppercase; letter-spacing: 0.05em; }
+.stats-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.stats-bar-label { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 2px; }
+.stats-bar-pct { margin-left: auto; color: #666; font-variant-numeric: tabular-nums; }
+.stats-bar { background: #F1F1EE; height: 10px; border-radius: 2px; overflow: hidden; }
+.stats-bar-fill { height: 100%; border-radius: 2px; }
+.stats-bar-fill-none {
+  background-color: #D55E00;
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.55) 0, rgba(255,255,255,0.55) 2px, transparent 2px, transparent 5px);
+}
+.stats-bar-fill-one_side { background: #E69F00; }
+.stats-bar-fill-both_sides { background: #009E73; }
+.stats-bar-detail { font-size: 11px; color: #888; margin-top: 1px; }
+.stats-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+.stats-table th, .stats-table td { padding: 6px 10px; text-align: left; border-bottom: 1px solid #F1F1EE; }
+.stats-table th { background: #FAFAF7; color: #155233; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+.stats-table td:nth-child(2), .stats-table td:nth-child(3) { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 768px) {
+  #stats-panel { padding: 12px 16px; }
+  .stats-headline { gap: 16px; }
+  .stats-num { font-size: 20px; }
+}
+
 @media print {
   body { background: white; }
   #topbar, #sidebar, .map-search, .share-btn, .share-toast,
-  .maplibregl-ctrl-top-left, #sidebar-handle { display: none !important; }
+  .maplibregl-ctrl-top-left, #sidebar-handle, #stats-panel { display: none !important; }
   #app {
     display: block !important;
     height: auto !important;

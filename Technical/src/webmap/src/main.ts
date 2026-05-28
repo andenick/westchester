@@ -9,6 +9,7 @@ import { initFilters } from './ui/filters';
 import { initSearch } from './ui/search';
 import { initShare } from './ui/share';
 import { initMobileDrawer } from './ui/mobile-drawer';
+import { initStatsPanel } from './ui/stats';
 import { readHashIntoStore, bindHashSync } from './state/hash';
 import './styles/main.css';
 
@@ -40,6 +41,7 @@ map.on('load', () => {
   initLegend();
   initShare();
   initMobileDrawer();
+  void initStatsPanel();
 });
 
 // Expose the map instance in dev and test builds so Playwright can introspect
