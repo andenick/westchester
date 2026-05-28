@@ -87,6 +87,9 @@ Inputs/*.dbf
 Output/**/GEOSPATIAL_DATA/
 Output/**/INPUT_DATA/
 Output/*.zip
+
+# PMTiles archives (built artifacts, not source)
+*.pmtiles
 *.geojson
 
 # Deliverable packages with large shapefiles
