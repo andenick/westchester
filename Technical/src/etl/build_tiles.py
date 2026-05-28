@@ -59,8 +59,31 @@ def build_sidewalk_tiles(
         run(cmd, check=True)
 
 
+# --- v6 convenience entry point -------------------------------------------
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]  # Westchester/
+V6_SRC = PROJECT_ROOT / "Technical/data/processed/westchester_sidewalk_v6_enriched.geojson"
+V6_OUT = PROJECT_ROOT / "Technical/src/webmap/public/data/westchester-sidewalks-v6.pmtiles"
+
+
+def build_v6_tiles() -> None:
+    """Tile the municipality-enriched v6 GeoJSON to the public webmap data dir.
+
+    All segment properties (road_id, coverage_type, has_left, has_right,
+    n_sides_covered, source_tier, confidence, municipality, functional_class,
+    road_length_ft, ...) are preserved — tippecanoe keeps every property when no
+    ``--exclude`` is passed. Layer name is ``sidewalks`` so the frontend swap to
+    v6 is a one-line URL change.
+    """
+    build_sidewalk_tiles(V6_SRC, V6_OUT, min_zoom=9, max_zoom=15, layer_name="sidewalks")
+    print(f"Wrote {V6_OUT} ({V6_OUT.stat().st_size / 1_000_000:.1f} MB)")
+
+
 if __name__ == "__main__":
     import sys
-    src, out = Path(sys.argv[1]), Path(sys.argv[2])
-    build_sidewalk_tiles(src, out)
-    print(f"Wrote {out} ({out.stat().st_size / 1_000_000:.1f} MB)")
+    if len(sys.argv) == 2 and sys.argv[1] == "v6":
+        build_v6_tiles()
+    else:
+        src, out = Path(sys.argv[1]), Path(sys.argv[2])
+        build_sidewalk_tiles(src, out)
+        print(f"Wrote {out} ({out.stat().st_size / 1_000_000:.1f} MB)")
