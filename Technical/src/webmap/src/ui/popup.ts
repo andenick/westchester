@@ -42,7 +42,7 @@ export function renderPopup(props: Record<string, unknown>): string {
         <dt>Segment length</dt><dd>${lenFt(props.road_length_ft)}</dd>
         <dt>Source</dt><dd>${escapeHtml(source)}</dd>
       </dl>
-      <button class="close-btn" type="button" aria-label="Close" onclick="document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar').innerHTML='';">Close</button>
+      <button class="close-btn" type="button" aria-label="Close" onclick="(function(){const c=document.getElementById('sidebar-popup');if(c)c.innerHTML='';document.getElementById('sidebar')?.classList.remove('open');})()">Close</button>
     </div>
   `;
 }

@@ -4,6 +4,7 @@ import { addMunicipalityLayer } from './layers/municipalities';
 import { addSidewalkLayer } from './layers/sidewalks';
 import { initSidebar } from './ui/sidebar';
 import { initLegend } from './ui/legend';
+import { initLayerToggles } from './ui/layer-toggles';
 import './styles/main.css';
 
 const map = initMap('map');
@@ -13,7 +14,8 @@ map.on('load', () => {
   // colour-coded coverage lines always sit on top of the context geography.
   addMunicipalityLayer(map);
   addSidewalkLayer(map);
-  initSidebar(map);
+  initSidebar(map);       // creates #sidebar-popup container
+  initLayerToggles(map);  // prepends #layer-toggles panel above the popup
   initLegend();
 });
 

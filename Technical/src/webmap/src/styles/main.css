@@ -5,7 +5,6 @@ body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Sego
 #topbar nav a { color: #2C5F7F; text-decoration: none; margin-left: 16px; font-size: 14px; }
 #app { display: grid; grid-template-columns: 320px 1fr; height: calc(100vh - 49px); }
 #sidebar { background: #F1F1EE; padding: 16px; overflow-y: auto; border-right: 1px solid #EAEAE3; }
-#sidebar:empty::before { content: "Click a segment for details"; color: #666; font-size: 14px; }
 #map { position: relative; }
 #legend { position: absolute; bottom: 16px; left: 336px; background: white; padding: 8px 12px; border: 1px solid #EAEAE3; border-radius: 6px; font-size: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); z-index: 2; }
 @media (max-width: 768px) { #app { grid-template-columns: 1fr; grid-template-rows: 1fr 240px; } #sidebar { grid-row: 2; border-right: none; border-top: 1px solid #EAEAE3; } #legend { left: 16px; } }
@@ -53,3 +52,18 @@ body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Sego
 }
 .swatch-one_side  { background: #E69F00; }
 .swatch-both_sides { background: #009E73; }
+
+/* Layer toggle panel (Task 1.5b) */
+#layer-toggles { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #EAEAE3; }
+.panel-title { margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #1A6B3E; text-transform: uppercase; letter-spacing: 0.05em; }
+.layer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.layer-list label { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; color: #222; }
+.layer-list input[type="checkbox"] { accent-color: #1A6B3E; cursor: pointer; }
+
+/* Placeholder text now lives inside #sidebar-popup so it doesn't conflict with #layer-toggles. */
+#sidebar-popup:empty::before {
+  content: "Click a segment for details";
+  color: #666;
+  font-size: 14px;
+  display: block;
+}
