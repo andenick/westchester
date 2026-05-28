@@ -6,6 +6,7 @@ import { initSidebar } from './ui/sidebar';
 import { initLegend } from './ui/legend';
 import { initLayerToggles } from './ui/layer-toggles';
 import { initFilters } from './ui/filters';
+import { initSearch } from './ui/search';
 import { readHashIntoStore, bindHashSync } from './state/hash';
 import './styles/main.css';
 
@@ -33,6 +34,7 @@ map.on('load', () => {
       bindHashSync(map);
     })
     .catch((err) => console.error('initFilters failed', err));
+  initSearch(map);
   initLegend();
 });
 
