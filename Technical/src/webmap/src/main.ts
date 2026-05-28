@@ -1,5 +1,16 @@
+import type maplibregl from 'maplibre-gl';
 import { initMap } from './map';
+import { addSidewalkLayer } from './layers/sidewalks';
 import './styles/main.css';
 
 const map = initMap('map');
-console.log('webmap initialized', map);
+
+map.on('load', () => {
+  addSidewalkLayer(map);
+});
+
+// Expose the map instance in dev and test builds so Playwright can introspect
+// layer/source state without scraping the canvas. Never exposed in prod builds.
+if (import.meta.env.DEV || import.meta.env.MODE === 'test') {
+  (window as unknown as { __map: maplibregl.Map }).__map = map;
+}
