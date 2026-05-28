@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Westchester Sidewalk Coverage</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/page.css" />
+</head>
+<body>
+  <header id="topbar">
+    <h1><a href="/">Westchester Sidewalk Coverage</a></h1>
+    <nav>
+      <a href="/about.html" aria-current="page">About</a>
+      <a href="/methodology.html">Methodology</a>
+      <a href="/data/downloads/">Data</a>
+    </nav>
+  </header>
+  <main class="page">
+    <article>
+      <h2>About this project</h2>
+      <p>
+        A free, public web map showing sidewalk coverage across Westchester County, NY.
+        Built as an open-source civic-tech project modeled on the
+        <a href="https://walk.dvrpc.org/" rel="noopener noreferrer">Greater Philadelphia Pedestrian Portal</a>
+        (Delaware Valley Regional Planning Commission).
+      </p>
+      <h3>Scope</h3>
+      <ul>
+        <li>60,626 OSM-derived road segments analyzed</li>
+        <li>48 municipalities (6 cities, 19 towns, 23 villages)</li>
+        <li>Coverage classified as no sidewalk / one side / both sides</li>
+        <li>Westchester County only (NYC border layers shown as context only)</li>
+      </ul>
+      <h3>Acknowledgements</h3>
+      <ul>
+        <li><strong>DVRPC</strong> — inspiration: their open-source pedestrian portal sets the standard for civic sidewalk mapping</li>
+        <li><strong>Tile2Net</strong> (VIDA-NYU) — open-source pipeline for sidewalk extraction from aerial imagery; planned for Phase 2 methodology upgrade</li>
+        <li><strong>OpenStreetMap contributors</strong> — base road network (ODbL)</li>
+        <li><strong>Westchester County GIS</strong> — authoritative municipal boundaries</li>
+        <li><strong>Protomaps</strong> — open-source basemap tiles</li>
+        <li><strong>MapLibre</strong> — open-source map rendering</li>
+      </ul>
+      <h3>License</h3>
+      <p>
+        Code: MIT. Derived data: ODbL (matching the OSM source).
+        Westchester County and NYS GIS layers are public-domain government data.
+      </p>
+      <h3>Report an issue</h3>
+      <p>
+        Found a mistake? Open an issue on the project repository
+        (link to be added once the repo is public).
+      </p>
+    </article>
+  </main>
+  <script type="module" src="/src/pages/page.ts"></script>
+</body>
+</html>

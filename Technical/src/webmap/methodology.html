@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Methodology — Westchester Sidewalk Coverage</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/page.css" />
+</head>
+<body>
+  <header id="topbar">
+    <h1><a href="/">Westchester Sidewalk Coverage</a></h1>
+    <nav>
+      <a href="/about.html">About</a>
+      <a href="/methodology.html" aria-current="page">Methodology</a>
+      <a href="/data/downloads/">Data</a>
+    </nav>
+  </header>
+  <main class="page">
+    <article>
+      <h2>Methodology — v5.3 (current Phase 1 release)</h2>
+      <p>
+        This is the v5.3 buffer-inferred methodology that powers the current public map.
+        Phase 2 will upgrade to a hybrid 3-layer methodology
+        (authoritative municipal sidewalks + Tile2Net deep-learning detection from aerial imagery
+        + per-functional-class buffer reconciliation).
+      </p>
+
+      <h3>Inputs</h3>
+      <table>
+        <thead><tr><th>Layer</th><th>Source</th><th>Vintage</th></tr></thead>
+        <tbody>
+          <tr><td>Road network</td><td>OpenStreetMap (Geofabrik NY extract)</td><td>2025-Q4</td></tr>
+          <tr><td>Sidewalk geometry</td><td>Comprehensive sidewalks pipeline (project-internal)</td><td>2025-11</td></tr>
+          <tr><td>Municipal boundaries</td><td>NYS GIS Civil Boundaries (cities/towns/villages, filtered to Westchester)</td><td>2025</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Coverage classification</h3>
+      <p>For each 20-meter road segment:</p>
+      <ol>
+        <li>Generate perpendicular sample points every 10 ft along the road centerline.</li>
+        <li>At each sample point, project perpendiculars left and right and search within a 35 m buffer for adjacent sidewalk geometry.</li>
+        <li>A segment side is "covered" if &ge;35% of its sample points hit a sidewalk on that side.</li>
+        <li>Classify the segment as:
+          <ul>
+            <li><strong>None</strong> — no coverage on either side</li>
+            <li><strong>One side</strong> — coverage on exactly one side</li>
+            <li><strong>Both sides</strong> — coverage on both sides</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>Validation</h3>
+      <p>
+        17 ground-truth segments hand-verified: <strong>100% accuracy</strong> at the seg20_buf35 / 35% threshold parameters.
+        Aggregate result: 8.56% of road-miles have sidewalk on at least one side.
+      </p>
+
+      <h3>Known limitations</h3>
+      <ul>
+        <li>OSM road network completeness varies by municipality.</li>
+        <li>35 m uniform buffer over-detects on dense urban grids and under-detects on wide arterials with setbacks — addressed in Phase 2 with per-functional-class buffers.</li>
+        <li>No field verification beyond the 17-segment sample.</li>
+        <li>No curb-ramp or condition data in v5.3 — Phase 2 will add via Tile2Net.</li>
+      </ul>
+
+      <h3>Update plan</h3>
+      <p>
+        v6.0 (Phase 2) — annual, tied to NYS orthoimagery release (typically late spring).
+        OSM road network refreshed quarterly.
+      </p>
+
+      <p>
+        <em>Full methodology document (Phase 2): METHODOLOGY_v6.md (forthcoming).</em>
+      </p>
+    </article>
+  </main>
+  <script type="module" src="/src/pages/page.ts"></script>
+</body>
+</html>
