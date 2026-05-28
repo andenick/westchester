@@ -1,11 +1,13 @@
 // Minimal observable state store. Filter state added in task 1.5c;
-// URL-hash sync will follow in task 1.5e.
+// coverageType added in task 1.5d; URL-hash sync will follow in task 1.5e.
 export type LayerKey = 'sidewalks' | 'municipalities';
+export type CoverageType = 'none' | 'one_side' | 'both_sides';
 
 export interface AppState {
   layers: Record<LayerKey, boolean>;
   filters: {
-    municipality: string | null; // null = "All"
+    municipality: string | null;       // null = "All"
+    coverageType: CoverageType | null; // null = "All"
   };
 }
 
@@ -13,7 +15,7 @@ type Listener = (s: AppState) => void;
 
 const DEFAULT_STATE: AppState = {
   layers: { sidewalks: true, municipalities: true },
-  filters: { municipality: null },
+  filters: { municipality: null, coverageType: null },
 };
 
 class Store {
@@ -33,6 +35,15 @@ class Store {
     this.state = {
       ...this.state,
       filters: { ...this.state.filters, municipality: name },
+    };
+    this.emit();
+  }
+
+  setCoverageType(c: CoverageType | null): void {
+    if (this.state.filters.coverageType === c) return;
+    this.state = {
+      ...this.state,
+      filters: { ...this.state.filters, coverageType: c },
     };
     this.emit();
   }

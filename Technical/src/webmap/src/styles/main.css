@@ -68,6 +68,7 @@ body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Sego
   background: #FFF; font-size: 14px; color: #222; cursor: pointer; font-family: inherit;
 }
 .filter-label select:focus { outline: 2px solid #2C5F7F; outline-offset: 1px; }
+#filters-panel .filter-label + .filter-label { margin-top: 10px; }
 
 /* Placeholder text now lives inside #sidebar-popup so it doesn't conflict with #layer-toggles. */
 #sidebar-popup:empty::before {

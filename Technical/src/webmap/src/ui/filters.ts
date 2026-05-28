@@ -68,6 +68,15 @@ export async function initFilters(map: maplibregl.Map): Promise<void> {
         ${munis.map((m) => `<option value="${m.name}">${m.name}</option>`).join('')}
       </select>
     </label>
+    <label class="filter-label" for="coverage-filter">
+      Coverage
+      <select id="coverage-filter">
+        <option value="">All</option>
+        <option value="none">No sidewalk</option>
+        <option value="one_side">One side</option>
+        <option value="both_sides">Both sides</option>
+      </select>
+    </label>
   `;
 
   // Insert after the #layer-toggles panel so order is: Layers, Filter, Popup.
@@ -84,6 +93,13 @@ export async function initFilters(map: maplibregl.Map): Promise<void> {
   if (!select) throw new Error('muni-filter select missing after innerHTML write');
   select.addEventListener('change', () => {
     store.setMunicipality(select.value || null);
+  });
+
+  const covSelect = panel.querySelector<HTMLSelectElement>('#coverage-filter');
+  if (!covSelect) throw new Error('coverage-filter select missing after innerHTML write');
+  covSelect.addEventListener('change', () => {
+    const v = covSelect.value as '' | 'none' | 'one_side' | 'both_sides';
+    store.setCoverageType(v === '' ? null : v);
   });
 
   // Dedicated highlight layer painted above the invisible muni fill but below
@@ -107,6 +123,7 @@ export async function initFilters(map: maplibregl.Map): Promise<void> {
   // Apply store -> map (and DOM). Subscribing lets 1.5e drive the dropdown
   // from a URL hash later without duplicating logic.
   const apply = (): void => {
+    // Municipality flyTo + highlight (Branch B, unchanged from 1.5c).
     const muni = store.get().filters.municipality;
     if (muni) {
       map.setFilter('municipalities-highlight', ['==', ['get', 'name'], muni]);
@@ -117,7 +134,18 @@ export async function initFilters(map: maplibregl.Map): Promise<void> {
     } else {
       map.setFilter('municipalities-highlight', ['==', ['get', 'name'], '__none__']);
     }
+
+    // Coverage class — the real attribute filter on sidewalks-line.
+    // Phase 2 will compose this with a real per-segment municipality filter.
+    const cov = store.get().filters.coverageType;
+    if (cov) {
+      map.setFilter('sidewalks-line', ['==', ['get', 'coverage_type'], cov]);
+    } else {
+      map.setFilter('sidewalks-line', null);
+    }
+
     if (select.value !== (muni ?? '')) select.value = muni ?? '';
+    if (covSelect.value !== (cov ?? '')) covSelect.value = cov ?? '';
   };
   store.subscribe(apply);
   apply();
