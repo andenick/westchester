@@ -3,12 +3,26 @@
 export type LayerKey = 'sidewalks' | 'municipalities';
 export type CoverageType = 'none' | 'one_side' | 'both_sides';
 
+// Overlay state (Task 3.E1). Only ONE choropleth may be visible at a time
+// (radio-style), while destinations + crashes are independent checkboxes.
+export type ChoroplethKey = 'none' | 'demographics' | 'svi' | 'cejst' | 'hudlmi';
+
+export interface OverlayState {
+  choropleth: ChoroplethKey;
+  demographicVar: string; // active variable for the demographics choropleth
+  destinations: { schools: boolean; metronorth: boolean; parks: boolean };
+  crashes: boolean;
+}
+
+export type DestinationKey = keyof OverlayState['destinations'];
+
 export interface AppState {
   layers: Record<LayerKey, boolean>;
   filters: {
     municipality: string | null;       // null = "All"
     coverageType: CoverageType | null; // null = "All"
   };
+  overlays: OverlayState;
 }
 
 type Listener = (s: AppState) => void;
@@ -16,6 +30,12 @@ type Listener = (s: AppState) => void;
 const DEFAULT_STATE: AppState = {
   layers: { sidewalks: true, municipalities: true },
   filters: { municipality: null, coverageType: null },
+  overlays: {
+    choropleth: 'none',
+    demographicVar: 'pct_poverty',
+    destinations: { schools: false, metronorth: false, parks: false },
+    crashes: false,
+  },
 };
 
 class Store {
@@ -44,6 +64,45 @@ class Store {
     this.state = {
       ...this.state,
       filters: { ...this.state.filters, coverageType: c },
+    };
+    this.emit();
+  }
+
+  setChoropleth(c: ChoroplethKey): void {
+    if (this.state.overlays.choropleth === c) return;
+    this.state = {
+      ...this.state,
+      overlays: { ...this.state.overlays, choropleth: c },
+    };
+    this.emit();
+  }
+
+  setDemographicVar(varName: string): void {
+    if (this.state.overlays.demographicVar === varName) return;
+    this.state = {
+      ...this.state,
+      overlays: { ...this.state.overlays, demographicVar: varName },
+    };
+    this.emit();
+  }
+
+  setDestination(key: DestinationKey, on: boolean): void {
+    if (this.state.overlays.destinations[key] === on) return;
+    this.state = {
+      ...this.state,
+      overlays: {
+        ...this.state.overlays,
+        destinations: { ...this.state.overlays.destinations, [key]: on },
+      },
+    };
+    this.emit();
+  }
+
+  setCrashes(on: boolean): void {
+    if (this.state.overlays.crashes === on) return;
+    this.state = {
+      ...this.state,
+      overlays: { ...this.state.overlays, crashes: on },
     };
     this.emit();
   }

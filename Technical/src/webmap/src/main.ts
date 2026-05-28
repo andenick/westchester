@@ -2,9 +2,11 @@ import type maplibregl from 'maplibre-gl';
 import { initMap } from './map';
 import { addMunicipalityLayer } from './layers/municipalities';
 import { addSidewalkLayer } from './layers/sidewalks';
+import { addOverlayLayers } from './layers/overlays';
 import { initSidebar } from './ui/sidebar';
 import { initLegend } from './ui/legend';
 import { initLayerToggles } from './ui/layer-toggles';
+import { initOverlaysPanel } from './ui/overlays-panel';
 import { initFilters } from './ui/filters';
 import { initSearch } from './ui/search';
 import { initShare } from './ui/share';
@@ -33,6 +35,9 @@ map.on('load', () => {
   // colour-coded coverage lines always sit on top of the context geography.
   addMunicipalityLayer(map);
   addSidewalkLayer(map);
+  // Overlay fills/points are inserted with beforeId 'sidewalks-line', so they
+  // sit beneath the sidewalk lines (which stay on top) but above municipalities.
+  addOverlayLayers(map);
   initSidebar(map);       // creates #sidebar-popup container
   initLayerToggles(map);  // prepends #layer-toggles panel above the popup
   // initFilters is async (fetches /data/municipalities.geojson) but the map.on
@@ -40,6 +45,9 @@ map.on('load', () => {
   // resolves. Errors propagate to console for diagnostics.
   void initFilters(map)
     .then(() => {
+      // Overlays panel mounts after #filters-panel, so init it once filters
+      // have injected that anchor into the DOM.
+      initOverlaysPanel(map);
       // Bind hash sync AFTER filters init so the first writeHash() reflects
       // the post-restore state and the dropdowns are present in the DOM.
       bindHashSync(map);

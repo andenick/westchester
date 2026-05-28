@@ -1,0 +1,231 @@
+import type maplibregl from 'maplibre-gl';
+
+// Equity / demographic / destination overlays (Task 3.E1).
+//
+// Four vector sources back these layers:
+//   demographics   → block-group polygons (overlays-demographics.pmtiles)
+//   equity         → equity_tracts + equity_bg (overlays-equity.pmtiles)
+//   destinations   → schools / metronorth / parks point layers
+//   crashes        → pedestrian crashes (placeholder, mostly empty)
+//
+// All overlay layers are inserted BENEATH 'sidewalks-line' (beforeId) so the
+// colour-coded sidewalk lines always remain on top. Every layer starts hidden
+// (visibility: none); the overlays panel toggles them on demand. Only ONE
+// choropleth fill is ever visible at a time (enforced in the panel + store).
+
+const BEFORE = 'sidewalks-line';
+
+// Sequential blue ramp (ColorBrewer Blues) for 0-100 percent / percentile vars.
+// Stops are [value, color] pairs spanning the 0-100 domain.
+const BLUE_RAMP_0_100: Array<number | string> = [
+  0, '#F7FBFF',
+  20, '#C6DBEF',
+  40, '#6BAED6',
+  60, '#3182BD',
+  80, '#08519C',
+  100, '#08306B',
+];
+
+// Green sequential ramp for median income (domain ~ $30k - $250k).
+const INCOME_RAMP: Array<number | string> = [
+  30000, '#EDF8E9',
+  80000, '#A1D99B',
+  130000, '#41AB5D',
+  190000, '#238B45',
+  250000, '#00441B',
+];
+
+const CEJST_TRUE = 'rgba(107, 45, 92, 0.55)'; // #6B2D5C semi-transparent
+
+// Variable metadata for the demographics choropleth. `domain` drives the ramp
+// interpolation; `ramp` is the colour ladder; `kind` distinguishes percent
+// vars (0-100, blue) from income (green, dollar domain).
+export interface DemographicVarMeta {
+  label: string;
+  kind: 'percent' | 'income';
+}
+
+export const DEMOGRAPHIC_VARS: Record<string, DemographicVarMeta> = {
+  pct_poverty: { label: 'Poverty rate', kind: 'percent' },
+  pct_no_vehicle: { label: 'No vehicle access', kind: 'percent' },
+  pct_walk_commute: { label: 'Walk to work', kind: 'percent' },
+  pct_disability: { label: 'Disability (tract-level)', kind: 'percent' },
+  pct_senior: { label: 'Age 65+', kind: 'percent' },
+  pct_minority: { label: 'People of color', kind: 'percent' },
+  pct_lep: { label: 'Limited English', kind: 'percent' },
+  median_income: { label: 'Median household income', kind: 'income' },
+};
+
+// Build a data-driven fill-color interpolate expression for the given variable.
+function demographicFillColor(varName: string): maplibregl.ExpressionSpecification {
+  const meta = DEMOGRAPHIC_VARS[varName] ?? DEMOGRAPHIC_VARS.pct_poverty;
+  const ramp = meta.kind === 'income' ? INCOME_RAMP : BLUE_RAMP_0_100;
+  return [
+    'interpolate',
+    ['linear'],
+    ['to-number', ['get', varName]],
+    ...ramp,
+  ] as unknown as maplibregl.ExpressionSpecification;
+}
+
+function blueChoroplethColor(varName: string): maplibregl.ExpressionSpecification {
+  return [
+    'interpolate',
+    ['linear'],
+    ['to-number', ['get', varName]],
+    ...BLUE_RAMP_0_100,
+  ] as unknown as maplibregl.ExpressionSpecification;
+}
+
+export function addOverlayLayers(map: maplibregl.Map): void {
+  // --- Sources -------------------------------------------------------------
+  map.addSource('demographics', {
+    type: 'vector',
+    url: 'pmtiles:///data/overlays-demographics.pmtiles',
+    attribution: 'U.S. Census Bureau, American Community Survey (ACS) 5-year',
+  });
+  map.addSource('equity', {
+    type: 'vector',
+    url: 'pmtiles:///data/overlays-equity.pmtiles',
+    attribution:
+      'CDC/ATSDR SVI · EPA EJScreen · CEQ CEJST · HUD low-mod income',
+  });
+  map.addSource('destinations', {
+    type: 'vector',
+    url: 'pmtiles:///data/overlays-destinations.pmtiles',
+    attribution: 'Westchester County GIS · Metro-North · NYS parks',
+  });
+  map.addSource('crashes', {
+    type: 'vector',
+    url: 'pmtiles:///data/overlays-crashes.pmtiles',
+    attribution: 'NHTSA FARS (pedestrian fatalities)',
+  });
+
+  // --- Demographics choropleth --------------------------------------------
+  map.addLayer(
+    {
+      id: 'ov-demographics',
+      type: 'fill',
+      source: 'demographics',
+      'source-layer': 'demographics',
+      layout: { visibility: 'none' },
+      paint: {
+        'fill-color': demographicFillColor('pct_poverty'),
+        'fill-opacity': 0.7,
+        'fill-outline-color': 'rgba(255,255,255,0.4)',
+      },
+    },
+    BEFORE,
+  );
+
+  // --- Equity choropleths --------------------------------------------------
+  map.addLayer(
+    {
+      id: 'ov-svi',
+      type: 'fill',
+      source: 'equity',
+      'source-layer': 'equity_tracts',
+      layout: { visibility: 'none' },
+      paint: {
+        'fill-color': blueChoroplethColor('svi_overall'),
+        'fill-opacity': 0.7,
+        'fill-outline-color': 'rgba(255,255,255,0.4)',
+      },
+    },
+    BEFORE,
+  );
+
+  map.addLayer(
+    {
+      id: 'ov-cejst',
+      type: 'fill',
+      source: 'equity',
+      'source-layer': 'equity_tracts',
+      layout: { visibility: 'none' },
+      paint: {
+        // Categorical: disadvantaged tracts tinted; others transparent.
+        'fill-color': [
+          'case',
+          ['==', ['get', 'cejst_disadvantaged'], true], CEJST_TRUE,
+          'rgba(0,0,0,0)',
+        ],
+        'fill-opacity': 1,
+        'fill-outline-color': 'rgba(107, 45, 92, 0.6)',
+      },
+    },
+    BEFORE,
+  );
+
+  map.addLayer(
+    {
+      id: 'ov-hudlmi',
+      type: 'fill',
+      source: 'equity',
+      'source-layer': 'equity_bg',
+      layout: { visibility: 'none' },
+      paint: {
+        'fill-color': blueChoroplethColor('low_mod_pct'),
+        'fill-opacity': 0.7,
+        'fill-outline-color': 'rgba(255,255,255,0.4)',
+      },
+    },
+    BEFORE,
+  );
+
+  // --- Destination point layers -------------------------------------------
+  const destRadius: maplibregl.ExpressionSpecification = [
+    'interpolate',
+    ['linear'],
+    ['zoom'],
+    9, 3,
+    16, 6,
+  ];
+  const addPoints = (id: string, sourceLayer: string, color: string): void => {
+    map.addLayer(
+      {
+        id,
+        type: 'circle',
+        source: 'destinations',
+        'source-layer': sourceLayer,
+        layout: { visibility: 'none' },
+        paint: {
+          'circle-radius': destRadius,
+          'circle-color': color,
+          'circle-stroke-color': '#FFFFFF',
+          'circle-stroke-width': 1,
+          'circle-opacity': 0.9,
+        },
+      },
+      BEFORE,
+    );
+  };
+  addPoints('ov-schools', 'schools', '#0072B2');
+  addPoints('ov-metronorth', 'metronorth', '#CC79A7');
+  addPoints('ov-parks', 'parks', '#009E73');
+
+  // --- Crashes (mostly empty placeholder) ---------------------------------
+  map.addLayer(
+    {
+      id: 'ov-crashes',
+      type: 'circle',
+      source: 'crashes',
+      'source-layer': 'crashes',
+      layout: { visibility: 'none' },
+      filter: ['!=', ['get', 'placeholder'], true],
+      paint: {
+        'circle-radius': destRadius,
+        'circle-color': '#D55E00',
+        'circle-stroke-color': '#FFFFFF',
+        'circle-stroke-width': 1,
+        'circle-opacity': 0.9,
+      },
+    },
+    BEFORE,
+  );
+}
+
+// Swap the demographics choropleth ramp + domain for a different variable.
+export function setDemographicVariable(map: maplibregl.Map, varName: string): void {
+  if (!map.getLayer('ov-demographics')) return;
+  map.setPaintProperty('ov-demographics', 'fill-color', demographicFillColor(varName));
+}

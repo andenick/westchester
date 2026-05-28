@@ -37,6 +37,98 @@ export function initLegend(): void {
     btn.textContent = expanded ? '+' : '−';
     if (items) items.style.display = expanded ? 'none' : '';
   });
+
+  // Overlay legend region — appended once, populated by setOverlayLegend().
+  if (!root.querySelector('#overlay-legend')) {
+    const ov = document.createElement('div');
+    ov.id = 'overlay-legend';
+    ov.hidden = true;
+    root.appendChild(ov);
+  }
+}
+
+// --- Overlay legend (Task 3.E1) -------------------------------------------
+// Renders a small gradient bar (sequential choropleths), a categorical swatch
+// (CEJST), and point swatches for active destination / crash layers. Hidden
+// when nothing overlay-related is active.
+
+const BLUE_GRADIENT = 'linear-gradient(to right, #F7FBFF, #C6DBEF, #6BAED6, #3182BD, #08519C, #08306B)';
+const INCOME_GRADIENT = 'linear-gradient(to right, #EDF8E9, #A1D99B, #41AB5D, #238B45, #00441B)';
+
+const POINT_COLORS: Record<string, string> = {
+  schools: '#0072B2',
+  metronorth: '#CC79A7',
+  parks: '#009E73',
+  crashes: '#D55E00',
+};
+const POINT_LABELS: Record<string, string> = {
+  schools: 'Schools',
+  metronorth: 'Metro-North',
+  parks: 'Parks',
+  crashes: 'Pedestrian crashes',
+};
+
+export interface OverlayLegendOpts {
+  choropleth: 'none' | 'demographics' | 'svi' | 'cejst' | 'hudlmi';
+  // Title + min/max labels for the active gradient choropleth.
+  title?: string;
+  minLabel?: string;
+  maxLabel?: string;
+  gradient?: 'blue' | 'income';
+  // Active point layers to show swatches for (subset of POINT_LABELS keys).
+  points?: string[];
+}
+
+export function setOverlayLegend(opts: OverlayLegendOpts): void {
+  const root = document.getElementById('overlay-legend');
+  if (!root) return;
+
+  const blocks: string[] = [];
+
+  if (opts.choropleth === 'cejst') {
+    blocks.push(`
+      <div class="overlay-legend-block">
+        <span class="overlay-legend-title">${opts.title ?? 'CEJST disadvantaged'}</span>
+        <ul class="legend-items" role="list">
+          <li><span class="swatch" style="background: rgba(107,45,92,0.55);"></span><span>Disadvantaged community</span></li>
+        </ul>
+      </div>
+    `);
+  } else if (opts.choropleth !== 'none') {
+    const grad = opts.gradient === 'income' ? INCOME_GRADIENT : BLUE_GRADIENT;
+    blocks.push(`
+      <div class="overlay-legend-block">
+        <span class="overlay-legend-title">${opts.title ?? ''}</span>
+        <div class="overlay-gradient" style="background: ${grad};" aria-hidden="true"></div>
+        <div class="overlay-gradient-labels">
+          <span>${opts.minLabel ?? 'Low'}</span>
+          <span>${opts.maxLabel ?? 'High'}</span>
+        </div>
+      </div>
+    `);
+  }
+
+  const points = opts.points ?? [];
+  if (points.length > 0) {
+    blocks.push(`
+      <div class="overlay-legend-block">
+        <span class="overlay-legend-title">Points</span>
+        <ul class="legend-items" role="list">
+          ${points.map((p) => `
+            <li><span class="swatch swatch-dot" style="background:${POINT_COLORS[p] ?? '#666'};"></span><span>${POINT_LABELS[p] ?? p}</span></li>
+          `).join('')}
+        </ul>
+      </div>
+    `);
+  }
+
+  if (blocks.length === 0) {
+    root.hidden = true;
+    root.innerHTML = '';
+    return;
+  }
+  root.hidden = false;
+  root.innerHTML = blocks.join('');
 }
 
 export { COLORS, LABELS };

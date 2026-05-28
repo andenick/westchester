@@ -162,6 +162,29 @@ body {
 .filter-label select:focus { outline: 2px solid #2C5F7F; outline-offset: 1px; }
 #filters-panel .filter-label + .filter-label { margin-top: 10px; }
 
+/* Overlays panel (Task 3.E1) */
+#overlays-panel { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #EAEAE3; }
+.overlay-group { border: none; margin: 0 0 12px; padding: 0; }
+.overlay-group:last-of-type { margin-bottom: 0; }
+.overlay-group-title { font-size: 12px; font-weight: 600; color: #666; padding: 0; margin-bottom: 4px; }
+.overlay-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.overlay-list label { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; color: #222; }
+.overlay-list input { accent-color: #1A6B3E; cursor: pointer; }
+#demographic-var-wrap { margin-top: 8px; }
+/* .filter-label sets display:flex, which overrides the [hidden] UA default of
+   display:none — force it back so the variable picker truly hides. */
+#demographic-var-wrap[hidden] { display: none; }
+.overlay-note { margin: 4px 0 0; font-size: 12px; color: #595959; }
+
+/* Overlay legend (Task 3.E1) */
+#overlay-legend { margin-top: 8px; padding-top: 8px; border-top: 1px solid #EAEAE3; }
+#overlay-legend[hidden] { display: none; }
+.overlay-legend-block + .overlay-legend-block { margin-top: 8px; }
+.overlay-legend-title { display: block; font-weight: 600; font-size: 12px; color: #444; margin-bottom: 4px; }
+.overlay-gradient { height: 12px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.15); }
+.overlay-gradient-labels { display: flex; justify-content: space-between; font-size: 11px; color: #555; margin-top: 2px; }
+.swatch-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #FFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.2); }
+
 /* Placeholder text now lives inside #sidebar-popup so it doesn't conflict with #layer-toggles. */
 #sidebar-popup:empty::before {
   content: "Click a segment for details";
