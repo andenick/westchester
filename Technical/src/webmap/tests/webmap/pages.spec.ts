@@ -9,12 +9,13 @@ test('about page renders with required sections', async ({ page }) => {
   await expect(page.locator('main')).toContainText(/Acknowledgements/i);
 });
 
-test('methodology page lists the v5.3 classification rules', async ({ page }) => {
+test('methodology page lists v5.3 classification rules and accurate aggregate', async ({ page }) => {
   await page.goto('http://localhost:5173/methodology.html');
   await expect(page.locator('h2')).toContainText(/v5\.3/);
   await expect(page.locator('main')).toContainText(/35 m/);
   await expect(page.locator('main')).toContainText(/100% accuracy/);
-  await expect(page.locator('main')).toContainText(/8\.56%/);
+  await expect(page.locator('main')).toContainText(/22\.8%/);
+  await expect(page.locator('main')).toContainText(/13\.9%/);
 });
 
 test('topbar nav links work from main page', async ({ page }) => {

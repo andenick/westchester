@@ -4,7 +4,7 @@
 
 **Goal:** Build a public-facing, self-hosted interactive sidewalk coverage web map for Westchester County, NY, modeled on the DVRPC Greater Philadelphia Pedestrian Portal, deployed on a mini PC at home via Cloudflare Tunnel.
 
-**Architecture:** Static-first MapLibre GL JS + PMTiles + Caddy + Cloudflare Tunnel on a Debian + Docker Compose mini PC. Existing FastAPI sidecar retained for search, statistics, and crowd-edit submissions. Existing v5.3 sidewalk analysis (60,626 segments, 8.56% one-sided coverage, 100%-on-17 ground-truth validated) is the seed dataset; methodology upgrades to a 3-layer hybrid (authoritative municipal + Tile2Net DL + buffer reconciliation) in phase 2.
+**Architecture:** Static-first MapLibre GL JS + PMTiles + Caddy + Cloudflare Tunnel on a Debian + Docker Compose mini PC. Existing FastAPI sidecar retained for search, statistics, and crowd-edit submissions. Existing v5.3 sidewalk analysis (60,626 segments, 22.8% &ge;1-side coverage / 8.56% one-side-only — the latter was the historical headline figure but the broader &ge;1-side metric is what planners and grant applications cite; 100%-on-17 ground-truth validated) is the seed dataset; methodology upgrades to a 3-layer hybrid (authoritative municipal + Tile2Net DL + buffer reconciliation) in phase 2.
 
 **Tech Stack:** MapLibre GL JS 4.x · `pmtiles` JS protocol · Protomaps basemap clipped to NY metro · tippecanoe (felt fork) · Caddy 2 · Docker Compose · Debian 12 · cloudflared · FastAPI (existing) · DuckDB-spatial (read-only Parquet) · Python 3.11 · React 19 (retained for embedded dashboard widgets) · Tile2Net (HRNet+OCR semantic segmentation) for inventory refresh · Cloudflare Free WAF · Tailscale (SSH only).
 
@@ -359,7 +359,7 @@ Pull from Census API https://www.census.gov/data/developers/data-sets/acs-5year.
 
 ### Current state (v5.3, 2025-11)
 - 60,626 road segments at 20m length, 35m perpendicular buffer, 35% detection threshold, 100% accuracy on 17 ground-truth segments.
-- **Result: 8.56% one-sided coverage.** Almost certainly understates true coverage in suburban Westchester due to (a) incomplete OSM tagging and (b) uniform-buffer mismatch with arterial setbacks.
+- **Result: 22.8% &ge;1-side coverage (13.9% both-sides + 8.9% one-side-only).** Historical headline of "8.56%" referred only to the one-side-only slice and understated the headline planners/grant applications actually cite. Still almost certainly understates true coverage in suburban Westchester due to (a) incomplete OSM tagging and (b) uniform-buffer mismatch with arterial setbacks.
 
 ### Target methodology: hybrid 3-layer (phase 2)
 

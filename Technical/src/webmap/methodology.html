@@ -53,8 +53,23 @@
 
       <h3>Validation</h3>
       <p>
-        17 ground-truth segments hand-verified: <strong>100% accuracy</strong> at the seg20_buf35 / 35% threshold parameters.
-        Aggregate result: 8.56% of road-miles have sidewalk on at least one side.
+        17 ground-truth segments hand-verified: <strong>100% accuracy</strong>
+        at the seg20_buf35 / 35% threshold parameters.
+      </p>
+      <p>
+        Aggregate result (v5.3 source data):
+      </p>
+      <ul>
+        <li><strong>22.8%</strong> of road-miles have sidewalk on at least one side</li>
+        <li><strong>13.9%</strong> have sidewalks on both sides</li>
+        <li><strong>8.9%</strong> have sidewalk on exactly one side</li>
+        <li><strong>77.2%</strong> have no detected sidewalk coverage</li>
+      </ul>
+      <p class="note">
+        An earlier headline claim of <em>"8.56%"</em> referred specifically to the one-side-only
+        fraction; the broader "&ge;1 side" coverage that most planners and grant applications
+        reference is materially higher. See <code>public/data/stats.json</code> for the precise
+        per-municipality breakdown.
       </p>
 
       <h3>Known limitations</h3>
