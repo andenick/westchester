@@ -126,6 +126,8 @@ body {
 .legend-toggle:focus { outline: 2px solid #2C5F7F; outline-offset: 1px; }
 .legend-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .legend-items li { display: flex; align-items: center; gap: 8px; }
+.legend-note { margin: 8px 0 0; font-size: 12px; line-height: 1.3; }
+.legend-note-muted { color: #555; }
 .swatch {
   display: inline-block; width: 28px; height: 12px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.15);
 }

@@ -58,6 +58,32 @@ test('selecting a municipality flies to its bbox and highlights it', async ({ pa
     }).__map.getFilter('municipalities-highlight');
   });
   expect(JSON.stringify(highlightFilter)).toContain(target);
+
+  // Branch A (v6): selecting a municipality ALSO filters the sidewalk segments
+  // to that municipality via a composite ['all', ['==', ['get','municipality'], ...]].
+  const swFilter = await page.evaluate(() => {
+    return (window as unknown as {
+      __map: { getFilter: (id: string) => unknown };
+    }).__map.getFilter('sidewalks-line');
+  });
+  expect(JSON.stringify(swFilter)).toContain('municipality');
+  expect(JSON.stringify(swFilter)).toContain(target);
+});
+
+test('clearing the municipality clears the sidewalks-line filter', async ({ page }) => {
+  const select = page.locator('#muni-filter');
+  const options = await page.locator('#muni-filter option').allTextContents();
+  const target = options.find((o) => /Yonkers/i.test(o)) ?? options[1];
+  await select.selectOption({ label: target });
+  await page.waitForTimeout(300);
+  await select.selectOption({ value: '' });
+  const swFilter = await page.evaluate(() => {
+    return (window as unknown as {
+      __map: { getFilter: (id: string) => unknown };
+    }).__map.getFilter('sidewalks-line');
+  });
+  // No muni + no coverage -> filter reset to null (MapLibre returns undefined).
+  expect(swFilter ?? null).toBeNull();
 });
 
 test('selecting "All" clears the highlight', async ({ page }) => {

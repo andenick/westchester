@@ -7,6 +7,19 @@ const COVERAGE_LABELS: Record<string, string> = {
   both_sides: 'Both sides',
 };
 
+// v6 (Task 2.6b) provenance labels for source_tier / confidence enums.
+const SOURCE_LABELS: Record<string, string> = {
+  authoritative: 'Westchester County GIS',
+  osm: 'OpenStreetMap',
+  none: 'No source / inferred',
+};
+
+const CONFIDENCE_LABELS: Record<string, string> = {
+  high: 'High',
+  medium: 'Medium',
+  none: '—',
+};
+
 // HTML-escape vector-tile property values before injecting into innerHTML.
 // Our analyzer controls these, but defense-in-depth is cheap: any future
 // data source (OSM-derived, third-party joins) could carry hostile strings.
@@ -30,17 +43,35 @@ export function renderPopup(props: Record<string, unknown>): string {
     (typeof rawCoverage === 'string' && COVERAGE_LABELS[rawCoverage]) ||
     rawCoverage ||
     'unknown';
-  const source = props.source_tier ?? 'buffer_inferred';
+  const rawSource = props.source_tier;
+  const source =
+    (typeof rawSource === 'string' && SOURCE_LABELS[rawSource]) ||
+    rawSource ||
+    'No source / inferred';
+
+  const rawConfidence = props.confidence;
+  const confidence =
+    (typeof rawConfidence === 'string' && CONFIDENCE_LABELS[rawConfidence]) ||
+    rawConfidence ||
+    '—';
+
+  const muni = props.municipality;
+  const muniRow =
+    muni == null || muni === ''
+      ? ''
+      : `<dt>Municipality</dt><dd>${escapeHtml(muni)}</dd>`;
 
   return `
     <div class="popup-attributes">
       <h3>Segment ${escapeHtml(props.road_id ?? '')}</h3>
       <dl>
+        ${muniRow}
         <dt>Coverage</dt><dd>${escapeHtml(coverage)}</dd>
         <dt>Left side</dt><dd>${pct(props.left_pct)}</dd>
         <dt>Right side</dt><dd>${pct(props.right_pct)}</dd>
         <dt>Segment length</dt><dd>${lenFt(props.road_length_ft)}</dd>
-        <dt>Source</dt><dd>${escapeHtml(source)}</dd>
+        <dt>Data source</dt><dd>${escapeHtml(source)}</dd>
+        <dt>Confidence</dt><dd>${escapeHtml(confidence)}</dd>
       </dl>
       <button class="close-btn" type="button" aria-label="Close" onclick="(function(){const c=document.getElementById('sidebar-popup');if(c)c.innerHTML='';document.getElementById('sidebar')?.classList.remove('open');})()">Close</button>
     </div>

@@ -24,6 +24,8 @@ export function initLegend(): void {
       <li><span class="swatch swatch-one_side" aria-hidden="true"></span><span>${LABELS.one_side}</span></li>
       <li><span class="swatch swatch-both_sides" aria-hidden="true"></span><span>${LABELS.both_sides}</span></li>
     </ul>
+    <p class="legend-note">Segments are colored by coverage.</p>
+    <p class="legend-note legend-note-muted">Dashed line = lower-confidence (OSM/inferred) source.</p>
   `;
 
   const btn = root.querySelector<HTMLButtonElement>('.legend-toggle');

@@ -1,19 +1,18 @@
 import type maplibregl from 'maplibre-gl';
+import type { FilterSpecification } from 'maplibre-gl';
 import { store } from '../state/store';
 
-// Task 1.5c — Municipality dropdown filter.
+// Task 1.5c — Municipality dropdown filter (Branch A as of Task 2.6b).
 //
-// Branch decision: the PMTiles vector_layer `sidewalks` exposes only
-// {coverage_type, has_left, has_right, left_pct, right_pct, road_id,
-// road_length_ft} — there is NO `municipality` attribute per segment
-// (verified 2026-05-28 via `pmtiles show --metadata`).
+// The v6 PMTiles vector_layer `sidewalks` now carries a per-segment
+// `municipality` attribute, so the dropdown does REAL attribute filtering
+// (Branch A): we compose a single ['all', ...] filter on `sidewalks-line`
+// combining municipality + coverage_type.
 //
-// So we cannot do `map.setFilter('sidewalks-line', ['==', ['get','municipality'], name])`.
-// Instead (Branch B) we:
+// We ALSO keep the Branch B niceties on muni select:
 //   1. Fly the camera to the selected municipality's bbox.
 //   2. Highlight that municipality polygon via a dedicated 'municipalities-highlight'
 //      fill layer driven by `name`.
-// Per-segment municipality tagging is a Phase 2 ETL task.
 
 // Compute a polygon/MultiPolygon feature's bbox without pulling in @turf/bbox
 // (the dataset is small + fixed). Recursively visits any nested coordinate array.
@@ -135,14 +134,17 @@ export async function initFilters(map: maplibregl.Map): Promise<void> {
       map.setFilter('municipalities-highlight', ['==', ['get', 'name'], '__none__']);
     }
 
-    // Coverage class — the real attribute filter on sidewalks-line.
-    // Phase 2 will compose this with a real per-segment municipality filter.
+    // Composite attribute filter on sidewalks-line (Branch A): municipality
+    // and coverage_type combined under a single ['all', ...] clause. Clearing
+    // both dropdowns resets the filter to null (show everything).
     const cov = store.get().filters.coverageType;
-    if (cov) {
-      map.setFilter('sidewalks-line', ['==', ['get', 'coverage_type'], cov]);
-    } else {
-      map.setFilter('sidewalks-line', null);
-    }
+    const clauses: unknown[] = ['all'];
+    if (muni) clauses.push(['==', ['get', 'municipality'], muni]);
+    if (cov) clauses.push(['==', ['get', 'coverage_type'], cov]);
+    map.setFilter(
+      'sidewalks-line',
+      clauses.length > 1 ? (clauses as unknown as FilterSpecification) : null,
+    );
 
     if (select.value !== (muni ?? '')) select.value = muni ?? '';
     if (covSelect.value !== (cov ?? '')) covSelect.value = cov ?? '';
