@@ -26,3 +26,8 @@ lerna-debug.log*
 
 # PMTiles binaries (also globally gitignored)
 public/data/*.pmtiles
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/

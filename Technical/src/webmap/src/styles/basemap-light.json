@@ -1,0 +1,30 @@
+{
+  "version": 8,
+  "name": "Westchester Basemap Light",
+  "metadata": {"maplibre:renderer": "mbgljs"},
+  "glyphs": "https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf",
+  "sources": {
+    "protomaps": {
+      "type": "vector",
+      "url": "pmtiles:///data/ny-metro-basemap.pmtiles",
+      "attribution": "<a href='https://protomaps.com'>Protomaps</a> | <a href='https://openstreetmap.org'>OpenStreetMap</a>"
+    }
+  },
+  "layers": [
+    {"id": "background",      "type": "background", "paint": {"background-color": "#F5F5F2"}},
+    {"id": "earth",           "type": "fill", "source": "protomaps", "source-layer": "earth",     "paint": {"fill-color": "#EFEFEA"}},
+    {"id": "landcover",       "type": "fill", "source": "protomaps", "source-layer": "landcover", "paint": {"fill-color": "#E8E8E1", "fill-opacity": 0.5}},
+    {"id": "landuse-park",    "type": "fill", "source": "protomaps", "source-layer": "landuse",   "filter": ["==", ["get", "kind"], "park"],          "paint": {"fill-color": "#DDEAD3"}},
+    {"id": "landuse-school",  "type": "fill", "source": "protomaps", "source-layer": "landuse",   "filter": ["==", ["get", "kind"], "school"],        "paint": {"fill-color": "#EBE6D6"}},
+    {"id": "landuse-hospital","type": "fill", "source": "protomaps", "source-layer": "landuse",   "filter": ["==", ["get", "kind"], "hospital"],      "paint": {"fill-color": "#EFE0DC"}},
+    {"id": "water",           "type": "fill", "source": "protomaps", "source-layer": "water",     "paint": {"fill-color": "#D5E6E8"}},
+    {"id": "buildings",       "type": "fill", "source": "protomaps", "source-layer": "buildings", "minzoom": 13, "paint": {"fill-color": "#EAEAE3", "fill-outline-color": "#DDDDD4"}},
+    {"id": "roads-minor",     "type": "line", "source": "protomaps", "source-layer": "roads",     "filter": ["in", ["get", "kind"], ["literal", ["minor_road", "path"]]], "minzoom": 12, "paint": {"line-color": "#FFFFFF", "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.3, 16, 2.5]}},
+    {"id": "roads-medium",    "type": "line", "source": "protomaps", "source-layer": "roads",     "filter": ["==", ["get", "kind"], "medium_road"],   "paint": {"line-color": "#FFFFFF", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.4, 16, 4]}},
+    {"id": "roads-major",     "type": "line", "source": "protomaps", "source-layer": "roads",     "filter": ["==", ["get", "kind"], "major_road"],    "paint": {"line-color": "#FFFFFF", "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.8, 16, 6]}},
+    {"id": "highway",         "type": "line", "source": "protomaps", "source-layer": "roads",     "filter": ["==", ["get", "kind"], "highway"],      "paint": {"line-color": "#F5C99E", "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1, 16, 8]}},
+    {"id": "boundaries",      "type": "line", "source": "protomaps", "source-layer": "boundaries","paint": {"line-color": "#B5B5AA", "line-width": 0.5, "line-dasharray": [3, 2]}},
+    {"id": "places",          "type": "symbol", "source": "protomaps", "source-layer": "places",  "filter": ["in", ["get", "kind"], ["literal", ["locality", "neighbourhood", "country"]]], "layout": {"text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": ["interpolate", ["linear"], ["zoom"], 8, 11, 14, 14], "text-padding": 4, "text-letter-spacing": 0.05}, "paint": {"text-color": "#444", "text-halo-color": "#FFF", "text-halo-width": 1.5}},
+    {"id": "road-label",      "type": "symbol", "source": "protomaps", "source-layer": "roads",   "minzoom": 13, "filter": ["has", "name"], "layout": {"text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 11, "symbol-placement": "line", "text-padding": 4}, "paint": {"text-color": "#666", "text-halo-color": "#FFF", "text-halo-width": 1.5}}
+  ]
+}
