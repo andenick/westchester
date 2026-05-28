@@ -6,7 +6,13 @@ import { initSidebar } from './ui/sidebar';
 import { initLegend } from './ui/legend';
 import { initLayerToggles } from './ui/layer-toggles';
 import { initFilters } from './ui/filters';
+import { readHashIntoStore, bindHashSync } from './state/hash';
 import './styles/main.css';
+
+// Read the URL hash BEFORE the store is observed by UI components so the first
+// render uses the restored state. The map's own viewport (z/lat/lng) is still
+// owned by MapLibre's `hash: true`; we only read &layers / &muni / &cov here.
+readHashIntoStore();
 
 const map = initMap('map');
 
@@ -20,7 +26,13 @@ map.on('load', () => {
   // initFilters is async (fetches /data/municipalities.geojson) but the map.on
   // handler stays sync — fire-and-forget; UI appears as soon as the fetch
   // resolves. Errors propagate to console for diagnostics.
-  void initFilters(map).catch((err) => console.error('initFilters failed', err));
+  void initFilters(map)
+    .then(() => {
+      // Bind hash sync AFTER filters init so the first writeHash() reflects
+      // the post-restore state and the dropdowns are present in the DOM.
+      bindHashSync(map);
+    })
+    .catch((err) => console.error('initFilters failed', err));
   initLegend();
 });
 
