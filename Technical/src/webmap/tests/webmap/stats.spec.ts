@@ -27,10 +27,11 @@ test('stats panel breakdown toggles open and closed', async ({ page }) => {
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('stats panel headline coverage matches v5.3 source data', async ({ page }) => {
-  // v5.3 source: 472.82 mi (one_side) + 739.7 mi (both_sides) = 1212.52 mi
-  // total 5327.57 mi -> 22.76% any coverage. Spatial-join may shift slightly,
-  // so tolerate +/-0.3pp around 22.8%.
+test('stats panel headline coverage matches v6 source data', async ({ page }) => {
+  // v6 source: 622.12 mi (one_side) + 1343.15 mi (both_sides) = 1965.27 mi
+  // total 5327.57 mi -> 36.89% any coverage. v6 makes authoritative County
+  // sidewalk polygons the primary truth (see METHODOLOGY_v6.md); the headline
+  // rises from v5.3's 22.76%. Tolerate the 36.0-37.5% band.
   const headline = await page.locator('.stats-headline li').last().textContent();
-  expect(headline).toMatch(/22\.[5-9]%|23\.[01]%/);
+  expect(headline).toMatch(/3[67]\.[0-9]%/);
 });

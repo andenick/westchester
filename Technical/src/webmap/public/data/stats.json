@@ -1,69 +1,50 @@
 {
-  "as_of": "2025-11-28",
-  "version": "v5.3",
+  "as_of": "2026-05-28",
+  "version": "v6",
+  "methodology_version": "v6",
   "totals": {
     "segments": 60626,
     "miles": 5327.57,
-    "pct_any_coverage": 22.76
+    "pct_any_coverage": 36.89
   },
   "by_class": {
     "none": {
-      "segments": 41679,
-      "segments_pct": 68.74773199617326,
-      "miles": 4115.05,
-      "miles_pct": 77.2406263397619
+      "segments": 35423,
+      "segments_pct": 58.428726948833834,
+      "miles": 3362.3,
+      "miles_pct": 63.11134065585819
     },
     "one_side": {
-      "segments": 7434,
-      "segments_pct": 12.262065780358263,
-      "miles": 472.82,
-      "miles_pct": 8.8749163194991
+      "segments": 7706,
+      "segments_pct": 12.710718173720844,
+      "miles": 622.12,
+      "miles_pct": 11.677301103599167
     },
     "both_sides": {
-      "segments": 11513,
-      "segments_pct": 18.99020222346848,
-      "miles": 739.7,
-      "miles_pct": 13.884457340738992
+      "segments": 17497,
+      "segments_pct": 28.86055487744532,
+      "miles": 1343.15,
+      "miles_pct": 25.21135824054264
     }
   },
   "by_municipality": [
     {
-      "name": "North Salem",
-      "segments": 1197,
-      "miles": 160.67,
-      "pct_any_coverage": 0.89,
-      "by_class": {
-        "none": {
-          "segments": 1162,
-          "miles": 159.23
-        },
-        "one_side": {
-          "segments": 26,
-          "miles": 1.19
-        },
-        "both_sides": {
-          "segments": 9,
-          "miles": 0.24
-        }
-      }
-    },
-    {
       "name": "Pound Ridge",
       "segments": 1040,
       "miles": 130.27,
-      "pct_any_coverage": 1.31,
+      "pct_any_coverage": 3.29,
       "by_class": {
         "none": {
-          "segments": 1028,
-          "miles": 128.56
+          "segments": 1006,
+          "miles": 125.99
         },
         "one_side": {
-          "segments": 10,
-          "miles": 1.51
+          "segments": 23,
+          "miles": 2.61
         },
         "both_sides": {
-          "segments": 2,
-          "miles": 0.2
+          "segments": 11,
+          "miles": 1.68
         }
       }
     },
@@ -71,59 +52,59 @@
       "name": "Lewisboro",
       "segments": 1555,
       "miles": 188.66,
-      "pct_any_coverage": 2.03,
+      "pct_any_coverage": 6.0,
       "by_class": {
         "none": {
-          "segments": 1484,
-          "miles": 184.83
+          "segments": 1409,
+          "miles": 177.34
         },
         "one_side": {
-          "segments": 53,
-          "miles": 2.82
+          "segments": 98,
+          "miles": 7.93
         },
         "both_sides": {
-          "segments": 18,
-          "miles": 1.01
+          "segments": 48,
+          "miles": 3.39
+        }
+      }
+    },
+    {
+      "name": "North Salem",
+      "segments": 1197,
+      "miles": 160.67,
+      "pct_any_coverage": 6.78,
+      "by_class": {
+        "none": {
+          "segments": 1116,
+          "miles": 149.78
+        },
+        "one_side": {
+          "segments": 59,
+          "miles": 8.7
+        },
+        "both_sides": {
+          "segments": 22,
+          "miles": 2.19
         }
       }
     },
     {
       "name": "Somers",
-      "segments": 2523,
+      "segments": 2524,
       "miles": 256.31,
-      "pct_any_coverage": 3.1,
+      "pct_any_coverage": 11.39,
       "by_class": {
         "none": {
-          "segments": 2398,
-          "miles": 248.35
+          "segments": 2252,
+          "miles": 227.11
         },
         "one_side": {
-          "segments": 109,
-          "miles": 6.96
+          "segments": 173,
+          "miles": 17.58
         },
         "both_sides": {
-          "segments": 16,
-          "miles": 0.99
-        }
-      }
-    },
-    {
-      "name": "North Castle",
-      "segments": 1577,
-      "miles": 189.11,
-      "pct_any_coverage": 3.51,
-      "by_class": {
-        "none": {
-          "segments": 1477,
-          "miles": 182.47
-        },
-        "one_side": {
-          "segments": 69,
-          "miles": 5.07
-        },
-        "both_sides": {
-          "segments": 31,
-          "miles": 1.56
+          "segments": 99,
+          "miles": 11.62
         }
       }
     },
@@ -131,19 +112,39 @@
       "name": "New Castle",
       "segments": 1925,
       "miles": 214.81,
-      "pct_any_coverage": 3.96,
+      "pct_any_coverage": 11.63,
       "by_class": {
         "none": {
-          "segments": 1791,
-          "miles": 206.32
+          "segments": 1675,
+          "miles": 189.83
         },
         "one_side": {
-          "segments": 90,
-          "miles": 6.71
+          "segments": 145,
+          "miles": 14.35
         },
         "both_sides": {
-          "segments": 44,
-          "miles": 1.79
+          "segments": 105,
+          "miles": 10.63
+        }
+      }
+    },
+    {
+      "name": "North Castle",
+      "segments": 1576,
+      "miles": 189.09,
+      "pct_any_coverage": 11.86,
+      "by_class": {
+        "none": {
+          "segments": 1387,
+          "miles": 166.67
+        },
+        "one_side": {
+          "segments": 105,
+          "miles": 13.25
+        },
+        "both_sides": {
+          "segments": 84,
+          "miles": 9.17
         }
       }
     },
@@ -151,19 +152,19 @@
       "name": "Bedford",
       "segments": 2410,
       "miles": 286.42,
-      "pct_any_coverage": 6.56,
+      "pct_any_coverage": 16.01,
       "by_class": {
         "none": {
-          "segments": 2099,
-          "miles": 267.62
+          "segments": 1921,
+          "miles": 240.56
         },
         "one_side": {
-          "segments": 210,
-          "miles": 13.75
+          "segments": 217,
+          "miles": 21.52
         },
         "both_sides": {
-          "segments": 101,
-          "miles": 5.05
+          "segments": 272,
+          "miles": 24.34
         }
       }
     },
@@ -171,39 +172,19 @@
       "name": "Yorktown",
       "segments": 3129,
       "miles": 359.36,
-      "pct_any_coverage": 9.23,
+      "pct_any_coverage": 20.59,
       "by_class": {
         "none": {
-          "segments": 2673,
-          "miles": 326.19
+          "segments": 2403,
+          "miles": 285.35
         },
         "one_side": {
-          "segments": 359,
-          "miles": 26.82
+          "segments": 441,
+          "miles": 44.41
         },
         "both_sides": {
-          "segments": 97,
-          "miles": 6.35
-        }
-      }
-    },
-    {
-      "name": "Briarcliff Manor",
-      "segments": 797,
-      "miles": 80.89,
-      "pct_any_coverage": 9.35,
-      "by_class": {
-        "none": {
-          "segments": 682,
-          "miles": 73.33
-        },
-        "one_side": {
-          "segments": 78,
-          "miles": 5.59
-        },
-        "both_sides": {
-          "segments": 37,
-          "miles": 1.97
+          "segments": 285,
+          "miles": 29.6
         }
       }
     },
@@ -211,99 +192,119 @@
       "name": "Cortlandt",
       "segments": 3756,
       "miles": 387.18,
-      "pct_any_coverage": 11.35,
+      "pct_any_coverage": 23.83,
       "by_class": {
         "none": {
-          "segments": 3137,
-          "miles": 343.23
+          "segments": 2758,
+          "miles": 294.9
         },
         "one_side": {
-          "segments": 364,
-          "miles": 25.45
+          "segments": 494,
+          "miles": 44.26
         },
         "both_sides": {
-          "segments": 255,
-          "miles": 18.5
+          "segments": 504,
+          "miles": 48.02
         }
       }
     },
     {
       "name": "Mount Pleasant",
-      "segments": 5186,
-      "miles": 440.17,
-      "pct_any_coverage": 11.42,
+      "segments": 5189,
+      "miles": 440.2,
+      "pct_any_coverage": 25.87,
       "by_class": {
         "none": {
-          "segments": 4316,
-          "miles": 389.91
+          "segments": 3778,
+          "miles": 326.29
         },
         "one_side": {
-          "segments": 514,
-          "miles": 29.55
+          "segments": 687,
+          "miles": 52.23
         },
         "both_sides": {
-          "segments": 356,
-          "miles": 20.7
+          "segments": 724,
+          "miles": 61.67
+        }
+      }
+    },
+    {
+      "name": "Briarcliff Manor",
+      "segments": 796,
+      "miles": 80.89,
+      "pct_any_coverage": 28.65,
+      "by_class": {
+        "none": {
+          "segments": 593,
+          "miles": 57.72
+        },
+        "one_side": {
+          "segments": 112,
+          "miles": 11.93
+        },
+        "both_sides": {
+          "segments": 91,
+          "miles": 11.24
         }
       }
     },
     {
       "name": "Harrison",
-      "segments": 5316,
-      "miles": 467.5,
-      "pct_any_coverage": 15.58,
+      "segments": 5315,
+      "miles": 467.25,
+      "pct_any_coverage": 30.14,
       "by_class": {
         "none": {
-          "segments": 4174,
-          "miles": 394.66
+          "segments": 3599,
+          "miles": 326.43
         },
         "one_side": {
-          "segments": 410,
-          "miles": 28.63
+          "segments": 610,
+          "miles": 52.37
         },
         "both_sides": {
-          "segments": 732,
-          "miles": 44.2
+          "segments": 1106,
+          "miles": 88.45
         }
       }
     },
     {
       "name": "Rye Brook",
-      "segments": 808,
-      "miles": 60.47,
-      "pct_any_coverage": 19.27,
+      "segments": 807,
+      "miles": 60.56,
+      "pct_any_coverage": 37.86,
       "by_class": {
         "none": {
-          "segments": 615,
-          "miles": 48.82
+          "segments": 516,
+          "miles": 37.63
         },
         "one_side": {
-          "segments": 127,
-          "miles": 8.37
+          "segments": 137,
+          "miles": 10.14
         },
         "both_sides": {
-          "segments": 66,
-          "miles": 3.28
+          "segments": 154,
+          "miles": 12.79
         }
       }
     },
     {
-      "name": "Ardsley",
-      "segments": 345,
-      "miles": 24.69,
-      "pct_any_coverage": 20.41,
+      "name": "Sleepy Hollow",
+      "segments": 724,
+      "miles": 49.3,
+      "pct_any_coverage": 39.03,
       "by_class": {
         "none": {
-          "segments": 227,
-          "miles": 19.66
+          "segments": 429,
+          "miles": 30.06
         },
         "one_side": {
-          "segments": 75,
-          "miles": 3.54
+          "segments": 91,
+          "miles": 5.12
         },
         "both_sides": {
-          "segments": 43,
-          "miles": 1.5
+          "segments": 204,
+          "miles": 14.12
         }
       }
     },
@@ -311,79 +312,79 @@
       "name": "Irvington",
       "segments": 650,
       "miles": 45.58,
-      "pct_any_coverage": 20.91,
+      "pct_any_coverage": 39.91,
       "by_class": {
         "none": {
-          "segments": 497,
-          "miles": 36.05
+          "segments": 437,
+          "miles": 27.39
         },
         "one_side": {
-          "segments": 104,
-          "miles": 6.24
+          "segments": 109,
+          "miles": 10.39
         },
         "both_sides": {
-          "segments": 49,
-          "miles": 3.29
+          "segments": 104,
+          "miles": 7.8
         }
       }
     },
     {
       "name": "Scarsdale",
-      "segments": 2589,
-      "miles": 229.31,
-      "pct_any_coverage": 20.98,
+      "segments": 2588,
+      "miles": 229.24,
+      "pct_any_coverage": 42.06,
       "by_class": {
         "none": {
-          "segments": 1896,
-          "miles": 181.2
+          "segments": 1498,
+          "miles": 132.82
         },
         "one_side": {
-          "segments": 517,
-          "miles": 40.14
+          "segments": 578,
+          "miles": 51.62
         },
         "both_sides": {
-          "segments": 176,
-          "miles": 7.97
+          "segments": 512,
+          "miles": 44.8
         }
       }
     },
     {
       "name": "Greenburgh",
-      "segments": 7022,
-      "miles": 553.05,
-      "pct_any_coverage": 21.75,
+      "segments": 7020,
+      "miles": 553.03,
+      "pct_any_coverage": 43.45,
       "by_class": {
         "none": {
-          "segments": 5113,
-          "miles": 432.76
+          "segments": 4185,
+          "miles": 312.74
         },
         "one_side": {
-          "segments": 1128,
-          "miles": 73.77
+          "segments": 1216,
+          "miles": 94.47
         },
         "both_sides": {
-          "segments": 781,
-          "miles": 46.52
+          "segments": 1619,
+          "miles": 145.82
         }
       }
     },
     {
-      "name": "Elmsford",
-      "segments": 542,
-      "miles": 31.68,
-      "pct_any_coverage": 24.08,
+      "name": "Ardsley",
+      "segments": 345,
+      "miles": 24.69,
+      "pct_any_coverage": 43.7,
       "by_class": {
         "none": {
-          "segments": 409,
-          "miles": 24.05
+          "segments": 179,
+          "miles": 13.91
         },
         "one_side": {
-          "segments": 88,
-          "miles": 5.11
+          "segments": 87,
+          "miles": 5.05
         },
         "both_sides": {
-          "segments": 45,
-          "miles": 2.52
+          "segments": 79,
+          "miles": 5.74
         }
       }
     },
@@ -391,19 +392,59 @@
       "name": "Croton-on-Hudson",
       "segments": 836,
       "miles": 76.96,
-      "pct_any_coverage": 26.72,
+      "pct_any_coverage": 46.4,
       "by_class": {
         "none": {
-          "segments": 544,
-          "miles": 56.4
+          "segments": 432,
+          "miles": 41.25
         },
         "one_side": {
-          "segments": 133,
-          "miles": 8.03
+          "segments": 155,
+          "miles": 13.1
         },
         "both_sides": {
-          "segments": 159,
-          "miles": 12.53
+          "segments": 249,
+          "miles": 22.61
+        }
+      }
+    },
+    {
+      "name": "Ossining",
+      "segments": 2784,
+      "miles": 229.02,
+      "pct_any_coverage": 48.54,
+      "by_class": {
+        "none": {
+          "segments": 1458,
+          "miles": 117.86
+        },
+        "one_side": {
+          "segments": 446,
+          "miles": 39.27
+        },
+        "both_sides": {
+          "segments": 880,
+          "miles": 71.89
+        }
+      }
+    },
+    {
+      "name": "Elmsford",
+      "segments": 543,
+      "miles": 31.69,
+      "pct_any_coverage": 51.25,
+      "by_class": {
+        "none": {
+          "segments": 313,
+          "miles": 15.44
+        },
+        "one_side": {
+          "segments": 106,
+          "miles": 6.51
+        },
+        "both_sides": {
+          "segments": 124,
+          "miles": 9.73
         }
       }
     },
@@ -411,219 +452,79 @@
       "name": "Buchanan",
       "segments": 240,
       "miles": 18.96,
-      "pct_any_coverage": 27.53,
+      "pct_any_coverage": 53.11,
       "by_class": {
         "none": {
-          "segments": 175,
-          "miles": 13.75
+          "segments": 134,
+          "miles": 8.88
         },
         "one_side": {
-          "segments": 41,
-          "miles": 3.65
+          "segments": 42,
+          "miles": 3.31
         },
         "both_sides": {
-          "segments": 24,
-          "miles": 1.57
-        }
-      }
-    },
-    {
-      "name": "Sleepy Hollow",
-      "segments": 722,
-      "miles": 49.28,
-      "pct_any_coverage": 29.06,
-      "by_class": {
-        "none": {
-          "segments": 491,
-          "miles": 34.97
-        },
-        "one_side": {
-          "segments": 92,
-          "miles": 5.03
-        },
-        "both_sides": {
-          "segments": 139,
-          "miles": 9.29
-        }
-      }
-    },
-    {
-      "name": "Ossining",
-      "segments": 2785,
-      "miles": 229.03,
-      "pct_any_coverage": 29.57,
-      "by_class": {
-        "none": {
-          "segments": 1803,
-          "miles": 161.31
-        },
-        "one_side": {
-          "segments": 404,
-          "miles": 25.2
-        },
-        "both_sides": {
-          "segments": 578,
-          "miles": 42.52
-        }
-      }
-    },
-    {
-      "name": "Tarrytown",
-      "segments": 712,
-      "miles": 53.39,
-      "pct_any_coverage": 31.76,
-      "by_class": {
-        "none": {
-          "segments": 433,
-          "miles": 36.44
-        },
-        "one_side": {
-          "segments": 115,
-          "miles": 6.8
-        },
-        "both_sides": {
-          "segments": 164,
-          "miles": 10.16
-        }
-      }
-    },
-    {
-      "name": "Pleasantville",
-      "segments": 449,
-      "miles": 33.92,
-      "pct_any_coverage": 33.76,
-      "by_class": {
-        "none": {
-          "segments": 254,
-          "miles": 22.46
-        },
-        "one_side": {
-          "segments": 87,
-          "miles": 4.45
-        },
-        "both_sides": {
-          "segments": 108,
-          "miles": 7.0
-        }
-      }
-    },
-    {
-      "name": "Dobbs Ferry",
-      "segments": 642,
-      "miles": 48.02,
-      "pct_any_coverage": 33.96,
-      "by_class": {
-        "none": {
-          "segments": 359,
-          "miles": 31.71
-        },
-        "one_side": {
-          "segments": 155,
-          "miles": 9.43
-        },
-        "both_sides": {
-          "segments": 128,
-          "miles": 6.88
+          "segments": 64,
+          "miles": 6.76
         }
       }
     },
     {
       "name": "Eastchester",
-      "segments": 1627,
-      "miles": 115.51,
-      "pct_any_coverage": 36.06,
+      "segments": 1625,
+      "miles": 115.37,
+      "pct_any_coverage": 53.8,
       "by_class": {
         "none": {
-          "segments": 924,
-          "miles": 73.86
+          "segments": 747,
+          "miles": 53.3
         },
         "one_side": {
-          "segments": 264,
-          "miles": 16.41
+          "segments": 231,
+          "miles": 14.86
         },
         "both_sides": {
-          "segments": 439,
-          "miles": 25.24
-        }
-      }
-    },
-    {
-      "name": "White Plains",
-      "segments": 2750,
-      "miles": 185.61,
-      "pct_any_coverage": 38.34,
-      "by_class": {
-        "none": {
-          "segments": 1538,
-          "miles": 114.45
-        },
-        "one_side": {
-          "segments": 428,
-          "miles": 23.81
-        },
-        "both_sides": {
-          "segments": 784,
-          "miles": 47.35
+          "segments": 647,
+          "miles": 47.21
         }
       }
     },
     {
       "name": "Rye",
-      "segments": 3257,
-      "miles": 231.46,
-      "pct_any_coverage": 40.57,
+      "segments": 3256,
+      "miles": 231.55,
+      "pct_any_coverage": 57.42,
       "by_class": {
         "none": {
-          "segments": 1768,
-          "miles": 137.54
+          "segments": 1372,
+          "miles": 98.6
         },
         "one_side": {
-          "segments": 482,
-          "miles": 27.95
+          "segments": 437,
+          "miles": 28.76
         },
         "both_sides": {
-          "segments": 1007,
-          "miles": 65.96
+          "segments": 1447,
+          "miles": 104.19
         }
       }
     },
     {
-      "name": "Hastings-on-Hudson",
-      "segments": 518,
-      "miles": 41.32,
-      "pct_any_coverage": 40.83,
+      "name": "Bronxville",
+      "segments": 425,
+      "miles": 23.7,
+      "pct_any_coverage": 58.44,
       "by_class": {
         "none": {
-          "segments": 254,
-          "miles": 24.44
+          "segments": 161,
+          "miles": 9.84
         },
         "one_side": {
-          "segments": 127,
-          "miles": 7.84
+          "segments": 95,
+          "miles": 4.48
         },
         "both_sides": {
-          "segments": 137,
-          "miles": 9.03
-        }
-      }
-    },
-    {
-      "name": "Mount Kisco",
-      "segments": 1211,
-      "miles": 90.52,
-      "pct_any_coverage": 41.58,
-      "by_class": {
-        "none": {
-          "segments": 679,
-          "miles": 52.87
-        },
-        "one_side": {
-          "segments": 256,
-          "miles": 18.53
-        },
-        "both_sides": {
-          "segments": 276,
-          "miles": 19.11
+          "segments": 169,
+          "miles": 9.37
         }
       }
     },
@@ -631,59 +532,159 @@
       "name": "Mamaroneck",
       "segments": 2902,
       "miles": 197.2,
-      "pct_any_coverage": 43.87,
+      "pct_any_coverage": 58.48,
       "by_class": {
         "none": {
-          "segments": 1495,
-          "miles": 110.69
+          "segments": 1209,
+          "miles": 81.86
         },
         "one_side": {
-          "segments": 469,
-          "miles": 28.68
+          "segments": 357,
+          "miles": 25.06
         },
         "both_sides": {
-          "segments": 938,
-          "miles": 57.83
+          "segments": 1336,
+          "miles": 90.27
         }
       }
     },
     {
-      "name": "Bronxville",
-      "segments": 424,
-      "miles": 23.68,
-      "pct_any_coverage": 44.08,
+      "name": "White Plains",
+      "segments": 2752,
+      "miles": 185.69,
+      "pct_any_coverage": 58.7,
       "by_class": {
         "none": {
-          "segments": 209,
-          "miles": 13.24
+          "segments": 1156,
+          "miles": 76.68
         },
         "one_side": {
-          "segments": 95,
-          "miles": 4.59
+          "segments": 372,
+          "miles": 24.96
         },
         "both_sides": {
-          "segments": 120,
-          "miles": 5.85
+          "segments": 1224,
+          "miles": 84.05
         }
       }
     },
     {
       "name": "New Rochelle",
-      "segments": 3246,
-      "miles": 214.56,
-      "pct_any_coverage": 44.85,
+      "segments": 3245,
+      "miles": 214.47,
+      "pct_any_coverage": 58.91,
       "by_class": {
         "none": {
-          "segments": 1666,
-          "miles": 118.32
+          "segments": 1349,
+          "miles": 88.12
         },
         "one_side": {
-          "segments": 446,
-          "miles": 23.69
+          "segments": 391,
+          "miles": 25.78
         },
         "both_sides": {
-          "segments": 1134,
-          "miles": 72.55
+          "segments": 1505,
+          "miles": 100.56
+        }
+      }
+    },
+    {
+      "name": "Mount Kisco",
+      "segments": 1211,
+      "miles": 90.52,
+      "pct_any_coverage": 59.68,
+      "by_class": {
+        "none": {
+          "segments": 541,
+          "miles": 36.5
+        },
+        "one_side": {
+          "segments": 204,
+          "miles": 16.48
+        },
+        "both_sides": {
+          "segments": 466,
+          "miles": 37.54
+        }
+      }
+    },
+    {
+      "name": "Tarrytown",
+      "segments": 711,
+      "miles": 53.38,
+      "pct_any_coverage": 60.18,
+      "by_class": {
+        "none": {
+          "segments": 313,
+          "miles": 21.25
+        },
+        "one_side": {
+          "segments": 129,
+          "miles": 10.68
+        },
+        "both_sides": {
+          "segments": 269,
+          "miles": 21.44
+        }
+      }
+    },
+    {
+      "name": "Pleasantville",
+      "segments": 449,
+      "miles": 33.92,
+      "pct_any_coverage": 61.59,
+      "by_class": {
+        "none": {
+          "segments": 187,
+          "miles": 13.02
+        },
+        "one_side": {
+          "segments": 60,
+          "miles": 5.02
+        },
+        "both_sides": {
+          "segments": 202,
+          "miles": 15.87
+        }
+      }
+    },
+    {
+      "name": "Dobbs Ferry",
+      "segments": 642,
+      "miles": 48.02,
+      "pct_any_coverage": 65.74,
+      "by_class": {
+        "none": {
+          "segments": 239,
+          "miles": 16.45
+        },
+        "one_side": {
+          "segments": 154,
+          "miles": 11.51
+        },
+        "both_sides": {
+          "segments": 249,
+          "miles": 20.06
+        }
+      }
+    },
+    {
+      "name": "Hastings-on-Hudson",
+      "segments": 518,
+      "miles": 41.32,
+      "pct_any_coverage": 69.1,
+      "by_class": {
+        "none": {
+          "segments": 170,
+          "miles": 12.77
+        },
+        "one_side": {
+          "segments": 120,
+          "miles": 9.17
+        },
+        "both_sides": {
+          "segments": 228,
+          "miles": 19.38
         }
       }
     },
@@ -691,39 +692,39 @@
       "name": "Peekskill",
       "segments": 1093,
       "miles": 80.41,
-      "pct_any_coverage": 52.74,
+      "pct_any_coverage": 74.63,
       "by_class": {
         "none": {
-          "segments": 494,
-          "miles": 38.0
+          "segments": 311,
+          "miles": 20.4
         },
         "one_side": {
-          "segments": 240,
-          "miles": 16.47
+          "segments": 247,
+          "miles": 18.75
         },
         "both_sides": {
-          "segments": 359,
-          "miles": 25.94
+          "segments": 535,
+          "miles": 41.26
         }
       }
     },
     {
       "name": "Yonkers",
       "segments": 6031,
-      "miles": 447.63,
-      "pct_any_coverage": 56.25,
+      "miles": 447.64,
+      "pct_any_coverage": 77.63,
       "by_class": {
         "none": {
-          "segments": 2142,
-          "miles": 195.82
+          "segments": 1337,
+          "miles": 100.12
         },
         "one_side": {
-          "segments": 1099,
-          "miles": 70.42
+          "segments": 856,
+          "miles": 66.4
         },
         "both_sides": {
-          "segments": 2790,
-          "miles": 181.39
+          "segments": 3838,
+          "miles": 281.12
         }
       }
     },
@@ -731,19 +732,39 @@
       "name": "Larchmont",
       "segments": 462,
       "miles": 25.71,
-      "pct_any_coverage": 68.84,
+      "pct_any_coverage": 79.92,
       "by_class": {
         "none": {
-          "segments": 149,
-          "miles": 8.01
+          "segments": 104,
+          "miles": 5.17
         },
         "one_side": {
-          "segments": 155,
-          "miles": 9.18
+          "segments": 88,
+          "miles": 4.36
         },
         "both_sides": {
-          "segments": 158,
-          "miles": 8.52
+          "segments": 270,
+          "miles": 16.19
+        }
+      }
+    },
+    {
+      "name": "Port Chester",
+      "segments": 767,
+      "miles": 50.91,
+      "pct_any_coverage": 86.62,
+      "by_class": {
+        "none": {
+          "segments": 99,
+          "miles": 6.81
+        },
+        "one_side": {
+          "segments": 40,
+          "miles": 2.08
+        },
+        "both_sides": {
+          "segments": 628,
+          "miles": 42.02
         }
       }
     },
@@ -751,99 +772,79 @@
       "name": "Pelham Manor",
       "segments": 409,
       "miles": 30.97,
-      "pct_any_coverage": 70.19,
+      "pct_any_coverage": 90.2,
       "by_class": {
         "none": {
-          "segments": 99,
-          "miles": 9.24
+          "segments": 51,
+          "miles": 3.03
         },
         "one_side": {
-          "segments": 93,
-          "miles": 6.46
+          "segments": 60,
+          "miles": 3.49
         },
         "both_sides": {
-          "segments": 217,
-          "miles": 15.28
-        }
-      }
-    },
-    {
-      "name": "Tuckahoe",
-      "segments": 227,
-      "miles": 16.29,
-      "pct_any_coverage": 75.8,
-      "by_class": {
-        "none": {
-          "segments": 42,
-          "miles": 3.95
-        },
-        "one_side": {
-          "segments": 43,
-          "miles": 3.28
-        },
-        "both_sides": {
-          "segments": 142,
-          "miles": 9.07
-        }
-      }
-    },
-    {
-      "name": "Port Chester",
-      "segments": 766,
-      "miles": 50.9,
-      "pct_any_coverage": 78.04,
-      "by_class": {
-        "none": {
-          "segments": 149,
-          "miles": 11.18
-        },
-        "one_side": {
-          "segments": 92,
-          "miles": 4.29
-        },
-        "both_sides": {
-          "segments": 525,
-          "miles": 35.43
-        }
-      }
-    },
-    {
-      "name": "Pelham",
-      "segments": 1047,
-      "miles": 77.2,
-      "pct_any_coverage": 79.62,
-      "by_class": {
-        "none": {
-          "segments": 173,
-          "miles": 15.73
-        },
-        "one_side": {
-          "segments": 177,
-          "miles": 10.94
-        },
-        "both_sides": {
-          "segments": 697,
-          "miles": 50.53
+          "segments": 298,
+          "miles": 24.45
         }
       }
     },
     {
       "name": "Mount Vernon",
       "segments": 1718,
-      "miles": 114.0,
-      "pct_any_coverage": 85.28,
+      "miles": 114.06,
+      "pct_any_coverage": 93.79,
       "by_class": {
         "none": {
-          "segments": 278,
-          "miles": 16.78
+          "segments": 147,
+          "miles": 7.08
         },
         "one_side": {
-          "segments": 194,
-          "miles": 10.13
+          "segments": 139,
+          "miles": 6.83
         },
         "both_sides": {
-          "segments": 1246,
-          "miles": 87.09
+          "segments": 1432,
+          "miles": 100.15
+        }
+      }
+    },
+    {
+      "name": "Tuckahoe",
+      "segments": 226,
+      "miles": 16.28,
+      "pct_any_coverage": 94.24,
+      "by_class": {
+        "none": {
+          "segments": 19,
+          "miles": 0.93
+        },
+        "one_side": {
+          "segments": 24,
+          "miles": 1.62
+        },
+        "both_sides": {
+          "segments": 183,
+          "miles": 13.72
+        }
+      }
+    },
+    {
+      "name": "Pelham",
+      "segments": 1049,
+      "miles": 77.39,
+      "pct_any_coverage": 94.95,
+      "by_class": {
+        "none": {
+          "segments": 77,
+          "miles": 3.91
+        },
+        "one_side": {
+          "segments": 126,
+          "miles": 8.47
+        },
+        "both_sides": {
+          "segments": 846,
+          "miles": 65.01
         }
       }
     }

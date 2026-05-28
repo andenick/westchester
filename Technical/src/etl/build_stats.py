@@ -1,28 +1,44 @@
-"""Build summary stats for the public webmap from v5.3 sidewalk GeoJSON.
+"""Build summary stats for the public webmap from sidewalk data.
 
-Reads:
+Default (v5.3) reads:
   - TAYLOR_DELIVERABLES_v5.3/westchester_sidewalk_v5.3.geojson (EPSG:2260)
+
+With ``--source v6`` reads the municipality-enriched v6 parquet:
+  - Technical/data/processed/westchester_sidewalk_v6_enriched.parquet (EPSG:4326)
+
+Both also read:
   - Westchester/Technical/src/webmap/public/data/municipalities.geojson (EPSG:4326)
 
 Writes:
   - Westchester/Technical/src/webmap/public/data/stats.json
+
+The output JSON schema is identical across versions so the frontend stats panel
+needs no change; only ``version`` / ``methodology_version`` and the numbers move.
 """
 from __future__ import annotations
 import json
+import sys
 from pathlib import Path
 import geopandas as gpd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]  # Westchester/
 SRC_GEOJSON = PROJECT_ROOT.parent / "TAYLOR_DELIVERABLES_v5.3" / "westchester_sidewalk_v5.3.geojson"
+V6_PARQUET = PROJECT_ROOT / "Technical/data/processed/westchester_sidewalk_v6_enriched.parquet"
 MUNI_GEOJSON = PROJECT_ROOT / "Technical/src/webmap/public/data/municipalities.geojson"
 OUT_JSON = PROJECT_ROOT / "Technical/src/webmap/public/data/stats.json"
 
 COVERAGE_BUCKETS = ["none", "one_side", "both_sides"]
 
 
-def main() -> None:
-    print(f"Reading {SRC_GEOJSON}")
-    segs = gpd.read_file(SRC_GEOJSON)
+def main(source: str = "v5.3") -> None:
+    if source == "v6":
+        version, as_of = "v6", "2026-05-28"
+        print(f"Reading {V6_PARQUET}")
+        segs = gpd.read_parquet(V6_PARQUET)
+    else:
+        version, as_of = "v5.3", "2025-11-28"
+        print(f"Reading {SRC_GEOJSON}")
+        segs = gpd.read_file(SRC_GEOJSON)
     print(f"  {len(segs):,} segments, CRS={segs.crs}")
 
     # Reproject to 2260 (NY State Plane US ft) for length math; 4326 for joins
@@ -93,8 +109,9 @@ def main() -> None:
     pct_any = (miles_any / total_mi * 100.0) if total_mi else 0.0
 
     stats = {
-        "as_of": "2025-11-28",
-        "version": "v5.3",
+        "as_of": as_of,
+        "version": version,
+        "methodology_version": version,
         "totals": {
             "segments": total_segments,
             "miles": round(total_mi, 2),
@@ -113,4 +130,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    src = "v5.3"
+    if "--source" in sys.argv:
+        src = sys.argv[sys.argv.index("--source") + 1]
+    main(source=src)
