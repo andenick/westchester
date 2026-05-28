@@ -7,6 +7,8 @@ import { initLegend } from './ui/legend';
 import { initLayerToggles } from './ui/layer-toggles';
 import { initFilters } from './ui/filters';
 import { initSearch } from './ui/search';
+import { initShare } from './ui/share';
+import { initMobileDrawer } from './ui/mobile-drawer';
 import { readHashIntoStore, bindHashSync } from './state/hash';
 import './styles/main.css';
 
@@ -36,6 +38,8 @@ map.on('load', () => {
     .catch((err) => console.error('initFilters failed', err));
   initSearch(map);
   initLegend();
+  initShare();
+  initMobileDrawer();
 });
 
 // Expose the map instance in dev and test builds so Playwright can introspect
