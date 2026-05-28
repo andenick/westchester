@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Methodology v5.3 for the Westchester Sidewalk Coverage map — 20 m segments, 35 m perpendicular buffer, 35% sample-coverage threshold, validated to 100% on 17 hand-verified ground-truth segments." />
+  <meta name="description" content="Methodology v6 for the Westchester Sidewalk Coverage map — authoritative Westchester County GIS sidewalk polygons as the primary source, reconciled with OpenStreetMap and per-functional-class buffer inference. Headline: 36.9% of road-miles have sidewalk on at least one side." />
   <meta name="robots" content="index,follow" />
   <title>Methodology — Westchester Sidewalk Coverage</title>
   <link rel="stylesheet" href="/src/styles/main.css" />
@@ -20,21 +20,37 @@
   </header>
   <main class="page">
     <article>
-      <h2>Methodology — v5.3 (current Phase 1 release)</h2>
+      <h2>Methodology — v6 (current Phase 2 release)</h2>
       <p>
-        This is the v5.3 buffer-inferred methodology that powers the current public map.
-        Phase 2 will upgrade to a hybrid 3-layer methodology
-        (authoritative municipal sidewalks + Tile2Net deep-learning detection from aerial imagery
-        + per-functional-class buffer reconciliation).
+        v6 makes <strong>authoritative Westchester County GIS sidewalk polygons</strong>
+        the primary source of truth. Where authoritative coverage is unavailable, v6
+        falls back to OpenStreetMap <code>sidewalk:*</code> tags and, last, to the
+        per-functional-class buffer inference inherited from v5.3. Every segment now
+        carries a <code>source_tier</code> (authoritative / osm / none) and a
+        <code>confidence</code> (high / medium / none) so map readers can judge
+        provenance directly. See the full repository document
+        <code>Technical/docs/METHODOLOGY_v6.md</code> for the complete specification.
       </p>
 
-      <h3>Inputs</h3>
+      <h3>What changed from v5.3 to v6</h3>
+      <p>
+        v5.3 inferred every segment's coverage from a uniform 35 m perpendicular
+        buffer against project-internal sidewalk geometry. v6 instead <em>prefers</em>
+        the County's surveyed sidewalk polygons (77,558 polygons) and only uses the
+        buffer-inference method to fill gaps. Because the authoritative layer captures
+        far more real sidewalk than the buffer method detected, the headline
+        &ge;1-side coverage rises from v5.3's 22.8% to <strong>36.9%</strong>.
+      </p>
+
+      <h3>Inputs (v6)</h3>
       <table>
-        <thead><tr><th>Layer</th><th>Source</th><th>Vintage</th></tr></thead>
+        <thead><tr><th>Layer</th><th>Source</th><th>Tier</th><th>Vintage</th></tr></thead>
         <tbody>
-          <tr><td>Road network</td><td>OpenStreetMap (Geofabrik NY extract)</td><td>2025-Q4</td></tr>
-          <tr><td>Sidewalk geometry</td><td>Comprehensive sidewalks pipeline (project-internal)</td><td>2025-11</td></tr>
-          <tr><td>Municipal boundaries</td><td>NYS GIS Civil Boundaries (cities/towns/villages, filtered to Westchester)</td><td>2025</td></tr>
+          <tr><td>Authoritative sidewalks</td><td>Westchester County GIS (GeoHub)</td><td>Primary</td><td>2025</td></tr>
+          <tr><td>OSM sidewalk tags</td><td>OpenStreetMap <code>sidewalk:*</code> via Overpass</td><td>Secondary</td><td>2025-Q4</td></tr>
+          <tr><td>Road network</td><td>OpenStreetMap (Geofabrik NY extract)</td><td>—</td><td>2025-Q4</td></tr>
+          <tr><td>Buffer-inferred fallback</td><td>v5.3 per-functional-class buffer reconciliation</td><td>Fallback</td><td>2025-11</td></tr>
+          <tr><td>Municipal boundaries</td><td>NYS GIS Civil Boundaries (cities/towns/villages, filtered to Westchester)</td><td>—</td><td>2025</td></tr>
         </tbody>
       </table>
 
@@ -59,16 +75,17 @@
         at the seg20_buf35 / 35% threshold parameters.
       </p>
       <p>
-        Aggregate result (v5.3 source data):
+        Aggregate result (v6 source data):
       </p>
       <ul>
-        <li><strong>22.8%</strong> of road-miles have sidewalk on at least one side</li>
-        <li><strong>13.9%</strong> have sidewalks on both sides</li>
-        <li><strong>8.9%</strong> have sidewalk on exactly one side</li>
-        <li><strong>77.2%</strong> have no detected sidewalk coverage</li>
+        <li><strong>36.9%</strong> of road-miles have sidewalk on at least one side</li>
+        <li><strong>25.2%</strong> have sidewalks on both sides</li>
+        <li><strong>11.7%</strong> have sidewalk on exactly one side</li>
+        <li><strong>63.1%</strong> have no detected sidewalk coverage</li>
       </ul>
       <p class="note">
-        An earlier headline claim of <em>"8.56%"</em> referred specifically to the one-side-only
+        For reference, v5.3 reported 22.8% &ge;1-side / 13.9% both-sides. An even earlier
+        headline claim of <em>"8.56%"</em> referred specifically to the one-side-only
         fraction; the broader "&ge;1 side" coverage that most planners and grant applications
         reference is materially higher. See <code>public/data/stats.json</code> for the precise
         per-municipality breakdown.
@@ -79,17 +96,19 @@
         <li>OSM road network completeness varies by municipality.</li>
         <li>35 m uniform buffer over-detects on dense urban grids and under-detects on wide arterials with setbacks — addressed in Phase 2 with per-functional-class buffers.</li>
         <li>No field verification beyond the 17-segment sample.</li>
-        <li>No curb-ramp or condition data in v5.3 — Phase 2 will add via Tile2Net.</li>
+        <li>No curb-ramp or condition data yet — a future release will add via Tile2Net.</li>
+        <li>Roughly 394 segments on the NYC border carry no <code>municipality</code> value.</li>
       </ul>
 
       <h3>Update plan</h3>
       <p>
-        v6.0 (Phase 2) — annual, tied to NYS orthoimagery release (typically late spring).
-        OSM road network refreshed quarterly.
+        v6 — refreshed annually, tied to the Westchester County GIS sidewalk
+        publication and NYS orthoimagery release (typically late spring).
+        OSM road network and sidewalk tags refreshed quarterly.
       </p>
 
       <p>
-        <em>Full methodology document (Phase 2): METHODOLOGY_v6.md (forthcoming).</em>
+        <em>Full methodology document: <code>Technical/docs/METHODOLOGY_v6.md</code>.</em>
       </p>
     </article>
   </main>
