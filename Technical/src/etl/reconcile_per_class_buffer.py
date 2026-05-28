@@ -42,6 +42,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]  # Westchester/
 PROCESSED = PROJECT_ROOT / "Technical/data/processed"
 AUTH_PATH = PROCESSED / "sidewalk_authoritative_westchester.parquet"
 OSM_PATH = PROCESSED / "sidewalk_osm_tags.parquet"
+# Complete OSM vehicular highway network (functional-class source, Task 2.5b).
+HIGHWAYS_PATH = PROCESSED / "osm_highways.parquet"
 V53_PATH = (
     PROJECT_ROOT.parent
     / "TAYLOR_DELIVERABLES_v5.3/westchester_sidewalk_v5.3.geojson"
@@ -59,12 +61,33 @@ COLLECTOR_FT = 25 * M_TO_FT   # ~82.0 ft
 ARTERIAL_FT = 35 * M_TO_FT    # ~114.8 ft
 FALLBACK_FT = COLLECTOR_FT    # unknown -> 25 m
 
-_LOCAL = {"residential", "living_street", "unclassified", "service", "road", "local"}
-_COLLECTOR = {"tertiary", "tertiary_link", "collector"}
+# OSM ``highway`` value -> buffer tier. Tiers from plan §7 (15/25/35 m).
+_LOCAL = {"residential", "living_street", "road", "local"}
+_COLLECTOR = {"tertiary", "tertiary_link", "unclassified", "collector"}
 _ARTERIAL = {
     "motorway", "motorway_link", "trunk", "trunk_link",
     "primary", "primary_link", "secondary", "secondary_link", "arterial",
 }
+
+
+def osm_highway_to_tier(functional_class: str | None) -> str:
+    """Map an OSM ``highway`` value to a buffer tier name.
+
+    arterial (35 m): motorway[_link], trunk[_link], primary[_link], secondary[_link]
+    collector (25 m): tertiary[_link], unclassified
+    local (15 m): residential, living_street, road
+    fallback (25 m): anything else / None
+    """
+    if functional_class is None:
+        return "fallback"
+    fc = str(functional_class).strip().lower()
+    if fc in _ARTERIAL:
+        return "arterial"
+    if fc in _COLLECTOR:
+        return "collector"
+    if fc in _LOCAL:
+        return "local"
+    return "fallback"
 
 # A side counts as covered if a sidewalk feature lies within the per-class buffer
 # distance of the road centreline AND on the relevant side. Each side is tested
@@ -72,18 +95,17 @@ _ARTERIAL = {
 # so a sidewalk anywhere within that strip registers, not only at the exact offset.
 
 
+_TIER_FT = {
+    "arterial": ARTERIAL_FT,
+    "collector": COLLECTOR_FT,
+    "local": LOCAL_FT,
+    "fallback": FALLBACK_FT,
+}
+
+
 def buffer_ft_for_class(functional_class: str | None) -> float:
     """Per-functional-class buffer half-distance in feet (offset distance)."""
-    if functional_class is None:
-        return FALLBACK_FT
-    fc = str(functional_class).strip().lower()
-    if fc in _LOCAL:
-        return LOCAL_FT
-    if fc in _COLLECTOR:
-        return COLLECTOR_FT
-    if fc in _ARTERIAL:
-        return ARTERIAL_FT
-    return FALLBACK_FT
+    return _TIER_FT[osm_highway_to_tier(functional_class)]
 
 
 def derive_coverage_type(n_sides: int) -> str:
@@ -223,9 +245,11 @@ def _assign_functional_class(
     """Nearest-join OSM ``highway`` class onto road segments (in roads CRS)."""
     cl = osm_centerlines.to_crs(roads_ft.crs)
     cl = cl[["highway", "geometry"]].copy()
-    # Match each segment to the nearest classified OSM centerline within 60 ft.
+    # Match each segment to the nearest classified OSM highway within 100 ft.
+    # v5.3 road segments and the OSM highway network do not perfectly overlap,
+    # so a generous tolerance is used to maximise the per-class match rate.
     joined = gpd.sjoin_nearest(
-        roads_ft, cl, how="left", max_distance=60.0, distance_col="_classdist"
+        roads_ft, cl, how="left", max_distance=100.0, distance_col="_classdist"
     )
     # sjoin_nearest can duplicate rows on ties; keep the closest per segment.
     joined = joined.sort_values("_classdist").drop_duplicates(subset=roads_ft.index.name or "index", keep="first") \
@@ -248,18 +272,32 @@ def main() -> None:
 
     auth = gpd.read_parquet(AUTH_PATH)
     print(f"  authoritative polygons: {len(auth):,}")
-    osm = gpd.read_parquet(OSM_PATH)
-    centerlines = osm[osm["is_standalone"] == False].copy()  # noqa: E712
-    standalone = osm[osm["is_standalone"] == True].copy()  # noqa: E712
-    print(f"  osm centerlines (for class): {len(centerlines):,}; standalone footways (supplement): {len(standalone):,}")
 
-    print("Assigning functional class via nearest OSM highway join ...")
-    roads_ft = _assign_functional_class(roads_ft, centerlines)
+    # Functional class now comes from the COMPLETE OSM highway network
+    # (Task 2.5b), not the sparse sidewalk-tagged centerlines. Vehicular roads
+    # align with the v5.3 road segments, so the nearest-join matches the large
+    # majority of segments instead of the prior ~12%.
+    if not HIGHWAYS_PATH.exists():
+        raise FileNotFoundError(
+            f"{HIGHWAYS_PATH} not found. Run `python -m src.etl.fetch_osm_highways` first."
+        )
+    highways = gpd.read_parquet(HIGHWAYS_PATH)
+    print(f"  osm highway network (for class): {len(highways):,} ways")
+
+    # Standalone footway=sidewalk lines remain the OSM supplement tier.
+    osm = gpd.read_parquet(OSM_PATH)
+    standalone = osm[osm["is_standalone"] == True].copy()  # noqa: E712
+    print(f"  standalone footways (supplement): {len(standalone):,}")
+
+    print("Assigning functional class via nearest OSM highway join (100ft) ...")
+    roads_ft = _assign_functional_class(roads_ft, highways)
     n_classed = roads_ft["functional_class"].notna().sum()
     print(f"  classed {n_classed:,}/{len(roads_ft):,} segments "
           f"({100*n_classed/len(roads_ft):.1f}%); unmatched -> fallback 25m buffer")
     print("  class distribution:",
-          roads_ft["functional_class"].value_counts(dropna=False).head(12).to_dict())
+          roads_ft["functional_class"].value_counts(dropna=False).head(15).to_dict())
+    tiers = roads_ft["functional_class"].map(osm_highway_to_tier)
+    print("  tier distribution:", tiers.value_counts(dropna=False).to_dict())
 
     print("Computing coverage (authoritative primary + OSM supplement) ...")
     result = compute_coverage(roads_ft, auth, standalone)

@@ -34,6 +34,33 @@ def test_buffer_unknown_falls_back_to_25m():
     assert rc.buffer_ft_for_class(None) == pytest.approx(82.0, abs=0.5)
 
 
+# --- OSM highway -> buffer tier mapping -----------------------------------
+
+def test_tier_arterial_classes():
+    for hw in ("motorway", "motorway_link", "trunk", "trunk_link",
+               "primary", "primary_link", "secondary", "secondary_link"):
+        assert rc.osm_highway_to_tier(hw) == "arterial"
+        assert rc.buffer_ft_for_class(hw) == pytest.approx(114.8, abs=0.5)
+
+
+def test_tier_collector_classes():
+    for hw in ("tertiary", "tertiary_link", "unclassified"):
+        assert rc.osm_highway_to_tier(hw) == "collector"
+        assert rc.buffer_ft_for_class(hw) == pytest.approx(82.0, abs=0.5)
+
+
+def test_tier_local_classes():
+    for hw in ("residential", "living_street", "road"):
+        assert rc.osm_highway_to_tier(hw) == "local"
+        assert rc.buffer_ft_for_class(hw) == pytest.approx(49.2, abs=0.5)
+
+
+def test_tier_unknown_falls_back():
+    assert rc.osm_highway_to_tier("banana") == "fallback"
+    assert rc.osm_highway_to_tier(None) == "fallback"
+    assert rc.buffer_ft_for_class("banana") == pytest.approx(82.0, abs=0.5)
+
+
 # --- coverage type derivation ---------------------------------------------
 
 def test_derive_coverage_type():
