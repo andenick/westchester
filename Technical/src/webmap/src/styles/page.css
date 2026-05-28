@@ -12,3 +12,8 @@
 #topbar nav a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
 .note { background: #FAFAF7; border-left: 3px solid #E69F00; padding: 10px 14px; font-size: 14px; color: #444; margin: 16px 0; }
 .note em { color: #1A6B3E; font-style: normal; font-weight: 600; }
+#schema-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 14px; }
+#schema-dl dt { font-weight: 700; color: #155233; }
+#schema-dl dd { margin: 0; color: #222; }
+#citation { background: #FAFAF7; padding: 12px 16px; border-left: 3px solid #1A6B3E; font-size: 13px; white-space: pre-wrap; overflow-x: auto; }
+.page article > h3 { margin-top: 28px; }

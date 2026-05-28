@@ -12,7 +12,8 @@ ENV/
 build/
 develop-eggs/
 dist/
-downloads/
+# Python `downloads/` build dir (setuptools); webmap public/data/downloads/ is intentionally tracked
+/downloads/
 eggs/
 .eggs/
 lib/

@@ -8,6 +8,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         about: resolve(__dirname, 'about.html'),
         methodology: resolve(__dirname, 'methodology.html'),
+        data: resolve(__dirname, 'data.html'),
       },
     },
   },

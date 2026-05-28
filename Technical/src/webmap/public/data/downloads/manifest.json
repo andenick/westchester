@@ -1,0 +1,34 @@
+{
+  "as_of": "2025-11-28",
+  "version": "v5.3",
+  "source_geojson": "TAYLOR_DELIVERABLES_v5.3/westchester_sidewalk_v5.3.geojson",
+  "feature_count": 60626,
+  "crs": "EPSG:4326",
+  "license": "ODbL (matching OSM road network source)",
+  "files": [
+    {
+      "name": "westchester-sidewalks-v5.3.geojson.gz",
+      "format": "GeoJSON (gzip)",
+      "size_bytes": 15054159
+    },
+    {
+      "name": "westchester-sidewalks-v5.3.fgb",
+      "format": "FlatGeobuf",
+      "size_bytes": 30427288
+    },
+    {
+      "name": "westchester-sidewalks-v5.3.parquet",
+      "format": "GeoParquet (zstd-compressed)",
+      "size_bytes": 11590780
+    }
+  ],
+  "attribute_schema": {
+    "road_id": "string|int - segment identifier from OSM-derived road network",
+    "left_pct": "float - percent of sample points hitting sidewalk to the left",
+    "right_pct": "float - percent of sample points hitting sidewalk to the right",
+    "has_left": "0|1 - left side covered (>=35% threshold)",
+    "has_right": "0|1 - right side covered (>=35% threshold)",
+    "coverage_type": "string - one of {none, one_side, both_sides}",
+    "road_length_ft": "float - segment length in US feet (EPSG:2260 measurement)"
+  }
+}
