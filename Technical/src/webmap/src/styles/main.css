@@ -200,3 +200,37 @@ body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Sego
 @media (max-width: 768px) {
   .map-search { top: 8px; right: 8px; left: 8px; width: auto; }
 }
+
+.print-only { display: none; }
+
+@media print {
+  body { background: white; }
+  #topbar, #sidebar, .map-search, .share-btn, .share-toast,
+  .maplibregl-ctrl-top-left, #sidebar-handle { display: none !important; }
+  #app {
+    display: block !important;
+    height: auto !important;
+  }
+  #map {
+    width: 100%;
+    height: 90vh;
+    position: relative;
+  }
+  .print-only {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1A6B3E;
+    margin: 0 0 12px;
+    padding: 8px 0;
+    border-bottom: 2px solid #1A6B3E;
+  }
+  #legend {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    background: white;
+    box-shadow: none;
+    border: 1px solid #888;
+  }
+}
