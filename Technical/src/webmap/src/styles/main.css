@@ -8,7 +8,12 @@ body {
   flex-direction: column;
   min-height: 100vh;
 }
-#topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid #EAEAE3; background: white; }
+/* Reserve a stable height for the topbar so the share button (mounted after
+ * MapLibre boots) doesn't grow the bar and shift #app down — the v5.3 build
+ * measured a 0.07 CLS contribution from exactly this. min-height matches the
+ * post-share-button rendered height (49px) so layout is identical pre- and
+ * post-JS. */
+#topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid #EAEAE3; background: white; min-height: 49px; box-sizing: border-box; }
 #topbar h1 { margin: 0; font-size: 18px; font-weight: 700; color: #1A6B3E; }
 #topbar nav a { color: #2C5F7F; text-decoration: none; margin-left: 16px; font-size: 14px; }
 #app { display: grid; grid-template-columns: 320px 1fr; height: calc(100vh - 49px); flex: 0 0 auto; min-height: 0; }

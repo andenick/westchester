@@ -13,6 +13,14 @@ import { initStatsPanel } from './ui/stats';
 import { readHashIntoStore, bindHashSync } from './state/hash';
 import './styles/main.css';
 
+// Static imports + vite manualChunks (see vite.config.ts) split MapLibre and
+// pmtiles into their own bundles AND make vite emit <link rel="modulepreload">
+// hints in the built index.html — so the browser fetches main.js, maplibre.js
+// and pmtiles.js IN PARALLEL on first paint instead of discovering each one
+// sequentially via dynamic import. The earlier dynamic-import bootstrap turned
+// the LCP critical chain into HTML -> main -> maplibre -> tiles (slow). Now
+// the chain is just HTML -> [main || maplibre || pmtiles] -> tiles.
+
 // Read the URL hash BEFORE the store is observed by UI components so the first
 // render uses the restored state. The map's own viewport (z/lat/lng) is still
 // owned by MapLibre's `hash: true`; we only read &layers / &muni / &cov here.

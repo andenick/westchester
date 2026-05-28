@@ -7,12 +7,16 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "playwright test"
+    "test": "playwright test",
+    "lh": "node scripts/run-lighthouse.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.3",
     "@playwright/test": "^1.60.0",
     "@types/node": "^25.9.1",
+    "chrome-launcher": "^1.2.1",
+    "lighthouse": "^13.3.0",
+    "tslib": "^2.8.1",
     "typescript": "~6.0.2",
     "vite": "^8.0.12"
   },
