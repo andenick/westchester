@@ -5,6 +5,7 @@ import { addSidewalkLayer } from './layers/sidewalks';
 import { initSidebar } from './ui/sidebar';
 import { initLegend } from './ui/legend';
 import { initLayerToggles } from './ui/layer-toggles';
+import { initFilters } from './ui/filters';
 import './styles/main.css';
 
 const map = initMap('map');
@@ -16,6 +17,10 @@ map.on('load', () => {
   addSidewalkLayer(map);
   initSidebar(map);       // creates #sidebar-popup container
   initLayerToggles(map);  // prepends #layer-toggles panel above the popup
+  // initFilters is async (fetches /data/municipalities.geojson) but the map.on
+  // handler stays sync — fire-and-forget; UI appears as soon as the fetch
+  // resolves. Errors propagate to console for diagnostics.
+  void initFilters(map).catch((err) => console.error('initFilters failed', err));
   initLegend();
 });
 
