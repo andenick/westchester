@@ -19,9 +19,14 @@ export interface OverlayState {
   destinations: { schools: boolean; metronorth: boolean; parks: boolean };
   crashes: boolean;
   opacity: number; // fill-opacity applied to the active choropleth (0.2-0.9)
+  // Network-analysis overlays (Task 4.B): sidewalk connectivity islands +
+  // Metro-North transit walksheds. Independent on/off toggles, both hidden by
+  // default. Synced to the hash as `an=islands,walksheds`.
+  analysis: { islands: boolean; walksheds: boolean };
 }
 
 export type DestinationKey = keyof OverlayState['destinations'];
+export type AnalysisKey = keyof OverlayState['analysis'];
 
 export interface AppState {
   layers: Record<LayerKey, boolean>;
@@ -43,6 +48,7 @@ const DEFAULT_STATE: AppState = {
     destinations: { schools: false, metronorth: false, parks: false },
     crashes: false,
     opacity: 0.7,
+    analysis: { islands: false, walksheds: false },
   },
 };
 
@@ -111,6 +117,18 @@ class Store {
     this.state = {
       ...this.state,
       overlays: { ...this.state.overlays, crashes: on },
+    };
+    this.emit();
+  }
+
+  setAnalysis(key: AnalysisKey, on: boolean): void {
+    if (this.state.overlays.analysis[key] === on) return;
+    this.state = {
+      ...this.state,
+      overlays: {
+        ...this.state.overlays,
+        analysis: { ...this.state.overlays.analysis, [key]: on },
+      },
     };
     this.emit();
   }

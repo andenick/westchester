@@ -1,5 +1,5 @@
 import type maplibregl from 'maplibre-gl';
-import { store, type ChoroplethKey, type DestinationKey } from '../state/store';
+import { store, type ChoroplethKey, type DestinationKey, type AnalysisKey } from '../state/store';
 import { setDemographicVariable, DEMOGRAPHIC_VARS } from '../layers/overlays';
 import { setOverlayLegend } from './legend';
 
@@ -39,6 +39,16 @@ const DEST_LABELS: Record<DestinationKey, string> = {
   schools: 'Schools',
   metronorth: 'Metro-North',
   parks: 'Parks',
+};
+
+// Network-analysis overlays (Task 4.B). Independent checkboxes.
+const ANALYSIS_LAYER: Record<AnalysisKey, string> = {
+  islands: 'ov-islands',
+  walksheds: 'ov-walksheds',
+};
+const ANALYSIS_LABELS: Record<AnalysisKey, string> = {
+  islands: 'Sidewalk islands (connectivity)',
+  walksheds: 'Transit walksheds',
 };
 
 const ALL_CHOROPLETH_LAYERS = Object.values(CHOROPLETH_LAYER);
@@ -109,6 +119,24 @@ export function initOverlaysPanel(map: maplibregl.Map): void {
       </ul>
       <p class="overlay-note">Fatal crashes; data limited.</p>
     </fieldset>
+    <fieldset class="overlay-group">
+      <legend class="overlay-group-title">Analysis</legend>
+      <ul class="overlay-list" role="list">
+        ${(Object.keys(ANALYSIS_LAYER) as AnalysisKey[]).map((k) => `
+          <li>
+            <label>
+              <input type="checkbox" data-analysis="${k}" />
+              <span>${ANALYSIS_LABELS[k]}</span>
+            </label>
+          </li>
+        `).join('')}
+      </ul>
+      <p class="overlay-note">
+        Islands: each disconnected sidewalk network in its own colour (small
+        fragments grey). Walksheds: Metro-North &frac12;-mile reach tinted
+        red&rarr;green by sidewalk coverage. Click a walkshed for its score.
+      </p>
+    </fieldset>
   `;
 
   // Mount after #filters-panel if present, else after #layer-toggles.
@@ -140,6 +168,11 @@ export function initOverlaysPanel(map: maplibregl.Map): void {
   const crashCb = panel.querySelector<HTMLInputElement>('input[data-crashes]');
   crashCb?.addEventListener('change', () => {
     store.setCrashes(crashCb.checked);
+  });
+  panel.querySelectorAll<HTMLInputElement>('input[data-analysis]').forEach((cb) => {
+    cb.addEventListener('change', () => {
+      store.setAnalysis(cb.dataset.analysis as AnalysisKey, cb.checked);
+    });
   });
   const opacitySlider = panel.querySelector<HTMLInputElement>('#overlay-opacity');
   opacitySlider?.addEventListener('input', () => {
@@ -179,6 +212,14 @@ export function initOverlaysPanel(map: maplibregl.Map): void {
       map.setLayoutProperty('ov-crashes', 'visibility', ov.crashes ? 'visible' : 'none');
     }
 
+    // Network-analysis overlays (independent).
+    (Object.keys(ANALYSIS_LAYER) as AnalysisKey[]).forEach((k) => {
+      const id = ANALYSIS_LAYER[k];
+      if (map.getLayer(id)) {
+        map.setLayoutProperty(id, 'visibility', ov.analysis[k] ? 'visible' : 'none');
+      }
+    });
+
     // DOM reflection.
     if (varWrap) varWrap.hidden = ov.choropleth !== 'demographics';
     // Opacity slider is relevant for any gradient/bivariate fill (not None, not
@@ -197,6 +238,9 @@ export function initOverlaysPanel(map: maplibregl.Map): void {
       cb.checked = ov.destinations[cb.dataset.destination as DestinationKey];
     });
     if (crashCb) crashCb.checked = ov.crashes;
+    panel.querySelectorAll<HTMLInputElement>('input[data-analysis]').forEach((cb) => {
+      cb.checked = ov.analysis[cb.dataset.analysis as AnalysisKey];
+    });
 
     // Legend.
     const points: string[] = [];
@@ -211,6 +255,51 @@ export function initOverlaysPanel(map: maplibregl.Map): void {
   };
   store.subscribe(apply);
   apply();
+
+  wireWalkshedClick(map);
+}
+
+// Walkshed-click (Task 4.B, item 5 — simplified one-way interaction). Clicking a
+// visible Metro-North walkshed surfaces its station name + sidewalk_score into
+// the shared #sidebar-popup container. (The full DVRPC-style two-way click —
+// click a gap to list nearby destinations — is deferred; see plan §11.)
+function wireWalkshedClick(map: maplibregl.Map): void {
+  map.on('click', 'ov-walksheds', (e) => {
+    if (!store.get().overlays.analysis.walksheds) return; // only when layer on
+    const f = e.features?.[0];
+    if (!f) return;
+    const p = f.properties ?? {};
+    const name = String(p.station ?? 'Station');
+    const scoreRaw = Number(p.sidewalk_score);
+    const score = Number.isFinite(scoreRaw) ? scoreRaw : null;
+    const sidebar = document.getElementById('sidebar');
+    let container = document.getElementById('sidebar-popup');
+    if (!container && sidebar) {
+      container = document.createElement('div');
+      container.id = 'sidebar-popup';
+      sidebar.appendChild(container);
+    }
+    if (!container) return;
+    const pct = score === null ? 'n/a' : `${(score * 100).toFixed(1)}%`;
+    container.innerHTML = `
+      <div class="popup-card" id="walkshed-popup">
+        <h4 class="popup-title">${escapeAttr(name)} walkshed</h4>
+        <p>Sidewalk score: <strong>${pct}</strong></p>
+        <p class="overlay-note">Share of the &frac12;-mile network around the
+        station reachable on sidewalks (1 = fully covered).</p>
+      </div>`;
+    sidebar?.classList.add('open');
+  });
+  map.on('mouseenter', 'ov-walksheds', () => {
+    if (store.get().overlays.analysis.walksheds) map.getCanvas().style.cursor = 'pointer';
+  });
+  map.on('mouseleave', 'ov-walksheds', () => {
+    map.getCanvas().style.cursor = '';
+  });
+}
+
+function escapeAttr(s: string): string {
+  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 }
 
 // Build the gradient title + min/max labels for the active choropleth.

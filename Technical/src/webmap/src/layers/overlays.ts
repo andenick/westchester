@@ -107,6 +107,41 @@ function blueChoroplethColor(varName: string): maplibregl.ExpressionSpecificatio
   ] as unknown as maplibregl.ExpressionSpecification;
 }
 
+// Categorical hue ramp for the connectivity islands. island_miles drives a
+// big/small split (large connected networks pop; tiny fragments grey out), and
+// island_id modulo selects a hue so neighbouring islands tend to differ.
+const ISLAND_HUES = [
+  '#1F77B4', '#FF7F0E', '#2CA02C', '#D62728',
+  '#9467BD', '#8C564B', '#E377C2', '#17BECF',
+];
+
+function islandLineColor(): maplibregl.ExpressionSpecification {
+  // Tiny fragments (< 1 mile) -> grey. Larger islands -> a hue from the ramp,
+  // chosen by island_id % ISLAND_HUES.length.
+  const hueMatch: unknown[] = ['match', ['%', ['to-number', ['get', 'island_id']], ISLAND_HUES.length]];
+  ISLAND_HUES.forEach((c, i) => hueMatch.push(i, c));
+  hueMatch.push(ISLAND_HUES[0]); // default hue
+  return [
+    'case',
+    ['<', ['to-number', ['get', 'island_miles']], 1], '#9AA0A6',
+    hueMatch,
+  ] as unknown as maplibregl.ExpressionSpecification;
+}
+
+// Red -> yellow -> green ramp over sidewalk_score (0..1) for transit walksheds.
+function walkshedFillColor(): maplibregl.ExpressionSpecification {
+  return [
+    'interpolate',
+    ['linear'],
+    ['to-number', ['get', 'sidewalk_score']],
+    0, '#D73027',
+    0.25, '#FC8D59',
+    0.5, '#FEE08B',
+    0.75, '#91CF60',
+    1, '#1A9850',
+  ] as unknown as maplibregl.ExpressionSpecification;
+}
+
 export function addOverlayLayers(map: maplibregl.Map): void {
   // --- Sources -------------------------------------------------------------
   map.addSource('demographics', {
@@ -129,6 +164,14 @@ export function addOverlayLayers(map: maplibregl.Map): void {
     type: 'vector',
     url: 'pmtiles:///data/overlays-crashes.pmtiles',
     attribution: 'NHTSA FARS (pedestrian fatalities)',
+  });
+  // Network-analysis overlays (Task 4.B): connectivity islands + transit
+  // walksheds. Layers: 'islands' (sidewalk edges w/ island_id, island_miles) and
+  // 'walksheds' (Metro-North walkshed polygons w/ sidewalk_score).
+  map.addSource('analysis', {
+    type: 'vector',
+    url: 'pmtiles:///data/overlays-analysis.pmtiles',
+    attribution: 'Westchester sidewalk network analysis (Phase 4)',
   });
 
   // --- Demographics choropleth --------------------------------------------
@@ -217,6 +260,45 @@ export function addOverlayLayers(map: maplibregl.Map): void {
         'fill-color': bivariateFillColor(),
         'fill-opacity': 0.7,
         'fill-outline-color': 'rgba(255,255,255,0.4)',
+      },
+    },
+    BEFORE,
+  );
+
+  // --- Network-analysis overlays ------------------------------------------
+  // Islands of connectivity: each contiguous sidewalk network drawn in its own
+  // colour. Small fragments (< 1 mi) are greyed so the eye is drawn to the few
+  // large connected networks; everything else cycles through a categorical hue
+  // ramp keyed on island_id (modulo) so adjacent islands tend to differ.
+  map.addLayer(
+    {
+      id: 'ov-islands',
+      type: 'line',
+      source: 'analysis',
+      'source-layer': 'islands',
+      layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1, 16, 3],
+        'line-opacity': 0.85,
+        'line-color': islandLineColor(),
+      },
+    },
+    BEFORE,
+  );
+
+  // Transit walksheds: Metro-North 1-mile network walkshed polygons tinted by
+  // sidewalk_score (0 = red, poor pedestrian access; 1 = green, well covered).
+  map.addLayer(
+    {
+      id: 'ov-walksheds',
+      type: 'fill',
+      source: 'analysis',
+      'source-layer': 'walksheds',
+      layout: { visibility: 'none' },
+      paint: {
+        'fill-color': walkshedFillColor(),
+        'fill-opacity': 0.45,
+        'fill-outline-color': 'rgba(0,0,0,0.4)',
       },
     },
     BEFORE,

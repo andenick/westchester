@@ -4,6 +4,7 @@ import {
   type CoverageType,
   type ChoroplethKey,
   type DestinationKey,
+  type AnalysisKey,
 } from './store';
 
 // Task 1.5e — URL-hash state sync.
@@ -26,7 +27,7 @@ import {
 // beyond what it understands, but it WILL strip them on the next moveend.
 // That's why we re-append them via the `moveend` listener.
 
-const HASH_PARAM_KEYS = ['layers', 'muni', 'cov', 'ov', 'dest', 'crash'] as const;
+const HASH_PARAM_KEYS = ['layers', 'muni', 'cov', 'ov', 'dest', 'crash', 'an'] as const;
 type HashParamKey = (typeof HASH_PARAM_KEYS)[number];
 
 interface HashParams {
@@ -36,9 +37,11 @@ interface HashParams {
   ov?: string;    // active choropleth, e.g. "demographics:pct_poverty", "svi", "priority"
   dest?: string;  // csv of active destination layers, e.g. "schools,parks"
   crash?: string; // "1" when crashes on
+  an?: string;    // csv of active analysis overlays, e.g. "islands,walksheds"
 }
 
 const DEST_KEYS: DestinationKey[] = ['schools', 'metronorth', 'parks'];
+const ANALYSIS_KEYS: AnalysisKey[] = ['islands', 'walksheds'];
 const CHOROPLETH_KEYS: ChoroplethKey[] = [
   'none', 'demographics', 'svi', 'cejst', 'hudlmi', 'priority',
 ];
@@ -93,6 +96,11 @@ function buildParams(): string {
   }
   if (ov.crashes) {
     parts.push('crash=1');
+  }
+  // Active network-analysis overlays as a csv.
+  const an = ANALYSIS_KEYS.filter((k) => ov.analysis[k]);
+  if (an.length > 0) {
+    parts.push('an=' + an.join(','));
   }
   return parts.join('&');
 }
@@ -152,6 +160,10 @@ export function readHashIntoStore(): void {
   }
   if (params.crash !== undefined) {
     store.setCrashes(params.crash === '1' || params.crash === 'true');
+  }
+  if (params.an !== undefined) {
+    const set = new Set(params.an.split(',').filter(Boolean));
+    ANALYSIS_KEYS.forEach((k) => store.setAnalysis(k, set.has(k)));
   }
 }
 
