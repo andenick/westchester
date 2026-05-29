@@ -8,6 +8,27 @@ interface Stats {
   by_municipality: Muni[];
 }
 
+// gap_rates.json — only the summary headlines are consumed here.
+interface GapSummary { overall_gap_rate: number; }
+interface GapType { summary: { quarter_mile: GapSummary; half_mile: GapSummary }; }
+interface GapRates { by_type: { schools?: GapType; metronorth?: GapType } }
+
+// analysis_summary.json — connectivity headline + Theil disparity.
+interface AnalysisSummary {
+  connectivity?: { n_islands: number; largest_island_pct: number; total_sidewalk_miles: number };
+  disparity?: { value: number; n_municipalities: number; explainer: string };
+}
+
+async function fetchJson<T>(url: string): Promise<T | null> {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
 const COVERAGE_LABELS: Record<string, string> = {
   none: 'No sidewalk',
   one_side: 'One side',
@@ -20,15 +41,14 @@ export async function initStatsPanel(): Promise<void> {
   const body = document.body;
   if (!body || document.getElementById('stats-panel')) return;
 
-  let stats: Stats | null = null;
-  try {
-    const res = await fetch('/data/stats.json');
-    if (!res.ok) return;
-    stats = await res.json();
-  } catch {
-    return; // graceful degrade — panel just doesn't appear
-  }
-  if (!stats) return;
+  const stats = await fetchJson<Stats>('/data/stats.json');
+  if (!stats) return; // graceful degrade — panel just doesn't appear
+  // Gap-rate + analysis headlines are best-effort; the panel still renders if
+  // these are missing.
+  const [gap, analysis] = await Promise.all([
+    fetchJson<GapRates>('/data/gap_rates.json'),
+    fetchJson<AnalysisSummary>('/data/analysis_summary.json'),
+  ]);
 
   const panel = document.createElement('section');
   panel.id = 'stats-panel';
@@ -36,6 +56,88 @@ export async function initStatsPanel(): Promise<void> {
 
   const num = (n: number) => n.toLocaleString('en-US');
   const pct = (n: number) => `${n.toFixed(1)}%`;
+  const pct0 = (frac: number) => `${(frac * 100).toFixed(1)}%`;
+
+  // Per-municipality coverage bar chart (ALL municipalities, worst -> best).
+  const muniSorted = [...stats.by_municipality].sort(
+    (a, b) => a.pct_any_coverage - b.pct_any_coverage,
+  );
+  const muniChart = `
+    <h4 id="muni-chart-title">Coverage by municipality</h4>
+    <div
+      class="muni-chart"
+      role="img"
+      aria-labelledby="muni-chart-title"
+      aria-describedby="muni-chart-desc"
+    >
+      ${muniSorted.map((m) => `
+        <div class="muni-bar-row">
+          <span class="muni-bar-name">${escapeHtml(m.name)}</span>
+          <span class="muni-bar-track" role="presentation">
+            <span class="muni-bar-fill" style="width: ${m.pct_any_coverage.toFixed(1)}%"></span>
+          </span>
+          <span class="muni-bar-val">${pct(m.pct_any_coverage)}</span>
+        </div>`).join('')}
+    </div>
+    <p id="muni-chart-desc" class="visually-hidden">
+      Horizontal bar chart of ${muniSorted.length} municipalities sorted from
+      lowest to highest percent of road-miles with sidewalk on at least one
+      side. Lowest: ${escapeHtml(muniSorted[0]?.name ?? '')}
+      at ${pct(muniSorted[0]?.pct_any_coverage ?? 0)}. Highest:
+      ${escapeHtml(muniSorted[muniSorted.length - 1]?.name ?? '')}
+      at ${pct(muniSorted[muniSorted.length - 1]?.pct_any_coverage ?? 0)}.
+    </p>
+    <table class="stats-table visually-hidden">
+      <caption>Coverage by municipality (table fallback)</caption>
+      <thead><tr><th>Municipality</th><th>&ge;1 side</th></tr></thead>
+      <tbody>
+        ${muniSorted.map((m) => `
+          <tr><td>${escapeHtml(m.name)}</td><td>${pct(m.pct_any_coverage)}</td></tr>`).join('')}
+      </tbody>
+    </table>`;
+
+  // Walkability-gap callouts (school / Metro-North gap rates + connectivity).
+  const callouts: string[] = [];
+  const schoolQ = gap?.by_type?.schools?.summary?.quarter_mile?.overall_gap_rate;
+  const schoolH = gap?.by_type?.schools?.summary?.half_mile?.overall_gap_rate;
+  if (typeof schoolQ === 'number') {
+    callouts.push(
+      `<strong>${pct0(schoolQ)}</strong> of road-feet within &frac14; mile of schools lack sidewalks`
+      + (typeof schoolH === 'number' ? ` (<strong>${pct0(schoolH)}</strong> within &frac12; mile).` : '.'),
+    );
+  }
+  const mnQ = gap?.by_type?.metronorth?.summary?.quarter_mile?.overall_gap_rate;
+  const mnH = gap?.by_type?.metronorth?.summary?.half_mile?.overall_gap_rate;
+  if (typeof mnQ === 'number') {
+    callouts.push(
+      `<strong>${pct0(mnQ)}</strong> of road-feet within &frac14; mile of Metro-North stations lack sidewalks`
+      + (typeof mnH === 'number' ? ` (<strong>${pct0(mnH)}</strong> within &frac12; mile).` : '.'),
+    );
+  }
+  const conn = analysis?.connectivity;
+  if (conn) {
+    callouts.push(
+      `Sidewalks form <strong>${num(conn.n_islands)}</strong> disconnected networks; `
+      + `the largest covers only <strong>${conn.largest_island_pct.toFixed(0)}%</strong> `
+      + `of all ${num(Math.round(conn.total_sidewalk_miles))} sidewalk miles.`,
+    );
+  }
+  const gapSection = callouts.length
+    ? `<h4>Walkability gaps</h4>
+       <ul class="stats-callouts" role="list">
+         ${callouts.map((c) => `<li>${c}</li>`).join('')}
+       </ul>`
+    : '';
+
+  // Theil disparity (between-municipality inequality of coverage).
+  const disp = analysis?.disparity;
+  const dispSection = disp
+    ? `<h4>Disparity</h4>
+       <p class="stats-disparity">
+         Theil index: <strong>${disp.value.toFixed(3)}</strong>
+         <span class="overlay-note">${escapeHtml(disp.explainer)}</span>
+       </p>`
+    : '';
 
   panel.innerHTML = `
     <div class="stats-header">
@@ -67,18 +169,9 @@ export async function initStatsPanel(): Promise<void> {
           `;
         }).join('')}
       </ul>
-      <h4>Lowest-coverage municipalities</h4>
-      <table class="stats-table">
-        <thead><tr><th>Municipality</th><th>Miles</th><th>&ge;1 side</th></tr></thead>
-        <tbody>
-          ${stats.by_municipality.slice(0, 10).map((m) => `
-            <tr>
-              <td>${escapeHtml(m.name)}</td>
-              <td>${num(Math.round(m.miles))}</td>
-              <td>${pct(m.pct_any_coverage)}</td>
-            </tr>`).join('')}
-        </tbody>
-      </table>
+      ${gapSection}
+      ${dispSection}
+      ${muniChart}
     </div>
   `;
 

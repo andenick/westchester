@@ -309,6 +309,30 @@ body {
 .stats-table th { background: #FAFAF7; color: #155233; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
 .stats-table td:nth-child(2), .stats-table td:nth-child(3) { text-align: right; font-variant-numeric: tabular-nums; }
 
+/* Screen-reader-only content (text fallback / chart description). */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap; border: 0;
+}
+
+/* Walkability-gap callouts + disparity (Task 4.B). */
+.stats-callouts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.stats-callouts li { font-size: 13px; line-height: 1.4; color: #333; padding-left: 10px; border-left: 3px solid #1A6B3E; }
+.stats-callouts strong { color: #155233; }
+.stats-disparity { font-size: 13px; color: #333; margin: 4px 0 0; }
+.stats-disparity .overlay-note { display: block; margin-top: 2px; }
+
+/* Per-municipality coverage bar chart (Task 4.B). Scrollable if tall. */
+.muni-chart { display: flex; flex-direction: column; gap: 4px; max-height: 320px; overflow-y: auto; margin-top: 4px; padding-right: 4px; }
+.muni-bar-row { display: grid; grid-template-columns: 110px 1fr 46px; align-items: center; gap: 8px; font-size: 12px; }
+.muni-bar-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #444; }
+.muni-bar-track { position: relative; height: 12px; background: #F1F1EE; border-radius: 3px; overflow: hidden; }
+.muni-bar-fill { display: block; height: 100%; background: #1A6B3E; border-radius: 3px; }
+.muni-bar-val { text-align: right; font-variant-numeric: tabular-nums; color: #155233; font-weight: 600; }
+
 @media (max-width: 768px) {
   #stats-panel { padding: 12px 16px; }
   .stats-headline { gap: 16px; }

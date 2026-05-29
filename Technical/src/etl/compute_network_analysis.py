@@ -521,6 +521,16 @@ def main(do_tiles: bool = True) -> int:
     seg_ratio = build_segment_gap_ratio(v6)
     seg_ratio.to_parquet(PROCESSED / "segment_gap_ratio.parquet", compression="zstd")
 
+    # (f) web-map JSON artifacts: copy gap_rates.json into public/data + write a
+    # small analysis_summary.json (connectivity headline + Theil disparity) the
+    # public stats panel fetches. Kept in its own module so it can be re-run
+    # cheaply (build_analysis_summary.py) without re-running the pandana pipeline.
+    try:
+        from build_analysis_summary import main as build_summary  # type: ignore
+    except ImportError:  # when run as a module
+        from .build_analysis_summary import main as build_summary  # type: ignore
+    build_summary()
+
     # Report
     school_q = gap["by_type"]["schools"]["summary"]["quarter_mile"]["overall_gap_rate"]
     print("\n=== Network analysis report ===")
