@@ -1,0 +1,26 @@
+# cloudflared-config.example.yml — Cloudflare Tunnel ingress template (Phase 6)
+#
+# Copy to /etc/cloudflared/config.yml on the mini PC and fill in the two
+# placeholders below. NEVER commit a real tunnel UUID or the credentials JSON.
+#
+# Provisioning (see README → "Cloudflare Tunnel"):
+#   cloudflared tunnel login
+#   cloudflared tunnel create westchester-sidewalks      # prints <TUNNEL_UUID>
+#   sudo cp cloudflared-config.example.yml /etc/cloudflared/config.yml
+#   # edit /etc/cloudflared/config.yml: set <TUNNEL_UUID> and <YOUR_DOMAIN>
+#   cloudflared tunnel route dns westchester-sidewalks sidewalks.<YOUR_DOMAIN>
+#   sudo cloudflared service install
+#
+# The `create` step writes the credentials file to
+# ~/.cloudflared/<TUNNEL_UUID>.json — move it to /etc/cloudflared/ so the
+# system service can read it.
+
+tunnel: <TUNNEL_UUID>
+credentials-file: /etc/cloudflared/<TUNNEL_UUID>.json
+
+ingress:
+  # Public hostname → the loopback-bound Caddy from docker-compose.yml.
+  - hostname: sidewalks.<YOUR_DOMAIN>
+    service: http://localhost:8080
+  # Catch-all: anything else gets a 404 (required final rule).
+  - service: http_status:404

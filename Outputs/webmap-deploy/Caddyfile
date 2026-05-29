@@ -1,0 +1,49 @@
+# Caddyfile — Westchester Sidewalk Web Map reverse proxy (Phase 6)
+#
+# TLS is terminated at the Cloudflare edge (the tunnel). cloudflared dials this
+# Caddy on http://localhost:8080 (see docker-compose.yml port mapping), so Caddy
+# serves plain HTTP on :80 INTERNALLY — no certificates are issued or needed here.
+# Do not add `tls` directives; the public HTTPS cert is Cloudflare's.
+
+{
+	# No local admin API surface; nothing manages Caddy from outside the host.
+	admin off
+	# Caddy would otherwise try to provision a cert for any site address; on :80
+	# it serves HTTP only, which is exactly what we want behind the tunnel.
+	auto_https off
+}
+
+:80 {
+	# Compression. zstd + gzip; Cloudflare also compresses at the edge.
+	encode zstd gzip
+
+	# Security headers. HSTS is honored by the browser because Cloudflare serves
+	# the public connection over HTTPS; the header rides through the tunnel.
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "geolocation=(self), microphone=(), camera=()"
+		# Drop the upstream nginx version banner.
+		-Server
+	}
+
+	# Long edge/browser cache for the large immutable tilesets. Cloudflare also
+	# caches PMTiles byte-ranges (see README → Cloudflare hardening, Page Rule).
+	@pmtiles path *.pmtiles
+	header @pmtiles Cache-Control "public, max-age=86400"
+
+	# ----------------------------------------------------------------------------
+	# FUTURE — Phase 5 crowd-edit backend. No backend exists in v1, so /api/*
+	# returns 404 rather than proxying to a service that isn't running. When the
+	# FastAPI service ships (uncomment it in docker-compose.yml), replace this
+	# block with the reverse_proxy line below it.
+	@api path /api/*
+	respond @api 404
+	# reverse_proxy @api fastapi:8000
+	# ----------------------------------------------------------------------------
+
+	# Everything else → the nginx static-site container.
+	reverse_proxy static-site:80
+}
