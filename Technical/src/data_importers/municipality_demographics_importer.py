@@ -1,3 +1,4 @@
+import os
 import requests
 import json
 from pathlib import Path
@@ -14,7 +15,7 @@ class MunicipalityDemographicsImporter:
         self.data_dir.mkdir(parents=True, exist_ok=True)
         
         # Census API configuration
-        self.census_api_key = "***REDACTED-CENSUS-KEY***"  # From Robin
+        self.census_api_key = os.environ.get("CENSUS_API_KEY", "")  # set CENSUS_API_KEY env var (free: api.census.gov/data/key_signup.html)
         self.base_url = "https://api.census.gov/data"
         
         # Geographic identifiers

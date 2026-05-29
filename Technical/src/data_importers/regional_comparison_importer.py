@@ -3,6 +3,7 @@ Regional Comparison Data Importer
 Collects county-level demographics for NYC neighboring counties comparable to Westchester
 """
 
+import os
 import requests
 import json
 from pathlib import Path
@@ -22,7 +23,7 @@ class RegionalComparisonImporter:
         self.data_dir.mkdir(parents=True, exist_ok=True)
 
         # Census API configuration
-        self.census_api_key = "***REDACTED-CENSUS-KEY***"
+        self.census_api_key = os.environ.get("CENSUS_API_KEY", "")  # set CENSUS_API_KEY env var (free: api.census.gov/data/key_signup.html)
         self.base_url = "https://api.census.gov/data"
 
         # Comparable NYC neighboring counties

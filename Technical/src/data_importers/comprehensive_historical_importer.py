@@ -5,6 +5,7 @@ Downloads maximum historical census data for Westchester County (1990-2024)
 covering demographics, economics, housing, and infrastructure for municipal planning.
 """
 
+import os
 import requests
 import json
 import time
@@ -28,7 +29,7 @@ class ComprehensiveHistoricalImporter:
         self.data_dir.mkdir(parents=True, exist_ok=True)
         
         # API configuration
-        self.census_api_key = "***REDACTED-CENSUS-KEY***"
+        self.census_api_key = os.environ.get("CENSUS_API_KEY", "")  # set CENSUS_API_KEY env var (free: api.census.gov/data/key_signup.html)
         self.base_url = "https://api.census.gov/data"
         
         # Westchester County identifiers

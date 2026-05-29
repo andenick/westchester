@@ -33,7 +33,7 @@ class ComprehensiveBoundaryImporter:
         self.data_dir.mkdir(parents=True, exist_ok=True)
         
         # API configurations
-        self.census_api_key = "***REDACTED-CENSUS-KEY***"
+        self.census_api_key = os.environ.get("CENSUS_API_KEY", "")  # set CENSUS_API_KEY env var (free: api.census.gov/data/key_signup.html)
         self.overpass_url = "https://overpass-api.de/api/interpreter"
         
         # Westchester County identifiers
