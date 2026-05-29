@@ -7,10 +7,11 @@ Phase 3 / Task 3.D. Four destination point layers feed the walkability overlay:
                            charter), filtered to COUNTY_DESC = 'WESTCHESTER'.
   2. Metro-North stations — MTA GTFS Static (Metro-North) stops.txt, filtered to
                            the Westchester bounding box.
-  3. Bee-Line bus stops   — Westchester County Bee-Line GTFS. The only reliable
-                           feeds (Transitland / openmobilitydata) are API-key
-                           gated; without a key this sublayer is produced EMPTY
-                           but valid (see ``fetch_beeline``). No points fabricated.
+  3. Bee-Line bus stops   — Westchester County Bee-Line GTFS Static (OPEN DATA;
+                           attribution required). Pulled directly from the
+                           county's own published GTFS zip (no API key); filtered
+                           to the Westchester bbox. A Transitland (Interline) feed
+                           is a fallback only if the county zip is unreachable.
   4. County parks         — Westchester GeoHub "Parks" point layer
                            (DataHub_CommunityFacilities/MapServer layer 1), the
                            same GIS server used for the sidewalk sources.
@@ -23,10 +24,19 @@ Honesty: any source that is unreachable or key-gated yields an empty-but-valid
 GeoJSON for that sublayer; the others are still delivered. Per-source counts are
 printed at the end so a zero is visible, not hidden.
 
+Attribution (must be surfaced in the frontend / about page):
+  * "Westchester County Bee-Line GTFS (open data)" — Bee-Line bus stops are
+    derived from the county's published GTFS Static feed. The county's Terms of
+    Service require attribution.
+  * IF the Transitland fallback is used, also credit
+    "Data via Transitland (Interline Technologies)". The Transitland API key is
+    read from the TRANSITLAND_API_KEY environment variable only — never hardcoded.
+
 Acquired: 2026-05-28
 Sources:
   - https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Schools/FeatureServer/1
   - http://web.mta.info/developers/data/mnr/google_transit.zip
+  - https://planning.westchestergov.com/images/stories/zip/GTFS.zip  (Bee-Line GTFS, open data)
   - https://giswww.westchestergov.com/ArcGIS/rest/services/DataHub_CommunityFacilities/MapServer/1
 
 Usage:
@@ -37,6 +47,7 @@ from __future__ import annotations
 
 import io
 import math
+import os
 import sys
 import urllib.parse
 import zipfile
@@ -73,11 +84,18 @@ WC_PARKS_URL = (
     "https://giswww.westchestergov.com/ArcGIS/rest/services/"
     "DataHub_CommunityFacilities/MapServer/1/query"
 )
-# Bee-Line GTFS: the documented Transitland feed is key-gated. Best-effort
-# direct-zip candidates are tried before falling back to an empty layer.
+# Bee-Line GTFS Static (open data, attribution required). The county publishes
+# its own unauthenticated GTFS zip; try it (and a known S3 mirror) before any
+# key-gated fallback. No API key needed for these.
 BEELINE_GTFS_CANDIDATES = [
-    "https://www.beelinebus.com/gtfs/google_transit.zip",
+    "https://planning.westchestergov.com/images/stories/zip/GTFS.zip",
+    "https://s3.amazonaws.com/datatools-511ny/public/Westchester_County_Bee-Line_System.zip",
 ]
+# Transitland (Interline) v2 REST fallback — used ONLY if every direct GTFS zip
+# is unreachable. Requires TRANSITLAND_API_KEY in the environment (never
+# hardcoded). Attribution: "Data via Transitland (Interline Technologies)".
+TRANSITLAND_FEED_ONESTOP_ID = "f-dr7-westchestercountybee~linesystem"
+TRANSITLAND_STOPS_URL = "https://transit.land/api/v2/rest/stops"
 
 
 # --- pure helpers (unit-tested) ---------------------------------------------
@@ -203,19 +221,77 @@ def fetch_metronorth() -> gpd.GeoDataFrame:
     return gdf
 
 
+def _beeline_from_transitland() -> gpd.GeoDataFrame:
+    """Fetch Bee-Line stops from the Transitland v2 REST API (fallback only).
+
+    Reads the API key from ``TRANSITLAND_API_KEY`` (never hardcoded). Pages
+    through the feed's stops, keeps only those inside the Westchester bbox, and
+    returns a GTFS-shaped point GeoDataFrame (stop_id/stop_name/stop_lat/
+    stop_lon). Raises if the key is unset or the API errors.
+    """
+    api_key = os.environ.get("TRANSITLAND_API_KEY")
+    if not api_key:
+        raise RuntimeError(
+            "TRANSITLAND_API_KEY not set; cannot use Transitland fallback"
+        )
+    records: list[dict] = []
+    after = None
+    while True:
+        params = {
+            "feed_onestop_id": TRANSITLAND_FEED_ONESTOP_ID,
+            "limit": "1000",
+            "apikey": api_key,
+        }
+        if after is not None:
+            params["after"] = after
+        r = requests.get(
+            TRANSITLAND_STOPS_URL, params=params, headers=HEADERS, timeout=60
+        )
+        r.raise_for_status()
+        payload = r.json()
+        stops = payload.get("stops", []) or []
+        for s in stops:
+            geom = s.get("geometry") or {}
+            coords = geom.get("coordinates") or []
+            if len(coords) < 2:
+                continue
+            lon, lat = float(coords[0]), float(coords[1])
+            records.append(
+                {
+                    "stop_id": s.get("stop_id"),
+                    "stop_name": s.get("stop_name"),
+                    "stop_lat": lat,
+                    "stop_lon": lon,
+                }
+            )
+        meta = payload.get("meta") or {}
+        after = meta.get("after")
+        if not after or not stops:
+            break
+    df = pd.DataFrame.from_records(
+        records, columns=["stop_id", "stop_name", "stop_lat", "stop_lon"]
+    )
+    if df.empty:
+        return _empty_points(["stop_id", "stop_name", "stop_lat", "stop_lon"])
+    geometry = [Point(lon, lat) for lat, lon in zip(df["stop_lat"], df["stop_lon"])]
+    return gpd.GeoDataFrame(df, geometry=geometry, crs="EPSG:4326")
+
+
 def fetch_beeline() -> tuple[gpd.GeoDataFrame, str]:
     """Bee-Line bus stops within the Westchester bbox.
 
-    The reliable Bee-Line GTFS feeds (Transitland, openmobilitydata) require an
-    API key; the county does not publish an unauthenticated GTFS zip we can
-    locate. We make a best effort on direct-zip candidates, then fall back to an
-    empty-but-valid layer rather than fabricating points.
+    Westchester County publishes its Bee-Line GTFS Static as open data
+    (attribution required), so we pull the county's own unauthenticated GTFS zip
+    first. If every direct zip is unreachable AND a TRANSITLAND_API_KEY is set,
+    we fall back to the Transitland (Interline) v2 REST stops endpoint. As a last
+    resort we emit an empty-but-valid layer rather than fabricating points.
 
-    Returns (gdf, status) where status documents how it was obtained.
+    Returns (gdf, status) where status documents how it was obtained (and which
+    attribution applies).
     """
     for url in BEELINE_GTFS_CANDIDATES:
         try:
-            r = requests.get(url, headers=HEADERS, timeout=30)
+            r = requests.get(url, headers=HEADERS, timeout=60)
             r.raise_for_status()
             with zipfile.ZipFile(io.BytesIO(r.content)) as zf:
                 stops_text = zf.read("stops.txt").decode("utf-8-sig")
@@ -225,11 +301,32 @@ def fetch_beeline() -> tuple[gpd.GeoDataFrame, str]:
                     lambda row: in_bbox(row["stop_lat"], row["stop_lon"]), axis=1
                 )
                 gdf = gdf[mask].reset_index(drop=True)
-            return gdf, f"ok ({url})"
+            return gdf, (
+                f"ok: Westchester County Bee-Line GTFS open data ({url}); "
+                f"attribution: Westchester County Bee-Line GTFS (open data)"
+            )
         except Exception as exc:  # noqa: BLE001 — any failure -> fall through
-            print(f"  Bee-Line candidate failed: {url} ({exc})", file=sys.stderr)
+            print(f"  Bee-Line GTFS candidate failed: {url} ({exc})", file=sys.stderr)
+
+    # Fallback: Transitland REST (key via env only).
+    if os.environ.get("TRANSITLAND_API_KEY"):
+        try:
+            gdf = _beeline_from_transitland()
+            if len(gdf):
+                mask = gdf.apply(
+                    lambda row: in_bbox(row["stop_lat"], row["stop_lon"]), axis=1
+                )
+                gdf = gdf[mask].reset_index(drop=True)
+            return gdf, (
+                "ok: Transitland fallback; attribution: Westchester County "
+                "Bee-Line GTFS (open data) + Data via Transitland (Interline "
+                "Technologies)"
+            )
+        except Exception as exc:  # noqa: BLE001
+            print(f"  Bee-Line Transitland fallback failed: {exc}", file=sys.stderr)
+
     empty = _empty_points(["stop_id", "stop_name", "stop_lat", "stop_lon"])
-    return empty, "skipped: GTFS key-gated / no public unauthenticated feed found"
+    return empty, "skipped: county GTFS unreachable and no Transitland key set"
 
 
 def fetch_parks() -> gpd.GeoDataFrame:
