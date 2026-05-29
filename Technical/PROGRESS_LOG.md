@@ -5,6 +5,48 @@ This log documents ALL decisions, changes, and progress made during the developm
 
 ---
 
+## Session: 2026-05-28/29 — Public Sidewalk Web Map Build (Phases 0–4) via /loop
+
+**Agent**: Claude Opus 4.7 (1M context), multi-agent /loop (subagent-driven-development).
+**Focus**: Build a DVRPC-style public sidewalk-coverage web map end-to-end from a written plan.
+
+### Accomplished
+- Wrote hyperdetailed plan: `Technical/docs/2026-05-28-sidewalk-public-webmap-plan.md`.
+- Built Phases 0–4 + deploy prep (~45 commits) on `feat/sidewalk-public-webmap`, merged to `main`, pushed to `origin/main` (`andenick/westchester.git`).
+  - **Phase 0**: tippecanoe/pmtiles in WSL; v5.3→PMTiles; Protomaps NY-metro basemap; Range smoke test.
+  - **Phase 1**: MapLibre+PMTiles webmap (filters, search, popups, overlays scaffold, a11y, downloads). Lighthouse 92/95/96/100, axe 0 violations, 66 Playwright tests.
+  - **Phase 2 (v6)**: ingested 77,558 authoritative County sidewalk polygons (primary truth) + NYC border + OSM tags + full OSM highway net; per-class buffer reconciliation. **36.9% ≥1-side coverage** (corrected stale 8.56% figure). METHODOLOGY_v6 + N=400 validation sample.
+  - **Phase 3**: ACS demographics (8 vars), CDC SVI/CEJST/HUD LMI equity, destinations (379 schools, 58 Metro-North, 2,725 Bee-Line, 239 parks), bivariate priority view (**81 priority tracts**).
+  - **Phase 4**: walksheds, gap-rates, 5,374 connectivity islands, per-muni chart, Theil T=0.162.
+  - **Deploy prep**: `Outputs/webmap-deploy/` (docker-compose + Caddy + cloudflared + runbook).
+- Finished blocked data: Bee-Line via Westchester open GTFS; Census ETL regenerable.
+- Stood up Tile2Net GPU env (RTX 5090, torch cu128, Blackwell verified) on `feat/tile2net`.
+
+### Decisions
+- **Authoritative-primary v6 methodology** after discovering the County 77,558-polygon layer.
+- **Static-first** (PMTiles + MapLibre, no runtime DB).
+- **Tile2Net pilot-first** before any county-wide inference (gap-filler over complete County data).
+
+### Security (important)
+- Shared Arcanum **Census API key** was hardcoded in 4 `data_importers/*.py` since the **initial commit** — already public on GitHub. Removed from tip, then per user request `git filter-repo` **redacted it across all 60 commits** and force-pushed (`74e3f7c→452d8b0`). Verified clean on remote. Backup bundle: `../westchester-backup-pre-scrub-20260528-220903.bundle`. **All commit SHAs changed.** Rotation still advised.
+
+### Files Modified
+- ~45 commits — see `git log main`. New trees: `Technical/src/webmap/`, `Technical/src/etl/`, `Technical/docs/` (plan/methodology/runbook/env-setup), `Outputs/webmap-deploy/`. Data artifacts gitignored.
+
+### Issues
+- FARS crash API IP-blocked (403) here → empty placeholder; needs different network or NYS DOT FOIL.
+- v5.3 GeoJSON was EPSG:2260 (plan assumed 4326) → ETL reprojects.
+
+### Next Steps
+- Tile2Net pilot (Bronxville). Deploy Phases 1–4 to mini PC. Re-run FARS off-network. Phase 5 (crowd edits, needs Cloudflare Access). Field-validate N=400 sample.
+
+### Workspace Health
+- 🔴 CRITICAL (workspace-level): Claude session cache 72.5 GB → recommend `/druck clean sessions`. D: drive 97.1% used (106 GB free) — watch headroom for a Tile2Net county run.
+
+See `Technical/Handoffs/HANDOFF_20260529_022438.md` for the full handoff.
+
+---
+
 ## Session: 2025-10-12 - Druck Compliance Implementation
 
 ### Session Goals
