@@ -68,8 +68,18 @@ const POINT_LABELS: Record<string, string> = {
   crashes: 'Pedestrian crashes',
 };
 
+// Bivariate priority 2x2 swatch colours — must mirror BIVARIATE_CELLS in
+// src/layers/overlays.ts. Order is row-major: [well-covered, low-coverage] x
+// [not-disadvantaged, disadvantaged].
+const BIVARIATE_GRID = {
+  lowGrey: '#E8E8E8',
+  pink: '#C879A6',
+  blue: '#82BAD0',
+  priority: '#5A3A7A',
+} as const;
+
 export interface OverlayLegendOpts {
-  choropleth: 'none' | 'demographics' | 'svi' | 'cejst' | 'hudlmi';
+  choropleth: 'none' | 'demographics' | 'svi' | 'cejst' | 'hudlmi' | 'priority';
   // Title + min/max labels for the active gradient choropleth.
   title?: string;
   minLabel?: string;
@@ -92,6 +102,25 @@ export function setOverlayLegend(opts: OverlayLegendOpts): void {
         <ul class="legend-items" role="list">
           <li><span class="swatch" style="background: rgba(107,45,92,0.55);"></span><span>Disadvantaged community</span></li>
         </ul>
+      </div>
+    `);
+  } else if (opts.choropleth === 'priority') {
+    // 2x2 bivariate matrix. Swatches are decorative (aria-hidden); the axis +
+    // cell labels carry the meaning, plus a text caption for screen readers.
+    blocks.push(`
+      <div class="overlay-legend-block overlay-bivariate" id="overlay-bivariate-legend">
+        <span class="overlay-legend-title">${opts.title ?? 'Priority (gap × disadvantage)'}</span>
+        <div class="bivariate-grid" role="img" aria-label="Two-by-two matrix: darker = lower sidewalk coverage and more disadvantaged (higher priority)">
+          <span class="bivariate-axis-y" aria-hidden="true">Sidewalk coverage</span>
+          <div class="bivariate-cells" aria-hidden="true">
+            <span class="bivariate-cell" style="background:${BIVARIATE_GRID.blue};" title="Low coverage, not disadvantaged"></span>
+            <span class="bivariate-cell" style="background:${BIVARIATE_GRID.priority};" title="Low coverage + disadvantaged (priority)"></span>
+            <span class="bivariate-cell" style="background:${BIVARIATE_GRID.lowGrey};" title="Well covered, not disadvantaged"></span>
+            <span class="bivariate-cell" style="background:${BIVARIATE_GRID.pink};" title="Well covered, disadvantaged"></span>
+          </div>
+          <span class="bivariate-axis-x" aria-hidden="true">Disadvantaged (CEJST)</span>
+        </div>
+        <p class="overlay-note">Dark purple = low sidewalk coverage AND disadvantaged (highest priority).</p>
       </div>
     `);
   } else if (opts.choropleth !== 'none') {

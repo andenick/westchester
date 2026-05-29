@@ -185,6 +185,37 @@ body {
 .overlay-gradient-labels { display: flex; justify-content: space-between; font-size: 11px; color: #555; margin-top: 2px; }
 .swatch-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #FFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.2); }
 
+/* Bivariate priority legend (Task 3.E2) — 2x2 colour matrix + axis labels. */
+.bivariate-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 1fr auto;
+  grid-template-areas: "ylab cells" ". xlab";
+  gap: 2px 4px;
+  align-items: center;
+}
+.bivariate-axis-y {
+  grid-area: ylab;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 10px;
+  color: #555;
+  white-space: nowrap;
+}
+.bivariate-axis-x { grid-area: xlab; font-size: 10px; color: #555; text-align: center; }
+.bivariate-cells {
+  grid-area: cells;
+  display: grid;
+  grid-template-columns: repeat(2, 26px);
+  grid-template-rows: repeat(2, 26px);
+  gap: 1px;
+}
+.bivariate-cell { width: 26px; height: 26px; border: 1px solid rgba(0,0,0,0.12); }
+
+/* Overlay opacity slider (Task 3.E2). */
+#overlay-opacity-wrap[hidden] { display: none; }
+#overlay-opacity { width: 100%; }
+
 /* Placeholder text now lives inside #sidebar-popup so it doesn't conflict with #layer-toggles. */
 #sidebar-popup:empty::before {
   content: "Click a segment for details";

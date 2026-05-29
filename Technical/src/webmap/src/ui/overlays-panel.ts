@@ -18,6 +18,7 @@ const CHOROPLETH_LAYER: Record<Exclude<ChoroplethKey, 'none'>, string> = {
   svi: 'ov-svi',
   cejst: 'ov-cejst',
   hudlmi: 'ov-hudlmi',
+  priority: 'ov-bivariate',
 };
 
 const CHOROPLETH_OPTIONS: Array<{ key: ChoroplethKey; label: string }> = [
@@ -26,6 +27,7 @@ const CHOROPLETH_OPTIONS: Array<{ key: ChoroplethKey; label: string }> = [
   { key: 'svi', label: 'Social Vulnerability (SVI)' },
   { key: 'cejst', label: 'CEJST disadvantaged' },
   { key: 'hudlmi', label: 'HUD low/mod income' },
+  { key: 'priority', label: 'Priority (gap × disadvantage)' },
 ];
 
 const DEST_LAYER: Record<DestinationKey, string> = {
@@ -68,6 +70,18 @@ export function initOverlaysPanel(map: maplibregl.Map): void {
       <label class="filter-label" id="demographic-var-wrap" hidden>
         Variable
         <select id="demographic-var">${demoOptions}</select>
+      </label>
+      <label class="filter-label" id="overlay-opacity-wrap" hidden>
+        Fill opacity
+        <input
+          type="range"
+          id="overlay-opacity"
+          min="0.2"
+          max="0.9"
+          step="0.05"
+          value="0.7"
+          aria-label="Choropleth fill opacity"
+        />
       </label>
     </fieldset>
     <fieldset class="overlay-group">
@@ -127,8 +141,13 @@ export function initOverlaysPanel(map: maplibregl.Map): void {
   crashCb?.addEventListener('change', () => {
     store.setCrashes(crashCb.checked);
   });
+  const opacitySlider = panel.querySelector<HTMLInputElement>('#overlay-opacity');
+  opacitySlider?.addEventListener('input', () => {
+    store.setOpacity(Number(opacitySlider.value));
+  });
 
   const varWrap = panel.querySelector<HTMLLabelElement>('#demographic-var-wrap');
+  const opacityWrap = panel.querySelector<HTMLLabelElement>('#overlay-opacity-wrap');
 
   // --- Apply store → map + DOM + legend -----------------------------------
   const apply = (): void => {
@@ -143,6 +162,12 @@ export function initOverlaysPanel(map: maplibregl.Map): void {
     });
     if (ov.choropleth === 'demographics') setDemographicVariable(map, ov.demographicVar);
 
+    // Opacity slider applies to the active GRADIENT/bivariate fill. CEJST is a
+    // single categorical tint with its own baked alpha, so it's exempt.
+    if (activeLayer && map.getLayer(activeLayer) && ov.choropleth !== 'cejst') {
+      map.setPaintProperty(activeLayer, 'fill-opacity', ov.opacity);
+    }
+
     // Destinations + crashes (independent).
     (Object.keys(DEST_LAYER) as DestinationKey[]).forEach((k) => {
       const id = DEST_LAYER[k];
@@ -156,6 +181,14 @@ export function initOverlaysPanel(map: maplibregl.Map): void {
 
     // DOM reflection.
     if (varWrap) varWrap.hidden = ov.choropleth !== 'demographics';
+    // Opacity slider is relevant for any gradient/bivariate fill (not None, not
+    // the categorical CEJST tint).
+    if (opacityWrap) {
+      opacityWrap.hidden = ov.choropleth === 'none' || ov.choropleth === 'cejst';
+    }
+    if (opacitySlider && Number(opacitySlider.value) !== ov.opacity) {
+      opacitySlider.value = String(ov.opacity);
+    }
     panel.querySelectorAll<HTMLInputElement>('input[data-choropleth]').forEach((rb) => {
       rb.checked = rb.dataset.choropleth === ov.choropleth;
     });
@@ -208,6 +241,8 @@ function legendOptsFor(choropleth: ChoroplethKey, demographicVar: string): {
       return { choropleth, title: 'HUD low/mod income', gradient: 'blue', minLabel: '0%', maxLabel: '100%' };
     case 'cejst':
       return { choropleth, title: 'CEJST disadvantaged' };
+    case 'priority':
+      return { choropleth, title: 'Priority (gap × disadvantage)' };
     default:
       return { choropleth: 'none' };
   }

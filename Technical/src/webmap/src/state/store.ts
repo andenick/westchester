@@ -5,13 +5,20 @@ export type CoverageType = 'none' | 'one_side' | 'both_sides';
 
 // Overlay state (Task 3.E1). Only ONE choropleth may be visible at a time
 // (radio-style), while destinations + crashes are independent checkboxes.
-export type ChoroplethKey = 'none' | 'demographics' | 'svi' | 'cejst' | 'hudlmi';
+export type ChoroplethKey =
+  | 'none'
+  | 'demographics'
+  | 'svi'
+  | 'cejst'
+  | 'hudlmi'
+  | 'priority';
 
 export interface OverlayState {
   choropleth: ChoroplethKey;
   demographicVar: string; // active variable for the demographics choropleth
   destinations: { schools: boolean; metronorth: boolean; parks: boolean };
   crashes: boolean;
+  opacity: number; // fill-opacity applied to the active choropleth (0.2-0.9)
 }
 
 export type DestinationKey = keyof OverlayState['destinations'];
@@ -35,6 +42,7 @@ const DEFAULT_STATE: AppState = {
     demographicVar: 'pct_poverty',
     destinations: { schools: false, metronorth: false, parks: false },
     crashes: false,
+    opacity: 0.7,
   },
 };
 
@@ -103,6 +111,16 @@ class Store {
     this.state = {
       ...this.state,
       overlays: { ...this.state.overlays, crashes: on },
+    };
+    this.emit();
+  }
+
+  setOpacity(opacity: number): void {
+    const clamped = Math.min(0.9, Math.max(0.2, opacity));
+    if (this.state.overlays.opacity === clamped) return;
+    this.state = {
+      ...this.state,
+      overlays: { ...this.state.overlays, opacity: clamped },
     };
     this.emit();
   }

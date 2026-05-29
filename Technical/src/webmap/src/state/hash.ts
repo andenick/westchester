@@ -1,5 +1,10 @@
 import type maplibregl from 'maplibre-gl';
-import { store, type CoverageType } from './store';
+import {
+  store,
+  type CoverageType,
+  type ChoroplethKey,
+  type DestinationKey,
+} from './store';
 
 // Task 1.5e — URL-hash state sync.
 //
@@ -21,14 +26,22 @@ import { store, type CoverageType } from './store';
 // beyond what it understands, but it WILL strip them on the next moveend.
 // That's why we re-append them via the `moveend` listener.
 
-const HASH_PARAM_KEYS = ['layers', 'muni', 'cov'] as const;
+const HASH_PARAM_KEYS = ['layers', 'muni', 'cov', 'ov', 'dest', 'crash'] as const;
 type HashParamKey = (typeof HASH_PARAM_KEYS)[number];
 
 interface HashParams {
   layers?: string;
   muni?: string;
   cov?: string;
+  ov?: string;    // active choropleth, e.g. "demographics:pct_poverty", "svi", "priority"
+  dest?: string;  // csv of active destination layers, e.g. "schools,parks"
+  crash?: string; // "1" when crashes on
 }
+
+const DEST_KEYS: DestinationKey[] = ['schools', 'metronorth', 'parks'];
+const CHOROPLETH_KEYS: ChoroplethKey[] = [
+  'none', 'demographics', 'svi', 'cejst', 'hudlmi', 'priority',
+];
 
 function parseHash(hash: string): { viewport: string; params: HashParams } {
   const raw = hash.startsWith('#') ? hash.slice(1) : hash;
@@ -61,6 +74,25 @@ function buildParams(): string {
   }
   if (s.filters.coverageType) {
     parts.push('cov=' + s.filters.coverageType);
+  }
+
+  // --- Overlays --------------------------------------------------------------
+  const ov = s.overlays;
+  // Active choropleth. Demographics carries its variable as ov=demographics:<var>.
+  if (ov.choropleth !== 'none') {
+    const val =
+      ov.choropleth === 'demographics'
+        ? `demographics:${ov.demographicVar}`
+        : ov.choropleth;
+    parts.push('ov=' + val);
+  }
+  // Active destination point layers as a csv.
+  const dest = DEST_KEYS.filter((k) => ov.destinations[k]);
+  if (dest.length > 0) {
+    parts.push('dest=' + dest.join(','));
+  }
+  if (ov.crashes) {
+    parts.push('crash=1');
   }
   return parts.join('&');
 }
@@ -98,6 +130,28 @@ export function readHashIntoStore(): void {
     } else if (['none', 'one_side', 'both_sides'].includes(params.cov)) {
       store.setCoverageType(params.cov as CoverageType);
     }
+  }
+
+  // --- Overlays --------------------------------------------------------------
+  if (params.ov !== undefined) {
+    if (params.ov === '') {
+      store.setChoropleth('none');
+    } else {
+      const [key, varName] = params.ov.split(':');
+      if ((CHOROPLETH_KEYS as string[]).includes(key)) {
+        store.setChoropleth(key as ChoroplethKey);
+        if (key === 'demographics' && varName) {
+          store.setDemographicVar(varName);
+        }
+      }
+    }
+  }
+  if (params.dest !== undefined) {
+    const set = new Set(params.dest.split(',').filter(Boolean));
+    DEST_KEYS.forEach((k) => store.setDestination(k, set.has(k)));
+  }
+  if (params.crash !== undefined) {
+    store.setCrashes(params.crash === '1' || params.crash === 'true');
   }
 }
 

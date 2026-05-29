@@ -38,8 +38,8 @@ test.beforeEach(async ({ page }) => {
 test('overlays panel renders choropleth picker + destination checkboxes', async ({ page }) => {
   await expect(page.locator('#overlays-panel')).toBeVisible();
   await expect(page.locator('#overlays-panel')).toContainText(/Overlays/i);
-  // 5 choropleth radios (None / Demographics / SVI / CEJST / HUD LMI).
-  await expect(page.locator('#overlays-panel input[data-choropleth]')).toHaveCount(5);
+  // 6 choropleth radios (None / Demographics / SVI / CEJST / HUD LMI / Priority).
+  await expect(page.locator('#overlays-panel input[data-choropleth]')).toHaveCount(6);
   // 3 destination checkboxes + 1 crashes checkbox.
   await expect(page.locator('#overlays-panel input[data-destination]')).toHaveCount(3);
   await expect(page.locator('#overlays-panel input[data-crashes]')).toHaveCount(1);

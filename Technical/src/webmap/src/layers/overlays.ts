@@ -37,6 +37,36 @@ const INCOME_RAMP: Array<number | string> = [
 
 const CEJST_TRUE = 'rgba(107, 45, 92, 0.55)'; // #6B2D5C semi-transparent
 
+// Bivariate priority palette (Task 3.E2) — a Stevens-style 2x2 matrix keyed on
+// [coverage_gap_class] x [cejst_disadvantaged]. coverage_gap_class is derived
+// per tract by src/etl/add_tract_coverage.py (0 = well covered, 1 = low
+// coverage, -1 = unknown). The high-priority cell — LOW coverage AND
+// disadvantaged — is the dark purple corner.
+//
+//                       not disadvantaged        disadvantaged
+//   well covered        light grey  #E8E8E8      light pink  #C879A6
+//   low coverage        light blue  #82BAD0      dark purple #5A3A7A
+export const BIVARIATE_CELLS = {
+  lowGrey: '#E8E8E8',     // covered + not disadvantaged
+  pink: '#C879A6',        // covered + disadvantaged
+  blue: '#82BAD0',        // low coverage + not disadvantaged
+  priority: '#5A3A7A',    // low coverage + disadvantaged  <-- the gap-priority cell
+} as const;
+
+function bivariateFillColor(): maplibregl.ExpressionSpecification {
+  const dis = ['==', ['get', 'cejst_disadvantaged'], true];
+  const lowCov = ['==', ['get', 'coverage_gap_class'], 1];
+  return [
+    'case',
+    // unknown coverage -> transparent (no road network joined to the tract)
+    ['==', ['get', 'coverage_gap_class'], -1], 'rgba(0,0,0,0)',
+    ['all', lowCov, dis], BIVARIATE_CELLS.priority,
+    ['all', lowCov, ['!', dis]], BIVARIATE_CELLS.blue,
+    ['all', ['!', lowCov], dis], BIVARIATE_CELLS.pink,
+    BIVARIATE_CELLS.lowGrey,
+  ] as unknown as maplibregl.ExpressionSpecification;
+}
+
 // Variable metadata for the demographics choropleth. `domain` drives the ramp
 // interpolation; `ramp` is the colour ladder; `kind` distinguishes percent
 // vars (0-100, blue) from income (green, dollar domain).
@@ -172,6 +202,26 @@ export function addOverlayLayers(map: maplibregl.Map): void {
     BEFORE,
   );
 
+  // --- Bivariate priority (gap x disadvantage) -----------------------------
+  // A 2x2 matrix over coverage_gap_class x cejst_disadvantaged (both on the
+  // equity_tracts layer). Like the other choropleths it sits beneath the
+  // sidewalk lines so the gap segments stay readable on top.
+  map.addLayer(
+    {
+      id: 'ov-bivariate',
+      type: 'fill',
+      source: 'equity',
+      'source-layer': 'equity_tracts',
+      layout: { visibility: 'none' },
+      paint: {
+        'fill-color': bivariateFillColor(),
+        'fill-opacity': 0.7,
+        'fill-outline-color': 'rgba(255,255,255,0.4)',
+      },
+    },
+    BEFORE,
+  );
+
   // --- Destination point layers -------------------------------------------
   const destRadius: maplibregl.ExpressionSpecification = [
     'interpolate',
@@ -181,47 +231,45 @@ export function addOverlayLayers(map: maplibregl.Map): void {
     16, 6,
   ];
   const addPoints = (id: string, sourceLayer: string, color: string): void => {
-    map.addLayer(
-      {
-        id,
-        type: 'circle',
-        source: 'destinations',
-        'source-layer': sourceLayer,
-        layout: { visibility: 'none' },
-        paint: {
-          'circle-radius': destRadius,
-          'circle-color': color,
-          'circle-stroke-color': '#FFFFFF',
-          'circle-stroke-width': 1,
-          'circle-opacity': 0.9,
-        },
+    // Points are added WITHOUT a beforeId so they sit ABOVE 'sidewalks-line'
+    // (markers must be visible + clickable over the coverage lines). Only the
+    // choropleth FILLS go beneath the sidewalks.
+    map.addLayer({
+      id,
+      type: 'circle',
+      source: 'destinations',
+      'source-layer': sourceLayer,
+      layout: { visibility: 'none' },
+      paint: {
+        'circle-radius': destRadius,
+        'circle-color': color,
+        'circle-stroke-color': '#FFFFFF',
+        'circle-stroke-width': 1,
+        'circle-opacity': 0.9,
       },
-      BEFORE,
-    );
+    });
   };
   addPoints('ov-schools', 'schools', '#0072B2');
   addPoints('ov-metronorth', 'metronorth', '#CC79A7');
   addPoints('ov-parks', 'parks', '#009E73');
 
   // --- Crashes (mostly empty placeholder) ---------------------------------
-  map.addLayer(
-    {
-      id: 'ov-crashes',
-      type: 'circle',
-      source: 'crashes',
-      'source-layer': 'crashes',
-      layout: { visibility: 'none' },
-      filter: ['!=', ['get', 'placeholder'], true],
-      paint: {
-        'circle-radius': destRadius,
-        'circle-color': '#D55E00',
-        'circle-stroke-color': '#FFFFFF',
-        'circle-stroke-width': 1,
-        'circle-opacity': 0.9,
-      },
+  // Also above 'sidewalks-line' (no beforeId) so crash points are visible.
+  map.addLayer({
+    id: 'ov-crashes',
+    type: 'circle',
+    source: 'crashes',
+    'source-layer': 'crashes',
+    layout: { visibility: 'none' },
+    filter: ['!=', ['get', 'placeholder'], true],
+    paint: {
+      'circle-radius': destRadius,
+      'circle-color': '#D55E00',
+      'circle-stroke-color': '#FFFFFF',
+      'circle-stroke-width': 1,
+      'circle-opacity': 0.9,
     },
-    BEFORE,
-  );
+  });
 }
 
 // Swap the demographics choropleth ramp + domain for a different variable.
