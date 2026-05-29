@@ -1,0 +1,74 @@
+# Westchester Sidewalk Public Web Map — runtime stack (Phase 6)
+#
+# Two active services:
+#   - static-site (nginx:alpine)  serves the built Vite site (dist/), including
+#                                 all PMTiles + JSON + downloads that Vite copied
+#                                 from public/ into dist/data/ at build time.
+#   - caddy        (caddy:2-alpine) reverse proxy: gzip/zstd, security headers,
+#                                 long cache on *.pmtiles, listens on
+#                                 127.0.0.1:8080 so cloudflared connects locally.
+#
+# TLS is terminated at the Cloudflare edge (the tunnel), so Caddy serves plain
+# HTTP :80 internally. Nothing here is exposed to the LAN except 127.0.0.1:8080,
+# which only cloudflared (a systemd unit on the host) dials.
+#
+# Build the site first on the dev box or here:
+#   cd ../../Technical/src/webmap && npm ci && npm run build
+# Then from this directory:
+#   docker compose up -d --build
+#
+# NOTE: dist/ already contains data/ (Vite copies public/data/* into dist/ at
+# build), so serving dist/ alone covers the PMTiles, JSON, and downloads. PMTiles
+# require HTTP Range requests; nginx serves byte ranges (Accept-Ranges: bytes)
+# for static files by default.
+
+services:
+  static-site:
+    image: nginx:alpine
+    restart: unless-stopped
+    volumes:
+      # The built site. dist/ includes dist/data/*.pmtiles etc. (Vite copies public/).
+      - ../../Technical/src/webmap/dist:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    # No host ports published; only reachable from the caddy service on the
+    # compose network as "static-site:80".
+    expose:
+      - "80"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - static-site
+    ports:
+      # cloudflared dials this. Bound to loopback only — not the LAN.
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  # ----------------------------------------------------------------------------
+  # FUTURE — Phase 5 crowd-edit backend. NOT active in v1 (the v1 app is fully
+  # static + client-side; no runtime backend is required). Uncomment when the
+  # FastAPI service ships, then re-enable the `@api` route in the Caddyfile and
+  # add `fastapi` to caddy's depends_on.
+  #
+  # fastapi:
+  #   build:
+  #     context: ../../Technical
+  #     dockerfile: src/api/Dockerfile
+  #   restart: unless-stopped
+  #   environment:
+  #     - DATA_DIR=/data
+  #     # CENSUS_API_KEY is an ETL/build-time secret only — it is NOT needed at
+  #     # serve time and must NOT be baked into this runtime config.
+  #   volumes:
+  #     - ../../Technical/data/processed:/data:ro
+  #   expose:
+  #     - "8000"
+  # ----------------------------------------------------------------------------
+
+volumes:
+  caddy_data:
+  caddy_config:

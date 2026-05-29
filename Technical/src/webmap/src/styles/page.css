@@ -1,0 +1,19 @@
+.page { max-width: 760px; margin: 32px auto; padding: 0 20px 80px; }
+.page article > h2 { color: #1A6B3E; font-size: 28px; margin: 0 0 16px; }
+.page article > h3 { color: #155233; font-size: 18px; margin: 32px 0 8px; }
+.page article p { line-height: 1.6; color: #222; margin: 0 0 12px; font-size: 16px; }
+.page article ul, .page article ol { line-height: 1.6; color: #222; padding-left: 20px; }
+.page article li { margin-bottom: 6px; }
+.page article a { color: #2C5F7F; }
+.page article table { border-collapse: collapse; margin: 12px 0; width: 100%; font-size: 14px; }
+.page article th, .page article td { border: 1px solid #DDD; padding: 8px 12px; text-align: left; }
+.page article th { background: #F1F1EE; color: #1A6B3E; }
+#topbar h1 a { color: #1A6B3E; text-decoration: none; }
+#topbar nav a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+.note { background: #FAFAF7; border-left: 3px solid #E69F00; padding: 10px 14px; font-size: 14px; color: #444; margin: 16px 0; }
+.note em { color: #1A6B3E; font-style: normal; font-weight: 600; }
+#schema-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 14px; }
+#schema-dl dt { font-weight: 700; color: #155233; }
+#schema-dl dd { margin: 0; color: #222; }
+#citation { background: #FAFAF7; padding: 12px 16px; border-left: 3px solid #1A6B3E; font-size: 13px; white-space: pre-wrap; overflow-x: auto; }
+.page article > h3 { margin-top: 28px; }

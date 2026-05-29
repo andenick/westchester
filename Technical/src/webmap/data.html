@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Download Westchester Sidewalk Coverage v5.3 data in GeoJSON, FlatGeobuf, and GeoParquet formats — released under ODbL to match the upstream OpenStreetMap road network." />
+  <meta name="robots" content="index,follow" />
+  <title>Data downloads — Westchester Sidewalk Coverage</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/page.css" />
+</head>
+<body>
+  <header id="topbar">
+    <h1><a href="/">Westchester Sidewalk Coverage</a></h1>
+    <nav>
+      <a href="/about.html">About</a>
+      <a href="/methodology.html">Methodology</a>
+      <a href="/data.html" aria-current="page">Data</a>
+    </nav>
+  </header>
+  <main class="page">
+    <article>
+      <h2>Data downloads</h2>
+      <p>
+        v5.3 sidewalk coverage data is available for free download in three open formats.
+        Released under <a href="https://opendatacommons.org/licenses/odbl/" rel="noopener noreferrer">ODbL</a>
+        to match the upstream OpenStreetMap road network.
+      </p>
+      <table>
+        <thead><tr><th>File</th><th>Format</th><th>Size</th></tr></thead>
+        <tbody id="downloads-tbody">
+          <tr><td colspan="3"><em>Loading manifest&hellip;</em></td></tr>
+        </tbody>
+      </table>
+      <h3>Schema</h3>
+      <dl id="schema-dl"><dt><em>Loading&hellip;</em></dt></dl>
+      <h3>Citation</h3>
+      <pre id="citation"><em>Loading&hellip;</em></pre>
+      <h3>Sources</h3>
+      <ul id="data-sources">
+        <li>OpenStreetMap contributors — base road network (ODbL)</li>
+        <li>Westchester County GIS — sidewalk polygons and municipal boundaries</li>
+        <li>U.S. Census Bureau, ACS 5-year — demographic and equity overlays</li>
+        <li>Westchester County Bee-Line GTFS (open data) — bus stop locations</li>
+      </ul>
+    </article>
+  </main>
+  <script type="module" src="/src/pages/data.ts"></script>
+</body>
+</html>

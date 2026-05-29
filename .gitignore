@@ -12,7 +12,8 @@ ENV/
 build/
 develop-eggs/
 dist/
-downloads/
+# Python `downloads/` build dir (setuptools); webmap public/data/downloads/ is intentionally tracked
+/downloads/
 eggs/
 .eggs/
 lib/
@@ -87,7 +88,16 @@ Inputs/*.dbf
 Output/**/GEOSPATIAL_DATA/
 Output/**/INPUT_DATA/
 Output/*.zip
+
+# PMTiles archives (built artifacts, not source)
+*.pmtiles
 *.geojson
+
+# Processed/derived data (built by ETL, regenerable — not source)
+Technical/data/processed/*.parquet
+
+# EXCEPTION: small reference geography committed for the public webmap
+!Technical/src/webmap/public/data/*.geojson
 
 # Deliverable packages with large shapefiles
 Output/Taylor_ArcGIS_Replication_Package_v1.0/

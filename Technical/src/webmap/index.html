@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free, public web map of sidewalk coverage across Westchester County, NY — 60,626 OSM-derived road segments across 48 municipalities, classified as no sidewalk / one side / both sides (v5.3 methodology)." />
+  <meta name="robots" content="index,follow" />
+  <title>Westchester Sidewalk Coverage</title>
+  <!-- Protomaps basemap fetches glyph PBFs from this origin; preconnect cuts ~150 ms off LCP. -->
+  <link rel="preconnect" href="https://protomaps.github.io" crossorigin />
+  <!-- Critical CSS for the topbar + #app skeleton. Inlined so first paint can
+       happen before main.css arrives. Mirrors the relevant rules in
+       src/styles/main.css; keep them in sync if topbar metrics change. -->
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;background:#FAFAF7;color:#222;display:flex;flex-direction:column;min-height:100vh}
+    #topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid #EAEAE3;background:#fff;min-height:49px;box-sizing:border-box}
+    #topbar h1{margin:0;font-size:18px;font-weight:700;color:#1A6B3E}
+    #topbar nav a{color:#2C5F7F;text-decoration:none;margin-left:16px;font-size:14px}
+    #app{display:grid;grid-template-columns:320px 1fr;height:calc(100vh - 49px);flex:0 0 auto;min-height:0}
+    #sidebar{background:#F1F1EE;padding:16px;overflow-y:auto;border-right:1px solid #EAEAE3}
+    #map{position:relative}
+    @media (max-width:768px){#app{grid-template-columns:1fr;grid-template-rows:1fr auto}}
+  </style>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <header id="topbar">
+    <h1>Westchester Sidewalk Coverage</h1>
+    <nav><a href="/about.html">About</a> <a href="/methodology.html">Methodology</a> <a href="/data.html">Data</a></nav>
+  </header>
+  <main id="app">
+    <header class="print-only">Westchester Sidewalk Coverage</header>
+    <aside id="sidebar"></aside>
+    <div id="map"></div>
+    <div id="legend"></div>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "connectivity": {
+    "n_islands": 5374,
+    "total_sidewalk_miles": 2432.38,
+    "largest_island_miles": 1173.28,
+    "largest_island_pct": 48.24
+  },
+  "disparity": {
+    "metric": "theil_t",
+    "value": 0.1617,
+    "n_municipalities": 41,
+    "explainer": "Theil T of sidewalk coverage (% road-miles with sidewalk on >=1 side) across municipalities; higher = more unequal distribution of sidewalks between municipalities."
+  }
+}

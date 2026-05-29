@@ -1,0 +1,3103 @@
+{
+  "radii_ft": {
+    "quarter_mile": 1320.0,
+    "half_mile": 2640.0
+  },
+  "by_type": {
+    "schools": {
+      "summary": {
+        "quarter_mile": {
+          "overall_gap_rate": 0.2799,
+          "mean_per_dest_gap_rate": 0.3407,
+          "median_per_dest_gap_rate": 0.3183,
+          "n_destinations_with_segments": 376
+        },
+        "half_mile": {
+          "overall_gap_rate": 0.3479,
+          "mean_per_dest_gap_rate": 0.4147,
+          "median_per_dest_gap_rate": 0.4045,
+          "n_destinations_with_segments": 376
+        }
+      },
+      "destinations": [
+        {
+          "name": "WESTCHESTER AREA SCHOOL",
+          "lon": -73.796869,
+          "lat": 40.91865,
+          "gap_rate_quarter_mile": 0.0106,
+          "gap_rate_half_mile": 0.0228
+        },
+        {
+          "name": "BRUNO M PONTERIO RIDGE ST SCHOOL",
+          "lon": -73.682393,
+          "lat": 41.030334,
+          "gap_rate_quarter_mile": 0.3563,
+          "gap_rate_half_mile": 0.6934
+        },
+        {
+          "name": "BOCES FOX MEADOW HS",
+          "lon": -73.811108,
+          "lat": 41.29607,
+          "gap_rate_quarter_mile": 0.7031,
+          "gap_rate_half_mile": 0.7925
+        },
+        {
+          "name": "BOVL - LITTLE STARS AT LUMINA SCHOOL",
+          "lon": -74.109463,
+          "lat": 41.142701,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        },
+        {
+          "name": "REBECCA SCHOOL NORTH",
+          "lon": -73.815969,
+          "lat": 40.912018,
+          "gap_rate_quarter_mile": 0.0055,
+          "gap_rate_half_mile": 0.0167
+        },
+        {
+          "name": "MONTFORT ACADEMY (THE)",
+          "lon": -73.831862,
+          "lat": 40.927153,
+          "gap_rate_quarter_mile": 0.042,
+          "gap_rate_half_mile": 0.1216
+        },
+        {
+          "name": "REBECCA TURNER ACADEMY",
+          "lon": -73.830916,
+          "lat": 40.89637,
+          "gap_rate_quarter_mile": 0.0217,
+          "gap_rate_half_mile": 0.0061
+        },
+        {
+          "name": "FRENCH-AMERICAN SCHOOL - 2",
+          "lon": -73.740286,
+          "lat": 40.957127,
+          "gap_rate_quarter_mile": 0.1787,
+          "gap_rate_half_mile": 0.2357
+        },
+        {
+          "name": "HUDSON VALLEY CHRISTIAN LOWER",
+          "lon": -73.76703,
+          "lat": 41.341572,
+          "gap_rate_quarter_mile": 0.4088,
+          "gap_rate_half_mile": 0.3005
+        },
+        {
+          "name": "BOVL - SP ED - RYE LAKE LOWER CAMPU",
+          "lon": -73.751006,
+          "lat": 41.08175,
+          "gap_rate_quarter_mile": 0.7419,
+          "gap_rate_half_mile": 0.8481
+        },
+        {
+          "name": "WESTCHESTER SCOOL-SPECIAL CHILDREN",
+          "lon": -73.863905,
+          "lat": 40.936874,
+          "gap_rate_quarter_mile": 0.2601,
+          "gap_rate_half_mile": 0.1519
+        },
+        {
+          "name": "CAPITAL PREP CS NEW ROCHELLE",
+          "lon": -73.938447,
+          "lat": 40.808428,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        },
+        {
+          "name": "ROBERT HALMI SR ACAD -FILM-TELEVISIO",
+          "lon": -73.908936,
+          "lat": 40.915929,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0038
+        },
+        {
+          "name": "HVICC ISLAMIC SCHOOL WESTCHESTER INC",
+          "lon": -73.859443,
+          "lat": 41.326242,
+          "gap_rate_quarter_mile": 0.7191,
+          "gap_rate_half_mile": 0.6205
+        },
+        {
+          "name": "BENJAMIN TURNER ACADEMY",
+          "lon": -73.829441,
+          "lat": 40.896442,
+          "gap_rate_quarter_mile": 0.0229,
+          "gap_rate_half_mile": 0.0272
+        },
+        {
+          "name": "EARLY CHLDHD PROG",
+          "lon": -73.799714,
+          "lat": 41.031207,
+          "gap_rate_quarter_mile": 0.4935,
+          "gap_rate_half_mile": 0.6784
+        },
+        {
+          "name": "YESHIVA AHAVATH ISRAEL-HAINES RD",
+          "lon": -73.713674,
+          "lat": 41.238582,
+          "gap_rate_quarter_mile": 0.887,
+          "gap_rate_half_mile": 0.8279
+        },
+        {
+          "name": "JUSTICE SONIA SOTOMAYER COMMUNITY",
+          "lon": -73.891706,
+          "lat": 40.916846,
+          "gap_rate_quarter_mile": 0.0017,
+          "gap_rate_half_mile": 0.046
+        },
+        {
+          "name": "BOVL - SPECIAL ED - VALHALLA",
+          "lon": -73.784096,
+          "lat": 41.069885,
+          "gap_rate_quarter_mile": 0.4906,
+          "gap_rate_half_mile": 0.5467
+        },
+        {
+          "name": "BOVL - SPECIAL ED - IRVINGTON MS-HS",
+          "lon": -73.860473,
+          "lat": 41.040382,
+          "gap_rate_quarter_mile": 0.602,
+          "gap_rate_half_mile": 0.6141
+        },
+        {
+          "name": "BOVL - SPECIAL ED - TAPPAN HILL",
+          "lon": -73.852479,
+          "lat": 41.07302,
+          "gap_rate_quarter_mile": 0.3417,
+          "gap_rate_half_mile": 0.292
+        },
+        {
+          "name": "HOMMOCKS SCHOOL",
+          "lon": -73.745711,
+          "lat": 40.934152,
+          "gap_rate_quarter_mile": 0.3657,
+          "gap_rate_half_mile": 0.424
+        },
+        {
+          "name": "KARAFIN SCHOOL INC",
+          "lon": -73.718313,
+          "lat": 41.217171,
+          "gap_rate_quarter_mile": 0.2823,
+          "gap_rate_half_mile": 0.4077
+        },
+        {
+          "name": "THISTLEWAITHE LEARNING CENTER",
+          "lon": -73.54278,
+          "lat": 41.267581,
+          "gap_rate_quarter_mile": 1.0,
+          "gap_rate_half_mile": 1.0
+        },
+        {
+          "name": "LINCOLN ACADEMY",
+          "lon": -73.806563,
+          "lat": 40.956893,
+          "gap_rate_quarter_mile": 0.2534,
+          "gap_rate_half_mile": 0.4997
+        },
+        {
+          "name": "INTELLECTUS PREPARATORY CS",
+          "lon": -73.836989,
+          "lat": 40.915463,
+          "gap_rate_quarter_mile": 0.0019,
+          "gap_rate_half_mile": 0.0006
+        },
+        {
+          "name": "MONTESSORI CHILDREN'S ROOM",
+          "lon": -73.718622,
+          "lat": 41.12031,
+          "gap_rate_quarter_mile": 0.4748,
+          "gap_rate_half_mile": 0.5303
+        },
+        {
+          "name": "IONA PREP SCHOOL - LOWER SCHOOL",
+          "lon": -73.787957,
+          "lat": 40.965896,
+          "gap_rate_quarter_mile": 0.8911,
+          "gap_rate_half_mile": 0.7869
+        },
+        {
+          "name": "HUTCHINSON SCHOOL",
+          "lon": -73.809548,
+          "lat": 40.916913,
+          "gap_rate_quarter_mile": 0.0458,
+          "gap_rate_half_mile": 0.0306
+        },
+        {
+          "name": "CHARTER SCHOOL-EDUC EXCELLENCE HS",
+          "lon": -73.897025,
+          "lat": 40.943151,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0054
+        },
+        {
+          "name": "DEVEREUX NEW YORK CARES",
+          "lon": -73.733829,
+          "lat": 41.192088,
+          "gap_rate_quarter_mile": 0.1985,
+          "gap_rate_half_mile": 0.5138
+        },
+        {
+          "name": "FLEXSCHOOL INC",
+          "lon": -73.820066,
+          "lat": 40.942926,
+          "gap_rate_quarter_mile": 0.5655,
+          "gap_rate_half_mile": 0.5271
+        },
+        {
+          "name": "LAS HERMANAS MIRABAL COMMUNITY",
+          "lon": -73.890501,
+          "lat": 40.913404,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0899
+        },
+        {
+          "name": "FRENCH-AMERICAN SCHOOL-1",
+          "lon": -73.731236,
+          "lat": 40.950223,
+          "gap_rate_quarter_mile": 0.0792,
+          "gap_rate_half_mile": 0.1447
+        },
+        {
+          "name": "WESTCHESTER TORAH ACADEMY",
+          "lon": -73.790267,
+          "lat": 40.967816,
+          "gap_rate_quarter_mile": 0.8752,
+          "gap_rate_half_mile": 0.8419
+        },
+        {
+          "name": "ELLA FITZGERALD ACADEMY",
+          "lon": -73.892809,
+          "lat": 40.928023,
+          "gap_rate_quarter_mile": 0.0489,
+          "gap_rate_half_mile": 0.0292
+        },
+        {
+          "name": "BARACK OBAMA SCHOOL FOR SJ",
+          "lon": -73.893864,
+          "lat": 40.940703,
+          "gap_rate_quarter_mile": 0.0138,
+          "gap_rate_half_mile": 0.0043
+        },
+        {
+          "name": "JOHN F KENNEDY CATHOLIC PREP SCHOOL",
+          "lon": -73.688933,
+          "lat": 41.302809,
+          "gap_rate_quarter_mile": 0.7683,
+          "gap_rate_half_mile": 0.9476
+        },
+        {
+          "name": "CHAPEL SCHOOL",
+          "lon": -73.819929,
+          "lat": 40.942332,
+          "gap_rate_quarter_mile": 0.604,
+          "gap_rate_half_mile": 0.5382
+        },
+        {
+          "name": "WINDWARD SCHOOL  - MS CAMPUS",
+          "lon": -73.721447,
+          "lat": 41.016745,
+          "gap_rate_quarter_mile": 0.4588,
+          "gap_rate_half_mile": 0.6142
+        },
+        {
+          "name": "WESTFIELD DAY SCHOOL",
+          "lon": -73.696714,
+          "lat": 41.124918,
+          "gap_rate_quarter_mile": 0.7663,
+          "gap_rate_half_mile": 0.899
+        },
+        {
+          "name": "HARVEY SCHOOL",
+          "lon": -73.664637,
+          "lat": 41.258522,
+          "gap_rate_quarter_mile": 0.4015,
+          "gap_rate_half_mile": 0.7402
+        },
+        {
+          "name": "CLEAR VIEW SCHOOL",
+          "lon": -73.861403,
+          "lat": 41.131945,
+          "gap_rate_quarter_mile": 0.5877,
+          "gap_rate_half_mile": 0.8186
+        },
+        {
+          "name": "MASTERS SCHOOL",
+          "lon": -73.871816,
+          "lat": 41.012927,
+          "gap_rate_quarter_mile": 0.112,
+          "gap_rate_half_mile": 0.1649
+        },
+        {
+          "name": "RIPPOWAM CISQUA SCHOOL",
+          "lon": -73.657447,
+          "lat": 41.21742,
+          "gap_rate_quarter_mile": 0.7435,
+          "gap_rate_half_mile": 0.9492
+        },
+        {
+          "name": "WINDWARD SCHOOL",
+          "lon": -73.744952,
+          "lat": 40.990294,
+          "gap_rate_quarter_mile": 0.5336,
+          "gap_rate_half_mile": 0.7864
+        },
+        {
+          "name": "HARRISON AVENUE ELEMENTARY",
+          "lon": -73.714299,
+          "lat": 40.978515,
+          "gap_rate_quarter_mile": 0.4639,
+          "gap_rate_half_mile": 0.5164
+        },
+        {
+          "name": "THOMAS JEFFERSON ELEMENTARY",
+          "lon": -73.789435,
+          "lat": 41.331645,
+          "gap_rate_quarter_mile": 0.3916,
+          "gap_rate_half_mile": 0.513
+        },
+        {
+          "name": "PELHAM MEMORIAL HIGH SCHOOL",
+          "lon": -73.811591,
+          "lat": 40.903314,
+          "gap_rate_quarter_mile": 0.0303,
+          "gap_rate_half_mile": 0.031
+        },
+        {
+          "name": "GEORGE WASHINGTON ELEMENTARY",
+          "lon": -73.859609,
+          "lat": 41.324598,
+          "gap_rate_quarter_mile": 0.6577,
+          "gap_rate_half_mile": 0.5081
+        },
+        {
+          "name": "S WESTCHESTER BOCES TAPPAN HILL SCH",
+          "lon": -73.852564,
+          "lat": 41.073047,
+          "gap_rate_quarter_mile": 0.3417,
+          "gap_rate_half_mile": 0.294
+        },
+        {
+          "name": "BEDFORD HILLS CORRECTIONAL FACILITY",
+          "lon": -73.679989,
+          "lat": 41.241395,
+          "gap_rate_quarter_mile": 0.2634,
+          "gap_rate_half_mile": 0.4335
+        },
+        {
+          "name": "YESHIVATH OHR HAMEIR",
+          "lon": -73.889085,
+          "lat": 41.269481,
+          "gap_rate_quarter_mile": 1.0,
+          "gap_rate_half_mile": 1.0
+        },
+        {
+          "name": "STEIN YESHIVA OF LINCOLN PARK",
+          "lon": -73.873401,
+          "lat": 40.9156,
+          "gap_rate_quarter_mile": 0.1361,
+          "gap_rate_half_mile": 0.1526
+        },
+        {
+          "name": "JOHN CARDINAL OCONNOR SCHOOL",
+          "lon": -73.86454,
+          "lat": 41.039987,
+          "gap_rate_quarter_mile": 0.4088,
+          "gap_rate_half_mile": 0.4658
+        },
+        {
+          "name": "SACRED HEART SCHOOL",
+          "lon": -73.795933,
+          "lat": 41.020182,
+          "gap_rate_quarter_mile": 0.3742,
+          "gap_rate_half_mile": 0.5968
+        },
+        {
+          "name": "MARIA REGINA HIGH SCHOOL",
+          "lon": -73.810082,
+          "lat": 41.032981,
+          "gap_rate_quarter_mile": 0.4519,
+          "gap_rate_half_mile": 0.5599
+        },
+        {
+          "name": "OUR LADY OF MT CARMEL SCHOOL",
+          "lon": -73.816967,
+          "lat": 41.054323,
+          "gap_rate_quarter_mile": 0.1125,
+          "gap_rate_half_mile": 0.4208
+        },
+        {
+          "name": "SCHOOL OF THE HOLY CHILD ",
+          "lon": -73.704263,
+          "lat": 41.012304,
+          "gap_rate_quarter_mile": 0.6083,
+          "gap_rate_half_mile": 0.6031
+        },
+        {
+          "name": "STS JOHN & PAUL SCHOOL",
+          "lon": -73.756431,
+          "lat": 40.941086,
+          "gap_rate_quarter_mile": 0.0288,
+          "gap_rate_half_mile": 0.0717
+        },
+        {
+          "name": "IONA PREP SCHOOL",
+          "lon": -73.795661,
+          "lat": 40.962036,
+          "gap_rate_quarter_mile": 0.5689,
+          "gap_rate_half_mile": 0.7544
+        },
+        {
+          "name": "SALESIAN HIGH SCHOOL",
+          "lon": -73.768397,
+          "lat": 40.915019,
+          "gap_rate_quarter_mile": 0.2076,
+          "gap_rate_half_mile": 0.1991
+        },
+        {
+          "name": "URSULINE SCHOOL",
+          "lon": -73.79644,
+          "lat": 40.949441,
+          "gap_rate_quarter_mile": 0.5998,
+          "gap_rate_half_mile": 0.7467
+        },
+        {
+          "name": "CORPUS CHRISTI-HOLY ROSARY SCHOOL",
+          "lon": -73.675162,
+          "lat": 41.000791,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.1068
+        },
+        {
+          "name": "ARCHBISHOP STEPINAC HIGH SCHOOL",
+          "lon": -73.753375,
+          "lat": 41.008228,
+          "gap_rate_quarter_mile": 0.3786,
+          "gap_rate_half_mile": 0.568
+        },
+        {
+          "name": "ST PETER SCHOOL",
+          "lon": -73.90245,
+          "lat": 40.925388,
+          "gap_rate_quarter_mile": 0.0152,
+          "gap_rate_half_mile": 0.0083
+        },
+        {
+          "name": "ST PATRICK SCHOOL",
+          "lon": -73.773855,
+          "lat": 41.268234,
+          "gap_rate_quarter_mile": 0.841,
+          "gap_rate_half_mile": 0.6022
+        },
+        {
+          "name": "EMMANUEL CHILDRENS MISSION SCHOOL",
+          "lon": -73.837935,
+          "lat": 40.910391,
+          "gap_rate_quarter_mile": 0.0022,
+          "gap_rate_half_mile": 0.0006
+        },
+        {
+          "name": "YONKERS CITY SETRC",
+          "lon": -73.883451,
+          "lat": 40.974087,
+          "gap_rate_quarter_mile": 0.0956,
+          "gap_rate_half_mile": 0.1175
+        },
+        {
+          "name": "WESTCHESTER 2 BOCES SETRC",
+          "lon": -73.809586,
+          "lat": 41.068398,
+          "gap_rate_quarter_mile": 0.3416,
+          "gap_rate_half_mile": 0.4271
+        },
+        {
+          "name": "OAKVIEW PREP SCHOOL",
+          "lon": -73.890089,
+          "lat": 40.935325,
+          "gap_rate_quarter_mile": 0.0033,
+          "gap_rate_half_mile": 0.0082
+        },
+        {
+          "name": "ST MARKS LUTHERAN SCHOOL",
+          "lon": -73.867318,
+          "lat": 40.903138,
+          "gap_rate_quarter_mile": 0.0427,
+          "gap_rate_half_mile": 0.0431
+        },
+        {
+          "name": "WESTCHESTER MUSLIM CENTER",
+          "lon": -73.817394,
+          "lat": 40.927858,
+          "gap_rate_quarter_mile": 0.5151,
+          "gap_rate_half_mile": 0.3298
+        },
+        {
+          "name": "ANDALUSIA SCHOOL",
+          "lon": -73.885708,
+          "lat": 40.934797,
+          "gap_rate_quarter_mile": 0.0004,
+          "gap_rate_half_mile": 0.209
+        },
+        {
+          "name": "HACKLEY SCHOOL",
+          "lon": -73.846276,
+          "lat": 41.068615,
+          "gap_rate_quarter_mile": 0.2947,
+          "gap_rate_half_mile": 0.3098
+        },
+        {
+          "name": "HUDSON LAB SCHOOL INC",
+          "lon": -73.879649,
+          "lat": 40.984348,
+          "gap_rate_quarter_mile": 0.4546,
+          "gap_rate_half_mile": 0.4839
+        },
+        {
+          "name": "MOHAWK COUNTRY DAY SCHOOL",
+          "lon": -73.785003,
+          "lat": 41.04664,
+          "gap_rate_quarter_mile": 0.4383,
+          "gap_rate_half_mile": 0.5903
+        },
+        {
+          "name": "ELMWOOD COUNTRY DAY SCHOOL",
+          "lon": -73.832257,
+          "lat": 41.034721,
+          "gap_rate_quarter_mile": 0.9569,
+          "gap_rate_half_mile": 0.7572
+        },
+        {
+          "name": "KEIO ACADEMY OF NEW YORK",
+          "lon": -73.719588,
+          "lat": 41.03048,
+          "gap_rate_quarter_mile": 0.5691,
+          "gap_rate_half_mile": 0.6416
+        },
+        {
+          "name": "E F INTERNATIONAL ACADEMY",
+          "lon": -73.773752,
+          "lat": 41.110292,
+          "gap_rate_quarter_mile": 0.4002,
+          "gap_rate_half_mile": 0.7033
+        },
+        {
+          "name": "HAWTHORNE COUNTRY DAY SCHOOL",
+          "lon": -73.798121,
+          "lat": 41.085926,
+          "gap_rate_quarter_mile": 0.6558,
+          "gap_rate_half_mile": 0.6547
+        },
+        {
+          "name": "MOUNT TOM DAY SCHOOL",
+          "lon": -73.789759,
+          "lat": 40.894103,
+          "gap_rate_quarter_mile": 0.2662,
+          "gap_rate_half_mile": 0.2213
+        },
+        {
+          "name": "THORNTON DONOVAN SCHOOL",
+          "lon": -73.781913,
+          "lat": 40.933239,
+          "gap_rate_quarter_mile": 0.3685,
+          "gap_rate_half_mile": 0.3555
+        },
+        {
+          "name": "HUDSON COUNTRY MONTESSORI SCHOOL",
+          "lon": -73.783349,
+          "lat": 40.954061,
+          "gap_rate_quarter_mile": 0.3389,
+          "gap_rate_half_mile": 0.6574
+        },
+        {
+          "name": "FUSION ACADEMY WESTCHESTER",
+          "lon": -73.736012,
+          "lat": 41.026042,
+          "gap_rate_quarter_mile": 0.4306,
+          "gap_rate_half_mile": 0.4863
+        },
+        {
+          "name": "GERMAN INTERNATIONAL SCHOOL NY",
+          "lon": -73.732753,
+          "lat": 41.012062,
+          "gap_rate_quarter_mile": 0.6273,
+          "gap_rate_half_mile": 0.6593
+        },
+        {
+          "name": "KODOMONO KUNI",
+          "lon": -73.766896,
+          "lat": 41.003837,
+          "gap_rate_quarter_mile": 0.7688,
+          "gap_rate_half_mile": 0.7024
+        },
+        {
+          "name": "JOHN A COLEMAN SCHOOL",
+          "lon": -73.877491,
+          "lat": 40.968268,
+          "gap_rate_quarter_mile": 0.1901,
+          "gap_rate_half_mile": 0.1081
+        },
+        {
+          "name": "WESTCHESTER SCHOOL FOR SPEC CHLDRN",
+          "lon": -73.891999,
+          "lat": 40.941535,
+          "gap_rate_quarter_mile": 0.0131,
+          "gap_rate_half_mile": 0.013
+        },
+        {
+          "name": "YOUTH SHELTER PROGRAM OF WESTCHESTER",
+          "lon": -73.824028,
+          "lat": 40.897022,
+          "gap_rate_quarter_mile": 0.1149,
+          "gap_rate_half_mile": 0.0668
+        },
+        {
+          "name": "GRIMES SCHOOL",
+          "lon": -73.842169,
+          "lat": 40.908145,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0012
+        },
+        {
+          "name": "HENRY BARNARD SCHOOL",
+          "lon": -73.773257,
+          "lat": 40.932798,
+          "gap_rate_quarter_mile": 0.503,
+          "gap_rate_half_mile": 0.3487
+        },
+        {
+          "name": "COLUMBUS ELEMENTARY SCHOOL",
+          "lon": -73.79784,
+          "lat": 40.910197,
+          "gap_rate_quarter_mile": 0.0949,
+          "gap_rate_half_mile": 0.1299
+        },
+        {
+          "name": "IRVINGTON HIGH SCHOOL",
+          "lon": -73.860473,
+          "lat": 41.040382,
+          "gap_rate_quarter_mile": 0.602,
+          "gap_rate_half_mile": 0.6141
+        },
+        {
+          "name": "IRVINGTON MIDDLE SCHOOL",
+          "lon": -73.860473,
+          "lat": 41.040382,
+          "gap_rate_quarter_mile": 0.602,
+          "gap_rate_half_mile": 0.6141
+        },
+        {
+          "name": "GEORGE M DAVIS ELEMENTARY SCHOOL",
+          "lon": -73.785172,
+          "lat": 40.974025,
+          "gap_rate_quarter_mile": 0.8202,
+          "gap_rate_half_mile": 0.8423
+        },
+        {
+          "name": "ALEXANDER HAMILTON HIGH SCHOOL",
+          "lon": -73.817441,
+          "lat": 41.050669,
+          "gap_rate_quarter_mile": 0.235,
+          "gap_rate_half_mile": 0.5119
+        },
+        {
+          "name": "BLIND BROOK HIGH SCHOOL",
+          "lon": -73.674129,
+          "lat": 41.03197,
+          "gap_rate_quarter_mile": 0.4818,
+          "gap_rate_half_mile": 0.4512
+        },
+        {
+          "name": "JEFFERSON ELEMENTARY SCHOOL",
+          "lon": -73.790327,
+          "lat": 40.897229,
+          "gap_rate_quarter_mile": 0.0697,
+          "gap_rate_half_mile": 0.1555
+        },
+        {
+          "name": "TRINITY ELEMENTARY SCHOOL",
+          "lon": -73.775221,
+          "lat": 40.903171,
+          "gap_rate_quarter_mile": 0.1627,
+          "gap_rate_half_mile": 0.2125
+        },
+        {
+          "name": "WILLIAM B WARD ELEMENTARY SCHOOL",
+          "lon": -73.783621,
+          "lat": 40.955772,
+          "gap_rate_quarter_mile": 0.4183,
+          "gap_rate_half_mile": 0.6734
+        },
+        {
+          "name": "DANIEL WEBSTER ELEMENTARY SCHOOL",
+          "lon": -73.797744,
+          "lat": 40.918439,
+          "gap_rate_quarter_mile": 0.0102,
+          "gap_rate_half_mile": 0.0237
+        },
+        {
+          "name": "ALBERT LEONARD MIDDLE SCHOOL",
+          "lon": -73.780761,
+          "lat": 40.947196,
+          "gap_rate_quarter_mile": 0.777,
+          "gap_rate_half_mile": 0.7835
+        },
+        {
+          "name": "ISAAC E YOUNG MIDDLE SCHOOL",
+          "lon": -73.777963,
+          "lat": 40.902501,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.1245
+        },
+        {
+          "name": "NEW ROCHELLE HIGH SCHOOL",
+          "lon": -73.793471,
+          "lat": 40.928444,
+          "gap_rate_quarter_mile": 0.0147,
+          "gap_rate_half_mile": 0.1631
+        },
+        {
+          "name": "HILLCREST SCHOOL",
+          "lon": -73.908395,
+          "lat": 41.296969,
+          "gap_rate_quarter_mile": 0.3263,
+          "gap_rate_half_mile": 0.2527
+        },
+        {
+          "name": "OAKSIDE SCHOOL",
+          "lon": -73.924237,
+          "lat": 41.292467,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0076
+        },
+        {
+          "name": "URIAH HILL SCHOOL",
+          "lon": -73.917791,
+          "lat": 41.300753,
+          "gap_rate_quarter_mile": 0.2297,
+          "gap_rate_half_mile": 0.3042
+        },
+        {
+          "name": "PEEKSKILL HIGH SCHOOL",
+          "lon": -73.917757,
+          "lat": 41.288199,
+          "gap_rate_quarter_mile": 0.0013,
+          "gap_rate_half_mile": 0.0451
+        },
+        {
+          "name": "PEEKSKILL MIDDLE SCHOOL",
+          "lon": -73.924288,
+          "lat": 41.286812,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0227
+        },
+        {
+          "name": "BLIND BROOK-RYE MIDDLE SCHOOL",
+          "lon": -73.674129,
+          "lat": 41.03197,
+          "gap_rate_quarter_mile": 0.4818,
+          "gap_rate_half_mile": 0.4512
+        },
+        {
+          "name": "CHURCH STREET SCHOOL",
+          "lon": -73.771632,
+          "lat": 41.041211,
+          "gap_rate_quarter_mile": 0.0144,
+          "gap_rate_half_mile": 0.3439
+        },
+        {
+          "name": "POST ROAD SCHOOL",
+          "lon": -73.774348,
+          "lat": 41.020355,
+          "gap_rate_quarter_mile": 0.0952,
+          "gap_rate_half_mile": 0.1627
+        },
+        {
+          "name": "WHITE PLAINS SENIOR HIGH SCHOOL",
+          "lon": -73.738168,
+          "lat": 41.01853,
+          "gap_rate_quarter_mile": 0.508,
+          "gap_rate_half_mile": 0.6343
+        },
+        {
+          "name": "ROBERT C DODSON SCHOOL",
+          "lon": -73.828464,
+          "lat": 40.968037,
+          "gap_rate_quarter_mile": 0.5414,
+          "gap_rate_half_mile": 0.2582
+        },
+        {
+          "name": "SCHOOL 5",
+          "lon": -73.869585,
+          "lat": 40.947592,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0611
+        },
+        {
+          "name": "WILLIAM BOYCE THOMPSON SCHOOL",
+          "lon": -73.885787,
+          "lat": 40.97051,
+          "gap_rate_quarter_mile": 0.0781,
+          "gap_rate_half_mile": 0.1244
+        },
+        {
+          "name": "PATRICIA A DICHIARO SCHOOL",
+          "lon": -73.841322,
+          "lat": 40.946681,
+          "gap_rate_quarter_mile": 0.1354,
+          "gap_rate_half_mile": 0.0948
+        },
+        {
+          "name": "SCHOOL 16",
+          "lon": -73.887397,
+          "lat": 40.960331,
+          "gap_rate_quarter_mile": 0.1207,
+          "gap_rate_half_mile": 0.0767
+        },
+        {
+          "name": "SCHOOL 17",
+          "lon": -73.866488,
+          "lat": 40.935516,
+          "gap_rate_quarter_mile": 0.2914,
+          "gap_rate_half_mile": 0.1312
+        },
+        {
+          "name": "EUGENIO MARIA DE HOSTOS MICROSOCIETY",
+          "lon": -73.900135,
+          "lat": 40.92233,
+          "gap_rate_quarter_mile": 0.0125,
+          "gap_rate_half_mile": 0.0114
+        },
+        {
+          "name": "SCHOOL 21",
+          "lon": -73.878878,
+          "lat": 40.910158,
+          "gap_rate_quarter_mile": 0.0412,
+          "gap_rate_half_mile": 0.1304
+        },
+        {
+          "name": "SCHOOL 22",
+          "lon": -73.87088,
+          "lat": 40.973018,
+          "gap_rate_quarter_mile": 0.3021,
+          "gap_rate_half_mile": 0.3533
+        },
+        {
+          "name": "PAIDEIA SCHOOL 24",
+          "lon": -73.873862,
+          "lat": 40.949814,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0168
+        },
+        {
+          "name": "MONTESSORI SCHOOL 27",
+          "lon": -73.903873,
+          "lat": 40.916127,
+          "gap_rate_quarter_mile": 0.0036,
+          "gap_rate_half_mile": 0.0038
+        },
+        {
+          "name": "KAHLIL GIBRAN SCHOOL",
+          "lon": -73.837705,
+          "lat": 40.9612,
+          "gap_rate_quarter_mile": 0.0193,
+          "gap_rate_half_mile": 0.1616
+        },
+        {
+          "name": "SCHOOL 29",
+          "lon": -73.8337,
+          "lat": 40.977531,
+          "gap_rate_quarter_mile": 0.5529,
+          "gap_rate_half_mile": 0.6197
+        },
+        {
+          "name": "RIVERSIDE HIGH SCHOOL",
+          "lon": -73.896227,
+          "lat": 40.955746,
+          "gap_rate_quarter_mile": 0.0526,
+          "gap_rate_half_mile": 0.0397
+        },
+        {
+          "name": "POCANTICO HILLS CENTRAL SCHOOL",
+          "lon": -73.83139,
+          "lat": 41.097358,
+          "gap_rate_quarter_mile": 0.6323,
+          "gap_rate_half_mile": 0.8701
+        },
+        {
+          "name": "PEQUENAKONCK ELEMENTARY SCHOOL",
+          "lon": -73.591394,
+          "lat": 41.348975,
+          "gap_rate_quarter_mile": 0.6787,
+          "gap_rate_half_mile": 0.8151
+        },
+        {
+          "name": "NORTH SALEM MIDDLE/ HIGH SCHOOL",
+          "lon": -73.594845,
+          "lat": 41.355569,
+          "gap_rate_quarter_mile": 0.7294,
+          "gap_rate_half_mile": 0.8065
+        },
+        {
+          "name": "INCREASE MILLER ELEMENTARY SCHOOL",
+          "lon": -73.646066,
+          "lat": 41.295195,
+          "gap_rate_quarter_mile": 0.8502,
+          "gap_rate_half_mile": 0.9406
+        },
+        {
+          "name": "KATONAH ELEMENTARY SCHOOL",
+          "lon": -73.69304,
+          "lat": 41.249964,
+          "gap_rate_quarter_mile": 0.4485,
+          "gap_rate_half_mile": 0.5121
+        },
+        {
+          "name": "MEADOW POND ELEMENTARY SCHOOL",
+          "lon": -73.524031,
+          "lat": 41.241595,
+          "gap_rate_quarter_mile": 0.7879,
+          "gap_rate_half_mile": 0.9479
+        },
+        {
+          "name": "TUCKAHOE MIDDLE SCHOOL",
+          "lon": -73.812416,
+          "lat": 40.942869,
+          "gap_rate_quarter_mile": 0.6012,
+          "gap_rate_half_mile": 0.7712
+        },
+        {
+          "name": "BRONXVILLE HIGH SCHOOL",
+          "lon": -73.830556,
+          "lat": 40.936838,
+          "gap_rate_quarter_mile": 0.0625,
+          "gap_rate_half_mile": 0.2707
+        },
+        {
+          "name": "BRONXVILLE ELEMENTARY SCHOOL",
+          "lon": -73.830556,
+          "lat": 40.936838,
+          "gap_rate_quarter_mile": 0.0625,
+          "gap_rate_half_mile": 0.2707
+        },
+        {
+          "name": "BRONXVILLE MIDDLE SCHOOL",
+          "lon": -73.830556,
+          "lat": 40.936838,
+          "gap_rate_quarter_mile": 0.0625,
+          "gap_rate_half_mile": 0.2707
+        },
+        {
+          "name": "WASHINGTON IRVING INTERM SCHOOL",
+          "lon": -73.860041,
+          "lat": 41.073357,
+          "gap_rate_quarter_mile": 0.0173,
+          "gap_rate_half_mile": 0.1876
+        },
+        {
+          "name": "DOBBS FERRY HIGH SCHOOL",
+          "lon": -73.870328,
+          "lat": 41.017666,
+          "gap_rate_quarter_mile": 0.1443,
+          "gap_rate_half_mile": 0.3131
+        },
+        {
+          "name": "DOBBS FERRY MIDDLE SCHOOL",
+          "lon": -73.870328,
+          "lat": 41.017666,
+          "gap_rate_quarter_mile": 0.1443,
+          "gap_rate_half_mile": 0.3131
+        },
+        {
+          "name": "ARDSLEY HIGH SCHOOL",
+          "lon": -73.832996,
+          "lat": 41.021409,
+          "gap_rate_quarter_mile": 0.7823,
+          "gap_rate_half_mile": 0.6816
+        },
+        {
+          "name": "EDGEMONT JUNIOR-SENIOR HIGH SCHOOL",
+          "lon": -73.809325,
+          "lat": 41.000814,
+          "gap_rate_quarter_mile": 0.6438,
+          "gap_rate_half_mile": 0.5651
+        },
+        {
+          "name": "MURRAY AVENUE SCHOOL",
+          "lon": -73.762472,
+          "lat": 40.943259,
+          "gap_rate_quarter_mile": 0.1131,
+          "gap_rate_half_mile": 0.2559
+        },
+        {
+          "name": "MAMARONECK HIGH SCHOOL",
+          "lon": -73.74333,
+          "lat": 40.940279,
+          "gap_rate_quarter_mile": 0.4184,
+          "gap_rate_half_mile": 0.3774
+        },
+        {
+          "name": "KENSICO SCHOOL",
+          "lon": -73.777559,
+          "lat": 41.093292,
+          "gap_rate_quarter_mile": 0.7028,
+          "gap_rate_half_mile": 0.7392
+        },
+        {
+          "name": "VALHALLA HIGH SCHOOL",
+          "lon": -73.776069,
+          "lat": 41.091404,
+          "gap_rate_quarter_mile": 0.7907,
+          "gap_rate_half_mile": 0.7572
+        },
+        {
+          "name": "VALHALLA MIDDLE SCHOOL",
+          "lon": -73.776069,
+          "lat": 41.091404,
+          "gap_rate_quarter_mile": 0.7907,
+          "gap_rate_half_mile": 0.7572
+        },
+        {
+          "name": "PARK SCHOOL",
+          "lon": -73.86355,
+          "lat": 41.154547,
+          "gap_rate_quarter_mile": 0.0103,
+          "gap_rate_half_mile": 0.1049
+        },
+        {
+          "name": "ROOSEVELT SCHOOL",
+          "lon": -73.846434,
+          "lat": 41.166703,
+          "gap_rate_quarter_mile": 0.1512,
+          "gap_rate_half_mile": 0.3923
+        },
+        {
+          "name": "OSSINING HIGH SCHOOL",
+          "lon": -73.857167,
+          "lat": 41.160429,
+          "gap_rate_quarter_mile": 0.0756,
+          "gap_rate_half_mile": 0.2244
+        },
+        {
+          "name": "SIWANOY SCHOOL",
+          "lon": -73.809275,
+          "lat": 40.898677,
+          "gap_rate_quarter_mile": 0.0264,
+          "gap_rate_half_mile": 0.0464
+        },
+        {
+          "name": "F E BELLOWS ELEMENTARY SCHOOL",
+          "lon": -73.726329,
+          "lat": 40.954428,
+          "gap_rate_quarter_mile": 0.0063,
+          "gap_rate_half_mile": 0.1943
+        },
+        {
+          "name": "DANIEL WARREN ELEMENTARY SCHOOL",
+          "lon": -73.720879,
+          "lat": 40.9564,
+          "gap_rate_quarter_mile": 0.1782,
+          "gap_rate_half_mile": 0.2093
+        },
+        {
+          "name": "KING STREET SCHOOL",
+          "lon": -73.667964,
+          "lat": 41.020167,
+          "gap_rate_quarter_mile": 0.5883,
+          "gap_rate_half_mile": 0.4005
+        },
+        {
+          "name": "THOMAS A EDISON SCHOOL",
+          "lon": -73.660205,
+          "lat": 41.008509,
+          "gap_rate_quarter_mile": 0.0353,
+          "gap_rate_half_mile": 0.0288
+        },
+        {
+          "name": "PORT CHESTER SENIOR HIGH SCHOOL",
+          "lon": -73.678844,
+          "lat": 41.011801,
+          "gap_rate_quarter_mile": 0.3901,
+          "gap_rate_half_mile": 0.3176
+        },
+        {
+          "name": "PORT CHESTER MIDDLE SCHOOL",
+          "lon": -73.684501,
+          "lat": 41.005494,
+          "gap_rate_quarter_mile": 0.1144,
+          "gap_rate_half_mile": 0.4013
+        },
+        {
+          "name": "HEATHCOTE SCHOOL",
+          "lon": -73.771815,
+          "lat": 40.984401,
+          "gap_rate_quarter_mile": 0.3126,
+          "gap_rate_half_mile": 0.4774
+        },
+        {
+          "name": "BEDFORD HILLS ELEMENTARY SCHOOL",
+          "lon": -73.693305,
+          "lat": 41.236488,
+          "gap_rate_quarter_mile": 0.379,
+          "gap_rate_half_mile": 0.211
+        },
+        {
+          "name": "POUND RIDGE ELEMENTARY SCHOOL",
+          "lon": -73.57664,
+          "lat": 41.209011,
+          "gap_rate_quarter_mile": 0.7218,
+          "gap_rate_half_mile": 0.9082
+        },
+        {
+          "name": "HENDRICK HUDSON HIGH SCHOOL",
+          "lon": -73.933492,
+          "lat": 41.254658,
+          "gap_rate_quarter_mile": 0.3916,
+          "gap_rate_half_mile": 0.6158
+        },
+        {
+          "name": "FURNACE WOODS ELEMENTARY SCHOOL",
+          "lon": -73.889883,
+          "lat": 41.259472,
+          "gap_rate_quarter_mile": 0.4576,
+          "gap_rate_half_mile": 0.7952
+        },
+        {
+          "name": "BLUE MOUNTAIN MIDDLE SCHOOL",
+          "lon": -73.885728,
+          "lat": 41.261136,
+          "gap_rate_quarter_mile": 0.5989,
+          "gap_rate_half_mile": 0.8474
+        },
+        {
+          "name": "RICHARD J BAILEY SCHOOL",
+          "lon": -73.790229,
+          "lat": 41.042791,
+          "gap_rate_quarter_mile": 0.2952,
+          "gap_rate_half_mile": 0.4098
+        },
+        {
+          "name": "HIGHVIEW SCHOOL",
+          "lon": -73.790909,
+          "lat": 41.023962,
+          "gap_rate_quarter_mile": 0.6388,
+          "gap_rate_half_mile": 0.4799
+        },
+        {
+          "name": "PARSONS MEMORIAL SCHOOL",
+          "lon": -73.717069,
+          "lat": 40.967281,
+          "gap_rate_quarter_mile": 0.021,
+          "gap_rate_half_mile": 0.1539
+        },
+        {
+          "name": "HARRISON HIGH SCHOOL",
+          "lon": -73.737138,
+          "lat": 40.981372,
+          "gap_rate_quarter_mile": 0.5664,
+          "gap_rate_half_mile": 0.707
+        },
+        {
+          "name": "PURCHASE SCHOOL",
+          "lon": -73.713527,
+          "lat": 41.035976,
+          "gap_rate_quarter_mile": 0.5772,
+          "gap_rate_half_mile": 0.6911
+        },
+        {
+          "name": "SAMUEL J PRESTON SCHOOL",
+          "lon": -73.746707,
+          "lat": 41.038227,
+          "gap_rate_quarter_mile": 0.0004,
+          "gap_rate_half_mile": 0.2196
+        },
+        {
+          "name": "LOUIS M KLEIN MIDDLE SCHOOL",
+          "lon": -73.718058,
+          "lat": 40.978824,
+          "gap_rate_quarter_mile": 0.4316,
+          "gap_rate_half_mile": 0.5181
+        },
+        {
+          "name": "HAWTHORNE ELEMENTARY SCHOOL",
+          "lon": -73.800693,
+          "lat": 41.102403,
+          "gap_rate_quarter_mile": 0.6795,
+          "gap_rate_half_mile": 0.6837
+        },
+        {
+          "name": "COLUMBUS ELEMENTARY SCHOOL",
+          "lon": -73.773741,
+          "lat": 41.108834,
+          "gap_rate_quarter_mile": 0.4593,
+          "gap_rate_half_mile": 0.7223
+        },
+        {
+          "name": "DOUGLAS G GRAFFLIN SCHOOL",
+          "lon": -73.757583,
+          "lat": 41.154083,
+          "gap_rate_quarter_mile": 0.6417,
+          "gap_rate_half_mile": 0.7735
+        },
+        {
+          "name": "ROARING BROOK SCHOOL",
+          "lon": -73.777281,
+          "lat": 41.181343,
+          "gap_rate_quarter_mile": 0.8223,
+          "gap_rate_half_mile": 0.9342
+        },
+        {
+          "name": "HORACE GREELEY HIGH SCHOOL",
+          "lon": -73.754647,
+          "lat": 41.176349,
+          "gap_rate_quarter_mile": 0.3673,
+          "gap_rate_half_mile": 0.7485
+        },
+        {
+          "name": "WESTORCHARD SCHOOL",
+          "lon": -73.790218,
+          "lat": 41.192065,
+          "gap_rate_quarter_mile": 0.4827,
+          "gap_rate_half_mile": 0.7676
+        },
+        {
+          "name": "SEVEN BRIDGES MIDDLE SCHOOL",
+          "lon": -73.772256,
+          "lat": 41.207073,
+          "gap_rate_quarter_mile": 0.8065,
+          "gap_rate_half_mile": 0.9385
+        },
+        {
+          "name": "COMAN HILL SCHOOL",
+          "lon": -73.68531,
+          "lat": 41.145808,
+          "gap_rate_quarter_mile": 0.9255,
+          "gap_rate_half_mile": 0.9201
+        },
+        {
+          "name": "AMANI PUBLIC CHARTER SCHOOL",
+          "lon": -73.835619,
+          "lat": 40.909816,
+          "gap_rate_quarter_mile": 0.0024,
+          "gap_rate_half_mile": 0.0006
+        },
+        {
+          "name": "CHARTER SCH-EDUC EXCELLENCE",
+          "lon": -73.896563,
+          "lat": 40.944281,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0149
+        },
+        {
+          "name": "WAMPUS SCHOOL",
+          "lon": -73.709773,
+          "lat": 41.129837,
+          "gap_rate_quarter_mile": 0.242,
+          "gap_rate_half_mile": 0.5837
+        },
+        {
+          "name": "H C CRITTENDEN MIDDLE SCHOOL",
+          "lon": -73.707808,
+          "lat": 41.125896,
+          "gap_rate_quarter_mile": 0.5117,
+          "gap_rate_half_mile": 0.5781
+        },
+        {
+          "name": "WALTER PANAS HIGH SCHOOL",
+          "lon": -73.858927,
+          "lat": 41.279337,
+          "gap_rate_quarter_mile": 0.9419,
+          "gap_rate_half_mile": 0.9074
+        },
+        {
+          "name": "YORKTOWN HIGH SCHOOL",
+          "lon": -73.802343,
+          "lat": 41.294638,
+          "gap_rate_quarter_mile": 0.5659,
+          "gap_rate_half_mile": 0.7173
+        },
+        {
+          "name": "MILDRED E STRANG MIDDLE SCHOOL",
+          "lon": -73.801183,
+          "lat": 41.291073,
+          "gap_rate_quarter_mile": 0.5477,
+          "gap_rate_half_mile": 0.7785
+        },
+        {
+          "name": "BROOKSIDE SCHOOL",
+          "lon": -73.781559,
+          "lat": 41.286542,
+          "gap_rate_quarter_mile": 0.8778,
+          "gap_rate_half_mile": 0.8594
+        },
+        {
+          "name": "CROMPOND SCHOOL",
+          "lon": -73.815301,
+          "lat": 41.304591,
+          "gap_rate_quarter_mile": 0.5617,
+          "gap_rate_half_mile": 0.7436
+        },
+        {
+          "name": "MOHANSIC SCHOOL",
+          "lon": -73.804163,
+          "lat": 41.297571,
+          "gap_rate_quarter_mile": 0.6549,
+          "gap_rate_half_mile": 0.6949
+        },
+        {
+          "name": "ZICCOLELLA ELEMENTARY SCHOOL",
+          "lon": -73.880452,
+          "lat": 40.97838,
+          "gap_rate_quarter_mile": 0.277,
+          "gap_rate_half_mile": 0.4233
+        },
+        {
+          "name": "MARTIN LUTHER KING JR HIGH SCHOOL",
+          "lon": -73.880452,
+          "lat": 40.97838,
+          "gap_rate_quarter_mile": 0.277,
+          "gap_rate_half_mile": 0.4233
+        },
+        {
+          "name": "ZICCOLELLA MIDDLE SCHOOL",
+          "lon": -73.880452,
+          "lat": 40.97838,
+          "gap_rate_quarter_mile": 0.277,
+          "gap_rate_half_mile": 0.4233
+        },
+        {
+          "name": "MT PLEASANT-COTTAGE SCHOOL",
+          "lon": -73.777491,
+          "lat": 41.13043,
+          "gap_rate_quarter_mile": 0.7911,
+          "gap_rate_half_mile": 0.5869
+        },
+        {
+          "name": "EDENWALD SCHOOL",
+          "lon": -73.777491,
+          "lat": 41.13043,
+          "gap_rate_quarter_mile": 0.7911,
+          "gap_rate_half_mile": 0.5869
+        },
+        {
+          "name": "BLYTHEDALE SCHOOL",
+          "lon": -73.799816,
+          "lat": 41.07461,
+          "gap_rate_quarter_mile": 0.8272,
+          "gap_rate_half_mile": 0.8322
+        },
+        {
+          "name": "WESTCHESTER BOCES",
+          "lon": -73.685374,
+          "lat": 41.021712,
+          "gap_rate_quarter_mile": 0.803,
+          "gap_rate_half_mile": 0.7587
+        },
+        {
+          "name": "BOVL - SPECIAL ED - SAINT MATTHEWS",
+          "lon": -73.763584,
+          "lat": 41.026512,
+          "gap_rate_quarter_mile": 0.0026,
+          "gap_rate_half_mile": 0.0125
+        },
+        {
+          "name": "BOVL - VALHALLA CAREER SERVICES",
+          "lon": -73.7841,
+          "lat": 41.069884,
+          "gap_rate_quarter_mile": 0.4906,
+          "gap_rate_half_mile": 0.5463
+        },
+        {
+          "name": "BOVL - SPRAIN BROOK ACADEMY",
+          "lon": -73.80435,
+          "lat": 41.085774,
+          "gap_rate_quarter_mile": 0.3239,
+          "gap_rate_half_mile": 0.5359
+        },
+        {
+          "name": "BOCES TECH SOUTH VOC CTR",
+          "lon": -73.766875,
+          "lat": 41.277037,
+          "gap_rate_quarter_mile": 0.5261,
+          "gap_rate_half_mile": 0.8628
+        },
+        {
+          "name": "BOCES LEARNING CTR AT WALDEN",
+          "lon": -73.766892,
+          "lat": 41.277029,
+          "gap_rate_quarter_mile": 0.5261,
+          "gap_rate_half_mile": 0.8628
+        },
+        {
+          "name": "BOCES PINES BRIDGE SCHOOL",
+          "lon": -73.766884,
+          "lat": 41.27702,
+          "gap_rate_quarter_mile": 0.5261,
+          "gap_rate_half_mile": 0.8628
+        },
+        {
+          "name": "VAN CORTLANDTVILLE SCHOOL",
+          "lon": -73.872357,
+          "lat": 41.312777,
+          "gap_rate_quarter_mile": 0.4032,
+          "gap_rate_half_mile": 0.5476
+        },
+        {
+          "name": "SAIL AT FERNCLIFF MANOR",
+          "lon": -73.833471,
+          "lat": 41.007073,
+          "gap_rate_quarter_mile": 0.5568,
+          "gap_rate_half_mile": 0.6205
+        },
+        {
+          "name": "WILLIAM E COTTLE SCHOOL",
+          "lon": -73.814779,
+          "lat": 40.941322,
+          "gap_rate_quarter_mile": 0.7103,
+          "gap_rate_half_mile": 0.719
+        },
+        {
+          "name": "SPRINGHURST ELEMENTARY SCHOOL",
+          "lon": -73.862259,
+          "lat": 41.007483,
+          "gap_rate_quarter_mile": 0.1905,
+          "gap_rate_half_mile": 0.2589
+        },
+        {
+          "name": "CASIMIR PULASKI SCHOOL",
+          "lon": -73.820088,
+          "lat": 40.982415,
+          "gap_rate_quarter_mile": 0.7859,
+          "gap_rate_half_mile": 0.5682
+        },
+        {
+          "name": "BOCES MID WESTCHESTER CENTER",
+          "lon": -73.784096,
+          "lat": 41.069885,
+          "gap_rate_quarter_mile": 0.4906,
+          "gap_rate_half_mile": 0.5467
+        },
+        {
+          "name": "NELSON MANDELA/DR HOSA ZOLLICOFFER",
+          "lon": -73.837986,
+          "lat": 40.916907,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0712
+        },
+        {
+          "name": "ST. MATTHEWS",
+          "lon": -73.763584,
+          "lat": 41.026512,
+          "gap_rate_quarter_mile": 0.0026,
+          "gap_rate_half_mile": 0.0125
+        },
+        {
+          "name": "WHITE PLAINS MIDDLE SCHOOL EASTVIEW",
+          "lon": -73.759455,
+          "lat": 41.035193,
+          "gap_rate_quarter_mile": 0.0041,
+          "gap_rate_half_mile": 0.0774
+        },
+        {
+          "name": "WOODFIELD SECURE DETENTION CENTER",
+          "lon": -73.812633,
+          "lat": 41.083638,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.1558
+        },
+        {
+          "name": "SHRUB OAK INTERNATIONAL SCHOOL",
+          "lon": -73.837874,
+          "lat": 41.310344,
+          "gap_rate_quarter_mile": 0.5166,
+          "gap_rate_half_mile": 0.8395
+        },
+        {
+          "name": "MOUNT VERNON STEAM ACADEMY",
+          "lon": -73.838192,
+          "lat": 40.919502,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.1053
+        },
+        {
+          "name": "ST CHRISTOPHERS INC REACH ACADEMY",
+          "lon": -73.748759,
+          "lat": 41.038416,
+          "gap_rate_quarter_mile": 0.0082,
+          "gap_rate_half_mile": 0.1414
+        },
+        {
+          "name": "SAINT BASIL ACADEMY",
+          "lon": -73.936935,
+          "lat": 41.39753,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        },
+        {
+          "name": "THE CHILDRENS VILLAGE CLEARVIEW",
+          "lon": -73.863051,
+          "lat": 41.002658,
+          "gap_rate_quarter_mile": 0.1471,
+          "gap_rate_half_mile": 0.2879
+        },
+        {
+          "name": "THE CHILDRENS VILLAGE MAIN",
+          "lon": -73.863051,
+          "lat": 41.002658,
+          "gap_rate_quarter_mile": 0.1471,
+          "gap_rate_half_mile": 0.2879
+        },
+        {
+          "name": "THE CHILDRENS VILLAGE SCHOLES",
+          "lon": -73.863051,
+          "lat": 41.002658,
+          "gap_rate_quarter_mile": 0.1471,
+          "gap_rate_half_mile": 0.2879
+        },
+        {
+          "name": "TACONIC CORRECTIONAL FACILITY",
+          "lon": -73.677907,
+          "lat": 41.244299,
+          "gap_rate_quarter_mile": 0.5377,
+          "gap_rate_half_mile": 0.5737
+        },
+        {
+          "name": "SING SING CORRECTIONAL FACILITY",
+          "lon": -73.869096,
+          "lat": 41.150134,
+          "gap_rate_quarter_mile": 0.0724,
+          "gap_rate_half_mile": 0.1374
+        },
+        {
+          "name": "PUTNAM-NORTHERN WESTCHESTER BOCES",
+          "lon": -73.766928,
+          "lat": 41.277129,
+          "gap_rate_quarter_mile": 0.5261,
+          "gap_rate_half_mile": 0.8628
+        },
+        {
+          "name": "ANNUNCIATION SCHOOL",
+          "lon": -73.821057,
+          "lat": 40.969909,
+          "gap_rate_quarter_mile": 0.41,
+          "gap_rate_half_mile": 0.5047
+        },
+        {
+          "name": "ST ANTHONY SCHOOL",
+          "lon": -73.87206,
+          "lat": 40.971773,
+          "gap_rate_quarter_mile": 0.2795,
+          "gap_rate_half_mile": 0.3105
+        },
+        {
+          "name": "ST EUGENE SCHOOL",
+          "lon": -73.841698,
+          "lat": 40.953043,
+          "gap_rate_quarter_mile": 0.1077,
+          "gap_rate_half_mile": 0.077
+        },
+        {
+          "name": "ST JOHN THE BAPTIST SCHOOL",
+          "lon": -73.868087,
+          "lat": 40.924777,
+          "gap_rate_quarter_mile": 0.0339,
+          "gap_rate_half_mile": 0.0407
+        },
+        {
+          "name": "SACRED HEART ELEMENTARY SCHOOL",
+          "lon": -73.886195,
+          "lat": 40.949492,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0069
+        },
+        {
+          "name": "SACRED HEART HIGH SCHOOL",
+          "lon": -73.886204,
+          "lat": 40.949489,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0069
+        },
+        {
+          "name": "OUR LADY OF VICTORY SCHOOL",
+          "lon": -73.838492,
+          "lat": 40.913654,
+          "gap_rate_quarter_mile": 0.0021,
+          "gap_rate_half_mile": 0.0006
+        },
+        {
+          "name": "OUR LADY OF SORROWS SCHOOL",
+          "lon": -73.75454,
+          "lat": 41.011186,
+          "gap_rate_quarter_mile": 0.3915,
+          "gap_rate_half_mile": 0.4677
+        },
+        {
+          "name": "IMMACULATE CONCEPTION SCHOOL",
+          "lon": -73.821131,
+          "lat": 40.947805,
+          "gap_rate_quarter_mile": 0.1095,
+          "gap_rate_half_mile": 0.3183
+        },
+        {
+          "name": "ST COLUMBANUS SCHOOL",
+          "lon": -73.903886,
+          "lat": 41.312934,
+          "gap_rate_quarter_mile": 0.6141,
+          "gap_rate_half_mile": 0.8347
+        },
+        {
+          "name": "ST AUGUSTINE SCHOOL",
+          "lon": -73.873126,
+          "lat": 41.184557,
+          "gap_rate_quarter_mile": 0.7737,
+          "gap_rate_half_mile": 0.5933
+        },
+        {
+          "name": "ST JOSEPH SCHOOL",
+          "lon": -73.834049,
+          "lat": 40.937954,
+          "gap_rate_quarter_mile": 0.0587,
+          "gap_rate_half_mile": 0.1793
+        },
+        {
+          "name": "JOHN JAY HIGH SCHOOL",
+          "lon": -73.610735,
+          "lat": 41.273885,
+          "gap_rate_quarter_mile": 0.402,
+          "gap_rate_half_mile": 0.5088
+        },
+        {
+          "name": "JOHN JAY MIDDLE SCHOOL",
+          "lon": -73.610359,
+          "lat": 41.273291,
+          "gap_rate_quarter_mile": 0.3944,
+          "gap_rate_half_mile": 0.5258
+        },
+        {
+          "name": "MT KISCO ELEMENTARY SCHOOL",
+          "lon": -73.728884,
+          "lat": 41.20259,
+          "gap_rate_quarter_mile": 0.0764,
+          "gap_rate_half_mile": 0.3556
+        },
+        {
+          "name": "BEDFORD VILLAGE ELEMENTARY SCHOOL",
+          "lon": -73.640195,
+          "lat": 41.205686,
+          "gap_rate_quarter_mile": 0.5059,
+          "gap_rate_half_mile": 0.7465
+        },
+        {
+          "name": "CARRIE E TOMPKINS SCHOOL",
+          "lon": -73.875318,
+          "lat": 41.210112,
+          "gap_rate_quarter_mile": 0.1724,
+          "gap_rate_half_mile": 0.4959
+        },
+        {
+          "name": "PIERRE VAN CORTLANDT SCHOOL",
+          "lon": -73.883394,
+          "lat": 41.205132,
+          "gap_rate_quarter_mile": 0.0363,
+          "gap_rate_half_mile": 0.0675
+        },
+        {
+          "name": "CROTON-HARMON  HIGH SCHOOL",
+          "lon": -73.881879,
+          "lat": 41.207013,
+          "gap_rate_quarter_mile": 0.0564,
+          "gap_rate_half_mile": 0.118
+        },
+        {
+          "name": "FRANK G LINDSEY ELEMENTARY SCHOOL",
+          "lon": -73.937216,
+          "lat": 41.253329,
+          "gap_rate_quarter_mile": 0.433,
+          "gap_rate_half_mile": 0.6275
+        },
+        {
+          "name": "BUCHANAN-VERPLANCK ELEMENTARY SCHOOL",
+          "lon": -73.947059,
+          "lat": 41.260191,
+          "gap_rate_quarter_mile": 0.6361,
+          "gap_rate_half_mile": 0.6644
+        },
+        {
+          "name": "ANNE HUTCHINSON SCHOOL",
+          "lon": -73.807826,
+          "lat": 40.955405,
+          "gap_rate_quarter_mile": 0.4928,
+          "gap_rate_half_mile": 0.5052
+        },
+        {
+          "name": "WAVERLY EARLY CHLDHD CENTER",
+          "lon": -73.816808,
+          "lat": 40.953432,
+          "gap_rate_quarter_mile": 0.2151,
+          "gap_rate_half_mile": 0.2905
+        },
+        {
+          "name": "EASTCHESTER MIDDLE SCHOOL",
+          "lon": -73.81065,
+          "lat": 40.96068,
+          "gap_rate_quarter_mile": 0.2456,
+          "gap_rate_half_mile": 0.3208
+        },
+        {
+          "name": "EASTCHESTER SENIOR HIGH SCHOOL",
+          "lon": -73.810151,
+          "lat": 40.961296,
+          "gap_rate_quarter_mile": 0.2285,
+          "gap_rate_half_mile": 0.3482
+        },
+        {
+          "name": "JOHN PAULDING SCHOOL",
+          "lon": -73.857264,
+          "lat": 41.081984,
+          "gap_rate_quarter_mile": 0.1646,
+          "gap_rate_half_mile": 0.1348
+        },
+        {
+          "name": "W L MORSE SCHOOL",
+          "lon": -73.86203,
+          "lat": 41.08536,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.1247
+        },
+        {
+          "name": "SLEEPY HOLLOW HIGH SCHOOL",
+          "lon": -73.85697,
+          "lat": 41.084168,
+          "gap_rate_quarter_mile": 0.1285,
+          "gap_rate_half_mile": 0.2101
+        },
+        {
+          "name": "SLEEPY HOLLOW MIDDLE SCHOOL",
+          "lon": -73.85774,
+          "lat": 41.083533,
+          "gap_rate_quarter_mile": 0.1143,
+          "gap_rate_half_mile": 0.1616
+        },
+        {
+          "name": "MAIN STREET SCHOOL (4-5)",
+          "lon": -73.86727,
+          "lat": 41.039531,
+          "gap_rate_quarter_mile": 0.3257,
+          "gap_rate_half_mile": 0.45
+        },
+        {
+          "name": "DOWS LANE (K-3) SCHOOL",
+          "lon": -73.871347,
+          "lat": 41.034097,
+          "gap_rate_quarter_mile": 0.5001,
+          "gap_rate_half_mile": 0.4112
+        },
+        {
+          "name": "HILLSIDE ELEMENTARY SCHOOL",
+          "lon": -73.86899,
+          "lat": 40.996392,
+          "gap_rate_quarter_mile": 0.4417,
+          "gap_rate_half_mile": 0.2303
+        },
+        {
+          "name": "FARRAGUT MIDDLE SCHOOL",
+          "lon": -73.875725,
+          "lat": 40.993421,
+          "gap_rate_quarter_mile": 0.1209,
+          "gap_rate_half_mile": 0.2139
+        },
+        {
+          "name": "HASTINGS HIGH SCHOOL",
+          "lon": -73.875229,
+          "lat": 40.993175,
+          "gap_rate_quarter_mile": 0.0952,
+          "gap_rate_half_mile": 0.2092
+        },
+        {
+          "name": "ARDSLEY MIDDLE SCHOOL",
+          "lon": -73.841006,
+          "lat": 41.002827,
+          "gap_rate_quarter_mile": 0.5072,
+          "gap_rate_half_mile": 0.6751
+        },
+        {
+          "name": "WOODLANDS MIDDLE/HIGH SCHOOL",
+          "lon": -73.799714,
+          "lat": 41.031207,
+          "gap_rate_quarter_mile": 0.4935,
+          "gap_rate_half_mile": 0.6784
+        },
+        {
+          "name": "SEELY PLACE SCHOOL",
+          "lon": -73.816529,
+          "lat": 40.994435,
+          "gap_rate_quarter_mile": 0.3326,
+          "gap_rate_half_mile": 0.4576
+        },
+        {
+          "name": "CARL L DIXSON ELEMENTARY SCHOOL",
+          "lon": -73.817922,
+          "lat": 41.052403,
+          "gap_rate_quarter_mile": 0.1429,
+          "gap_rate_half_mile": 0.4424
+        },
+        {
+          "name": "REACH ACADEMY (THE)",
+          "lon": -73.748762,
+          "lat": 41.038409,
+          "gap_rate_quarter_mile": 0.0082,
+          "gap_rate_half_mile": 0.1414
+        },
+        {
+          "name": "CLARK ACADEMY",
+          "lon": -73.880325,
+          "lat": 41.005884,
+          "gap_rate_quarter_mile": 0.0616,
+          "gap_rate_half_mile": 0.2015
+        },
+        {
+          "name": "CENTRAL SCHOOL",
+          "lon": -73.74742,
+          "lat": 40.937918,
+          "gap_rate_quarter_mile": 0.1929,
+          "gap_rate_half_mile": 0.2481
+        },
+        {
+          "name": "CHATSWORTH AVENUE SCHOOL",
+          "lon": -73.753669,
+          "lat": 40.930105,
+          "gap_rate_quarter_mile": 0.0233,
+          "gap_rate_half_mile": 0.1393
+        },
+        {
+          "name": "MAMARONECK AVENUE SCHOOL",
+          "lon": -73.738014,
+          "lat": 40.958627,
+          "gap_rate_quarter_mile": 0.2115,
+          "gap_rate_half_mile": 0.2322
+        },
+        {
+          "name": "VIRGINIA ROAD ELEMENTARY SCHOOL",
+          "lon": -73.777795,
+          "lat": 41.061804,
+          "gap_rate_quarter_mile": 0.3257,
+          "gap_rate_half_mile": 0.5922
+        },
+        {
+          "name": "BEDFORD ROAD SCHOOL",
+          "lon": -73.785061,
+          "lat": 41.138563,
+          "gap_rate_quarter_mile": 0.2626,
+          "gap_rate_half_mile": 0.3224
+        },
+        {
+          "name": "PLEASANTVILLE HIGH SCHOOL",
+          "lon": -73.785147,
+          "lat": 41.132843,
+          "gap_rate_quarter_mile": 0.3563,
+          "gap_rate_half_mile": 0.3043
+        },
+        {
+          "name": "PLEASANTVILLE MIDDLE SCHOOL",
+          "lon": -73.784189,
+          "lat": 41.134667,
+          "gap_rate_quarter_mile": 0.2708,
+          "gap_rate_half_mile": 0.3333
+        },
+        {
+          "name": "EDWARD WILLIAMS SCHOOL",
+          "lon": -73.829257,
+          "lat": 40.903783,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0012
+        },
+        {
+          "name": "HAMILTON SCHOOL",
+          "lon": -73.845429,
+          "lat": 40.9132,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0583
+        },
+        {
+          "name": "LINCOLN SCHOOL",
+          "lon": -73.831663,
+          "lat": 40.9177,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0037
+        },
+        {
+          "name": "PENNINGTON SCHOOL",
+          "lon": -73.829085,
+          "lat": 40.926974,
+          "gap_rate_quarter_mile": 0.0258,
+          "gap_rate_half_mile": 0.1013
+        },
+        {
+          "name": "GRAHAM SCHOOL",
+          "lon": -73.820203,
+          "lat": 40.905504,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0129
+        },
+        {
+          "name": "TRAPHAGEN SCHOOL",
+          "lon": -73.820557,
+          "lat": 40.920759,
+          "gap_rate_quarter_mile": 0.027,
+          "gap_rate_half_mile": 0.0227
+        },
+        {
+          "name": "MT VERNON HIGH SCHOOL",
+          "lon": -73.815991,
+          "lat": 40.925662,
+          "gap_rate_quarter_mile": 0.2311,
+          "gap_rate_half_mile": 0.2089
+        },
+        {
+          "name": "DENZEL WASHINGTON SCHOOL-ARTS",
+          "lon": -73.837537,
+          "lat": 40.908256,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0006
+        },
+        {
+          "name": "ROBERT E BELL SCHOOL",
+          "lon": -73.771791,
+          "lat": 41.156572,
+          "gap_rate_quarter_mile": 0.2367,
+          "gap_rate_half_mile": 0.5295
+        },
+        {
+          "name": "BYRAM HILLS HIGH SCHOOL",
+          "lon": -73.689876,
+          "lat": 41.134613,
+          "gap_rate_quarter_mile": 0.9003,
+          "gap_rate_half_mile": 0.976
+        },
+        {
+          "name": "TODD ELEMENTARY SCHOOL",
+          "lon": -73.817694,
+          "lat": 41.147796,
+          "gap_rate_quarter_mile": 0.4992,
+          "gap_rate_half_mile": 0.5975
+        },
+        {
+          "name": "BRIARCLIFF HIGH SCHOOL",
+          "lon": -73.812498,
+          "lat": 41.134427,
+          "gap_rate_quarter_mile": 0.7104,
+          "gap_rate_half_mile": 0.7527
+        },
+        {
+          "name": "BRIARCLIFF MIDDLE SCHOOL",
+          "lon": -73.812506,
+          "lat": 41.134421,
+          "gap_rate_quarter_mile": 0.7104,
+          "gap_rate_half_mile": 0.7527
+        },
+        {
+          "name": "MILTON SCHOOL",
+          "lon": -73.687775,
+          "lat": 40.957495,
+          "gap_rate_quarter_mile": 0.3692,
+          "gap_rate_half_mile": 0.5245
+        },
+        {
+          "name": "COLONIAL SCHOOL",
+          "lon": -73.808547,
+          "lat": 40.903642,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0402
+        },
+        {
+          "name": "PROSPECT HILL SCHOOL",
+          "lon": -73.808503,
+          "lat": 40.89013,
+          "gap_rate_quarter_mile": 0.0293,
+          "gap_rate_half_mile": 0.0803
+        },
+        {
+          "name": "PELHAM MIDDLE SCHOOL",
+          "lon": -73.812287,
+          "lat": 40.903856,
+          "gap_rate_quarter_mile": 0.0286,
+          "gap_rate_half_mile": 0.0309
+        },
+        {
+          "name": "RYE NECK SENIOR HIGH SCHOOL",
+          "lon": -73.715448,
+          "lat": 40.958237,
+          "gap_rate_quarter_mile": 0.4138,
+          "gap_rate_half_mile": 0.3126
+        },
+        {
+          "name": "RYE NECK MIDDLE SCHOOL",
+          "lon": -73.715662,
+          "lat": 40.958402,
+          "gap_rate_quarter_mile": 0.3902,
+          "gap_rate_half_mile": 0.2868
+        },
+        {
+          "name": "FOX MEADOW SCHOOL",
+          "lon": -73.791205,
+          "lat": 41.002725,
+          "gap_rate_quarter_mile": 0.7781,
+          "gap_rate_half_mile": 0.6731
+        },
+        {
+          "name": "GREENACRES SCHOOL",
+          "lon": -73.784561,
+          "lat": 41.010498,
+          "gap_rate_quarter_mile": 0.4723,
+          "gap_rate_half_mile": 0.466
+        },
+        {
+          "name": "SCARSDALE SENIOR HIGH SCHOOL",
+          "lon": -73.792802,
+          "lat": 40.995129,
+          "gap_rate_quarter_mile": 0.4754,
+          "gap_rate_half_mile": 0.5956
+        },
+        {
+          "name": "GEORGE WASHINGTON SCHOOL",
+          "lon": -73.76413,
+          "lat": 41.048574,
+          "gap_rate_quarter_mile": 0.29,
+          "gap_rate_half_mile": 0.3364
+        },
+        {
+          "name": "MAMARONECK AVENUE SCHOOL",
+          "lon": -73.759144,
+          "lat": 41.021176,
+          "gap_rate_quarter_mile": 0.0487,
+          "gap_rate_half_mile": 0.0799
+        },
+        {
+          "name": "RIDGEWAY SCHOOL",
+          "lon": -73.752039,
+          "lat": 41.004646,
+          "gap_rate_quarter_mile": 0.4493,
+          "gap_rate_half_mile": 0.7065
+        },
+        {
+          "name": "WHITE PLAINS MIDDLE SCHOOL",
+          "lon": -73.763054,
+          "lat": 41.012222,
+          "gap_rate_quarter_mile": 0.4553,
+          "gap_rate_half_mile": 0.4338
+        },
+        {
+          "name": "SCHOOL 30",
+          "lon": -73.845104,
+          "lat": 40.930188,
+          "gap_rate_quarter_mile": 0.09,
+          "gap_rate_half_mile": 0.2577
+        },
+        {
+          "name": "ENRICO FERMI SCHOOL-PERF ARTS",
+          "lon": -73.891934,
+          "lat": 40.931443,
+          "gap_rate_quarter_mile": 0.0039,
+          "gap_rate_half_mile": 0.0282
+        },
+        {
+          "name": "GORTON HIGH SCHOOL",
+          "lon": -73.889151,
+          "lat": 40.950017,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0126
+        },
+        {
+          "name": "LINCOLN HIGH SCHOOL",
+          "lon": -73.874175,
+          "lat": 40.921591,
+          "gap_rate_quarter_mile": 0.1462,
+          "gap_rate_half_mile": 0.3005
+        },
+        {
+          "name": "YONKERS MONTESSORI ACADEMY",
+          "lon": -73.862223,
+          "lat": 40.907594,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0357
+        },
+        {
+          "name": "MLK JR HIGH TECH & COMPUTER MAGNE",
+          "lon": -73.895444,
+          "lat": 40.938481,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.006
+        },
+        {
+          "name": "PEARLS HAWTHORNE SCHOOL",
+          "lon": -73.902841,
+          "lat": 40.920037,
+          "gap_rate_quarter_mile": 0.0101,
+          "gap_rate_half_mile": 0.0062
+        },
+        {
+          "name": "FAMILY SCHOOL 32",
+          "lon": -73.843386,
+          "lat": 40.963491,
+          "gap_rate_quarter_mile": 0.2293,
+          "gap_rate_half_mile": 0.2897
+        },
+        {
+          "name": "MONTESSORI SCHOOL 31",
+          "lon": -73.846093,
+          "lat": 40.952502,
+          "gap_rate_quarter_mile": 0.086,
+          "gap_rate_half_mile": 0.1556
+        },
+        {
+          "name": "PAIDEIA SCHOOL 15",
+          "lon": -73.827548,
+          "lat": 40.961326,
+          "gap_rate_quarter_mile": 0.1583,
+          "gap_rate_half_mile": 0.1473
+        },
+        {
+          "name": "CROSS HILL ACADEMY",
+          "lon": -73.877953,
+          "lat": 40.963185,
+          "gap_rate_quarter_mile": 0.066,
+          "gap_rate_half_mile": 0.069
+        },
+        {
+          "name": "YONKERS EARLY CHILDHOOD ACADEMY",
+          "lon": -73.877953,
+          "lat": 40.963185,
+          "gap_rate_quarter_mile": 0.066,
+          "gap_rate_half_mile": 0.069
+        },
+        {
+          "name": "LAKELAND HIGH SCHOOL",
+          "lon": -73.837785,
+          "lat": 41.325498,
+          "gap_rate_quarter_mile": 0.1539,
+          "gap_rate_half_mile": 0.6901
+        },
+        {
+          "name": "LAKELAND-COPPER BEECH MIDDLE SCH",
+          "lon": -73.816334,
+          "lat": 41.321145,
+          "gap_rate_quarter_mile": 0.6523,
+          "gap_rate_half_mile": 0.774
+        },
+        {
+          "name": "HALLEN SCHOOL",
+          "lon": -73.78375,
+          "lat": 40.906886,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0015
+        },
+        {
+          "name": "RYE COUNTRY DAY SCHOOL",
+          "lon": -73.680841,
+          "lat": 40.988272,
+          "gap_rate_quarter_mile": 0.2452,
+          "gap_rate_half_mile": 0.301
+        },
+        {
+          "name": "WESTCHESTER DAY SCHOOL",
+          "lon": -73.724692,
+          "lat": 40.934387,
+          "gap_rate_quarter_mile": 0.6994,
+          "gap_rate_half_mile": 0.8741
+        },
+        {
+          "name": "WESTCHESTER HEBREW HIGH SCHOOL",
+          "lon": -73.725146,
+          "lat": 40.935286,
+          "gap_rate_quarter_mile": 0.7524,
+          "gap_rate_half_mile": 0.8877
+        },
+        {
+          "name": "YESHIVA FARM SETTLEMENT ",
+          "lon": -73.74801,
+          "lat": 41.230414,
+          "gap_rate_quarter_mile": 0.6731,
+          "gap_rate_half_mile": 0.852
+        },
+        {
+          "name": "NEW YORK SCHOOL FOR THE DEAF",
+          "lon": -73.797515,
+          "lat": 41.05241,
+          "gap_rate_quarter_mile": 0.6341,
+          "gap_rate_half_mile": 0.5276
+        },
+        {
+          "name": "IMMACULATE HEART OF MARY SCHOOL",
+          "lon": -73.799434,
+          "lat": 40.981351,
+          "gap_rate_quarter_mile": 0.3985,
+          "gap_rate_half_mile": 0.4891
+        },
+        {
+          "name": "FOX LANE MIDDLE SCHOOL",
+          "lon": -73.675875,
+          "lat": 41.189429,
+          "gap_rate_quarter_mile": 0.7338,
+          "gap_rate_half_mile": 0.9298
+        },
+        {
+          "name": "FOX LANE HIGH SCHOOL",
+          "lon": -73.678798,
+          "lat": 41.192126,
+          "gap_rate_quarter_mile": 0.8369,
+          "gap_rate_half_mile": 0.9479
+        },
+        {
+          "name": "CONCORD ROAD ELEMENTARY SCHOOL",
+          "lon": -73.84083,
+          "lat": 41.020033,
+          "gap_rate_quarter_mile": 0.5126,
+          "gap_rate_half_mile": 0.4152
+        },
+        {
+          "name": "LEE F JACKSON SCHOOL",
+          "lon": -73.790718,
+          "lat": 41.034991,
+          "gap_rate_quarter_mile": 0.7384,
+          "gap_rate_half_mile": 0.3674
+        },
+        {
+          "name": "GREENVILLE SCHOOL",
+          "lon": -73.826949,
+          "lat": 40.997334,
+          "gap_rate_quarter_mile": 0.7965,
+          "gap_rate_half_mile": 0.7685
+        },
+        {
+          "name": "ALICE E GRADY ELEMENTARY SCHOOL",
+          "lon": -73.818343,
+          "lat": 41.049429,
+          "gap_rate_quarter_mile": 0.4251,
+          "gap_rate_half_mile": 0.537
+        },
+        {
+          "name": "GREENBURGH ELEVEN ELEMENTARY SCHOOL",
+          "lon": -73.863746,
+          "lat": 41.004196,
+          "gap_rate_quarter_mile": 0.1555,
+          "gap_rate_half_mile": 0.2871
+        },
+        {
+          "name": "WESTLAKE HIGH SCHOOL",
+          "lon": -73.76686,
+          "lat": 41.111513,
+          "gap_rate_quarter_mile": 0.5386,
+          "gap_rate_half_mile": 0.6093
+        },
+        {
+          "name": "WESTLAKE MIDDLE SCHOOL",
+          "lon": -73.767661,
+          "lat": 41.110571,
+          "gap_rate_quarter_mile": 0.2357,
+          "gap_rate_half_mile": 0.6264
+        },
+        {
+          "name": "BROOKSIDE SCHOOL",
+          "lon": -73.834018,
+          "lat": 41.174667,
+          "gap_rate_quarter_mile": 0.3294,
+          "gap_rate_half_mile": 0.5341
+        },
+        {
+          "name": "ANNE M DORNER MIDDLE SCHOOL",
+          "lon": -73.85981,
+          "lat": 41.174424,
+          "gap_rate_quarter_mile": 0.5494,
+          "gap_rate_half_mile": 0.4859
+        },
+        {
+          "name": "WOODSIDE SCHOOL",
+          "lon": -73.923709,
+          "lat": 41.277524,
+          "gap_rate_quarter_mile": 0.1624,
+          "gap_rate_half_mile": 0.3094
+        },
+        {
+          "name": "MIDLAND SCHOOL",
+          "lon": -73.680749,
+          "lat": 40.974399,
+          "gap_rate_quarter_mile": 0.3367,
+          "gap_rate_half_mile": 0.3254
+        },
+        {
+          "name": "RYE HIGH SCHOOL",
+          "lon": -73.686884,
+          "lat": 40.97326,
+          "gap_rate_quarter_mile": 0.0685,
+          "gap_rate_half_mile": 0.259
+        },
+        {
+          "name": "RYE MIDDLE SCHOOL",
+          "lon": -73.686905,
+          "lat": 40.973244,
+          "gap_rate_quarter_mile": 0.0798,
+          "gap_rate_half_mile": 0.26
+        },
+        {
+          "name": "PARK AVENUE SCHOOL",
+          "lon": -73.674164,
+          "lat": 41.012105,
+          "gap_rate_quarter_mile": 0.1524,
+          "gap_rate_half_mile": 0.2191
+        },
+        {
+          "name": "QUAKER RIDGE SCHOOL",
+          "lon": -73.771133,
+          "lat": 40.968268,
+          "gap_rate_quarter_mile": 0.2698,
+          "gap_rate_half_mile": 0.6133
+        },
+        {
+          "name": "YONKERS HIGH SCHOOL",
+          "lon": -73.885461,
+          "lat": 40.926668,
+          "gap_rate_quarter_mile": 0.1241,
+          "gap_rate_half_mile": 0.3476
+        },
+        {
+          "name": "SOMERS SENIOR HIGH SCHOOL",
+          "lon": -73.714331,
+          "lat": 41.311921,
+          "gap_rate_quarter_mile": 0.3953,
+          "gap_rate_half_mile": 0.7487
+        },
+        {
+          "name": "YONKERS MIDDLE SCHOOL",
+          "lon": -73.885784,
+          "lat": 40.925946,
+          "gap_rate_quarter_mile": 0.1177,
+          "gap_rate_half_mile": 0.3585
+        },
+        {
+          "name": "PRIMROSE SCHOOL",
+          "lon": -73.715334,
+          "lat": 41.309931,
+          "gap_rate_quarter_mile": 0.5041,
+          "gap_rate_half_mile": 0.7256
+        },
+        {
+          "name": "LINCOLN TITUS ELEMENTARY SCHOOL",
+          "lon": -73.868706,
+          "lat": 41.295864,
+          "gap_rate_quarter_mile": 0.7554,
+          "gap_rate_half_mile": 0.9174
+        },
+        {
+          "name": "BENJAMIN FRANKLIN ELEMENTARY SCHOOL",
+          "lon": -73.821963,
+          "lat": 41.320785,
+          "gap_rate_quarter_mile": 0.9465,
+          "gap_rate_half_mile": 0.8672
+        },
+        {
+          "name": "CEREBRAL PALSY OF WESTCHESTER INC",
+          "lon": -73.695845,
+          "lat": 41.061064,
+          "gap_rate_quarter_mile": 0.9079,
+          "gap_rate_half_mile": 0.8156
+        },
+        {
+          "name": "GREENBURGH ELEVEN HIGH SCHOOL",
+          "lon": -73.869976,
+          "lat": 41.012503,
+          "gap_rate_quarter_mile": 0.1484,
+          "gap_rate_half_mile": 0.1627
+        },
+        {
+          "name": "GREENBURGH ELEVEN MIDDLE SCHOOL",
+          "lon": -73.869976,
+          "lat": 41.012503,
+          "gap_rate_quarter_mile": 0.1484,
+          "gap_rate_half_mile": 0.1627
+        },
+        {
+          "name": "TALMUD TORAH BETH YECHIEL",
+          "lon": -73.745779,
+          "lat": 41.229288,
+          "gap_rate_quarter_mile": 0.7399,
+          "gap_rate_half_mile": 0.8688
+        },
+        {
+          "name": "BETH MIRIAM LEAH",
+          "lon": -73.745776,
+          "lat": 41.22948,
+          "gap_rate_quarter_mile": 0.7399,
+          "gap_rate_half_mile": 0.8681
+        },
+        {
+          "name": "BOVL - SPECIAL ED - RYE LAKE MS-HS",
+          "lon": -73.751006,
+          "lat": 41.08175,
+          "gap_rate_quarter_mile": 0.7419,
+          "gap_rate_half_mile": 0.8481
+        },
+        {
+          "name": "ORCHARD SCHOOL-ANDRUS CHILD HOME",
+          "lon": -73.879611,
+          "lat": 40.975475,
+          "gap_rate_quarter_mile": 0.1501,
+          "gap_rate_half_mile": 0.2916
+        },
+        {
+          "name": "WESTCHESTER SCHOOL FOR SPECIAL CHILD",
+          "lon": -73.658314,
+          "lat": 41.329821,
+          "gap_rate_quarter_mile": 0.7221,
+          "gap_rate_half_mile": 0.7947
+        },
+        {
+          "name": "CLAREMONT SCHOOL",
+          "lon": -73.859957,
+          "lat": 41.172162,
+          "gap_rate_quarter_mile": 0.364,
+          "gap_rate_half_mile": 0.3358
+        },
+        {
+          "name": "WEST PATENT ELEMENTARY SCHOOL",
+          "lon": -73.699005,
+          "lat": 41.217556,
+          "gap_rate_quarter_mile": 0.6467,
+          "gap_rate_half_mile": 0.903
+        },
+        {
+          "name": "OSBORN SCHOOL",
+          "lon": -73.699696,
+          "lat": 40.965559,
+          "gap_rate_quarter_mile": 0.29,
+          "gap_rate_half_mile": 0.4094
+        },
+        {
+          "name": "SCHOOL 23",
+          "lon": -73.888079,
+          "lat": 40.929812,
+          "gap_rate_quarter_mile": 0.024,
+          "gap_rate_half_mile": 0.1537
+        },
+        {
+          "name": "BOCES RYE LAKE",
+          "lon": -73.751057,
+          "lat": 41.082701,
+          "gap_rate_quarter_mile": 0.6527,
+          "gap_rate_half_mile": 0.7806
+        },
+        {
+          "name": "COMMUNITY SCHOOL-ROCHAMBEAU",
+          "lon": -73.778994,
+          "lat": 41.024992,
+          "gap_rate_quarter_mile": 0.3079,
+          "gap_rate_half_mile": 0.2101
+        },
+        {
+          "name": "ROSEMARIE ANN SIRAGUSA SCHOOL",
+          "lon": -73.849681,
+          "lat": 40.917338,
+          "gap_rate_quarter_mile": 0.0829,
+          "gap_rate_half_mile": 0.1019
+        },
+        {
+          "name": "LEFFELL SCHOOL-UPPER SCHOOL (THE)",
+          "lon": -73.808258,
+          "lat": 41.032363,
+          "gap_rate_quarter_mile": 0.4095,
+          "gap_rate_half_mile": 0.5486
+        },
+        {
+          "name": "LEFFELL SCHOOL (THE)",
+          "lon": -73.739369,
+          "lat": 40.997227,
+          "gap_rate_quarter_mile": 0.818,
+          "gap_rate_half_mile": 0.8269
+        },
+        {
+          "name": "LINDEN HILL HIGH SCHOOL",
+          "lon": -73.786121,
+          "lat": 41.108405,
+          "gap_rate_quarter_mile": 0.7842,
+          "gap_rate_half_mile": 0.7484
+        },
+        {
+          "name": "CEDAR KNOLLS ACADEMY",
+          "lon": -73.786121,
+          "lat": 41.108405,
+          "gap_rate_quarter_mile": 0.7842,
+          "gap_rate_half_mile": 0.7484
+        },
+        {
+          "name": "GREENVALE SCHOOL",
+          "lon": -73.806433,
+          "lat": 40.973394,
+          "gap_rate_quarter_mile": 0.3804,
+          "gap_rate_half_mile": 0.5475
+        },
+        {
+          "name": "JOHN F KENNEDY ELEMENTARY SCHOOL",
+          "lon": -73.67176,
+          "lat": 40.998468,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0173
+        },
+        {
+          "name": "TUCKAHOE HIGH SCHOOL",
+          "lon": -73.812416,
+          "lat": 40.942869,
+          "gap_rate_quarter_mile": 0.6012,
+          "gap_rate_half_mile": 0.7712
+        },
+        {
+          "name": "GREENBURGH ACADEMY",
+          "lon": -73.88632,
+          "lat": 40.950221,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0137
+        },
+        {
+          "name": "JOHN A COLEMAN SCHOOL",
+          "lon": -73.745094,
+          "lat": 41.025159,
+          "gap_rate_quarter_mile": 0.4062,
+          "gap_rate_half_mile": 0.4392
+        },
+        {
+          "name": "YESHIVA KEHILATH YAKOV",
+          "lon": -73.816395,
+          "lat": 41.221004,
+          "gap_rate_quarter_mile": 1.0,
+          "gap_rate_half_mile": 1.0
+        },
+        {
+          "name": "CESAR E CHAVEZ SCHOOL",
+          "lon": -73.896167,
+          "lat": 40.926077,
+          "gap_rate_quarter_mile": 0.0039,
+          "gap_rate_half_mile": 0.0299
+        },
+        {
+          "name": "RIDGEWAY NRSY SCHOOL & KNDG",
+          "lon": -73.738011,
+          "lat": 41.013069,
+          "gap_rate_quarter_mile": 0.5124,
+          "gap_rate_half_mile": 0.7023
+        },
+        {
+          "name": "CHILDRENS VILLAGE FANSHAW COTTAGE ",
+          "lon": -73.86302,
+          "lat": 41.002669,
+          "gap_rate_quarter_mile": 0.1471,
+          "gap_rate_half_mile": 0.283
+        },
+        {
+          "name": "CHILDRENS VILLAGE CREST COTTAGE  LSP",
+          "lon": -73.86302,
+          "lat": 41.002669,
+          "gap_rate_quarter_mile": 0.1471,
+          "gap_rate_half_mile": 0.283
+        },
+        {
+          "name": "FRENCH-AMERICAN SCHOOL - 3",
+          "lon": -73.75064,
+          "lat": 40.926994,
+          "gap_rate_quarter_mile": 0.1748,
+          "gap_rate_half_mile": 0.1692
+        },
+        {
+          "name": "FAMILY SERVICES WESTCHESTER E SACHS",
+          "lon": -73.768327,
+          "lat": 41.022987,
+          "gap_rate_quarter_mile": 0.0002,
+          "gap_rate_half_mile": 0.0433
+        },
+        {
+          "name": "FAMILY SERVICES JEROME WAGNER HOME",
+          "lon": -73.768278,
+          "lat": 41.024225,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.014
+        },
+        {
+          "name": "THE GREENBURGH GRAHAM SCHOOL",
+          "lon": -73.880452,
+          "lat": 40.97838,
+          "gap_rate_quarter_mile": 0.277,
+          "gap_rate_half_mile": 0.4233
+        },
+        {
+          "name": "RESURRECTION SCHOOL",
+          "lon": -73.685094,
+          "lat": 40.975511,
+          "gap_rate_quarter_mile": 0.0766,
+          "gap_rate_half_mile": 0.2131
+        },
+        {
+          "name": "SOMERS INTERMEDIATE SCHOOL",
+          "lon": -73.697027,
+          "lat": 41.325447,
+          "gap_rate_quarter_mile": 0.6689,
+          "gap_rate_half_mile": 0.7798
+        },
+        {
+          "name": "SOMERS MIDDLE SCHOOL",
+          "lon": -73.694867,
+          "lat": 41.326142,
+          "gap_rate_quarter_mile": 0.4908,
+          "gap_rate_half_mile": 0.6913
+        },
+        {
+          "name": "SAUNDERS TRADES & TECH SR HIGH SCH",
+          "lon": -73.870605,
+          "lat": 40.943078,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.1436
+        },
+        {
+          "name": "ROOSEVELT HIGH SCHOOL - EARLY COLLEG",
+          "lon": -73.844423,
+          "lat": 40.954342,
+          "gap_rate_quarter_mile": 0.0891,
+          "gap_rate_half_mile": 0.0982
+        },
+        {
+          "name": "SARAH LAWRENCE EARLY CHLDHD CTR",
+          "lon": -73.844441,
+          "lat": 40.935097,
+          "gap_rate_quarter_mile": 0.603,
+          "gap_rate_half_mile": 0.2889
+        },
+        {
+          "name": "YONKERS RESIDENTIAL CENTER",
+          "lon": -73.896728,
+          "lat": 40.937424,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0067
+        }
+      ]
+    },
+    "metronorth": {
+      "summary": {
+        "quarter_mile": {
+          "overall_gap_rate": 0.1781,
+          "mean_per_dest_gap_rate": 0.202,
+          "median_per_dest_gap_rate": 0.1198,
+          "n_destinations_with_segments": 44
+        },
+        "half_mile": {
+          "overall_gap_rate": 0.2571,
+          "mean_per_dest_gap_rate": 0.2829,
+          "median_per_dest_gap_rate": 0.1641,
+          "n_destinations_with_segments": 45
+        }
+      },
+      "destinations": [
+        {
+          "name": "Riverdale",
+          "lon": -73.914126,
+          "lat": 40.903981,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        },
+        {
+          "name": "Ludlow",
+          "lon": -73.904612,
+          "lat": 40.924972,
+          "gap_rate_quarter_mile": 0.0139,
+          "gap_rate_half_mile": 0.0094
+        },
+        {
+          "name": "Yonkers",
+          "lon": -73.902668,
+          "lat": 40.935795,
+          "gap_rate_quarter_mile": 0.0027,
+          "gap_rate_half_mile": 0.0036
+        },
+        {
+          "name": "Glenwood",
+          "lon": -73.899062,
+          "lat": 40.950496,
+          "gap_rate_quarter_mile": 0.1196,
+          "gap_rate_half_mile": 0.0466
+        },
+        {
+          "name": "Greystone",
+          "lon": -73.889069,
+          "lat": 40.972705,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.1467
+        },
+        {
+          "name": "Hastings-on-Hudson",
+          "lon": -73.884512,
+          "lat": 40.994109,
+          "gap_rate_quarter_mile": 0.1398,
+          "gap_rate_half_mile": 0.1641
+        },
+        {
+          "name": "Dobbs Ferry",
+          "lon": -73.87949,
+          "lat": 41.012459,
+          "gap_rate_quarter_mile": 0.0979,
+          "gap_rate_half_mile": 0.1541
+        },
+        {
+          "name": "Ardsley-on-Hudson",
+          "lon": -73.876543,
+          "lat": 41.026198,
+          "gap_rate_quarter_mile": 0.5102,
+          "gap_rate_half_mile": 0.5813
+        },
+        {
+          "name": "Irvington",
+          "lon": -73.873083,
+          "lat": 41.039993,
+          "gap_rate_quarter_mile": 0.2473,
+          "gap_rate_half_mile": 0.3967
+        },
+        {
+          "name": "Tarrytown",
+          "lon": -73.864563,
+          "lat": 41.076473,
+          "gap_rate_quarter_mile": 0.1195,
+          "gap_rate_half_mile": 0.0734
+        },
+        {
+          "name": "Philipse Manor",
+          "lon": -73.869755,
+          "lat": 41.09492,
+          "gap_rate_quarter_mile": 0.183,
+          "gap_rate_half_mile": 0.4589
+        },
+        {
+          "name": "Scarborough",
+          "lon": -73.866163,
+          "lat": 41.135763,
+          "gap_rate_quarter_mile": 0.8236,
+          "gap_rate_half_mile": 0.5726
+        },
+        {
+          "name": "Ossining",
+          "lon": -73.869281,
+          "lat": 41.157663,
+          "gap_rate_quarter_mile": 0.0561,
+          "gap_rate_half_mile": 0.0621
+        },
+        {
+          "name": "Croton-Harmon",
+          "lon": -73.882394,
+          "lat": 41.189903,
+          "gap_rate_quarter_mile": 0.1206,
+          "gap_rate_half_mile": 0.3696
+        },
+        {
+          "name": "Cortlandt",
+          "lon": -73.921884,
+          "lat": 41.246259,
+          "gap_rate_quarter_mile": 0.7968,
+          "gap_rate_half_mile": 0.6656
+        },
+        {
+          "name": "Peekskill",
+          "lon": -73.93042,
+          "lat": 41.285962,
+          "gap_rate_quarter_mile": 0.0158,
+          "gap_rate_half_mile": 0.0501
+        },
+        {
+          "name": "Manitou",
+          "lon": -73.970426,
+          "lat": 41.332601,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        },
+        {
+          "name": "Woodlawn",
+          "lon": -73.862916,
+          "lat": 40.895361,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": 0.0338
+        },
+        {
+          "name": "Wakefield",
+          "lon": -73.85568,
+          "lat": 40.905936,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0413
+        },
+        {
+          "name": "Mt Vernon West",
+          "lon": -73.851129,
+          "lat": 40.912142,
+          "gap_rate_quarter_mile": 0.0526,
+          "gap_rate_half_mile": 0.0146
+        },
+        {
+          "name": "Fleetwood",
+          "lon": -73.83948,
+          "lat": 40.92699,
+          "gap_rate_quarter_mile": 0.2397,
+          "gap_rate_half_mile": 0.16
+        },
+        {
+          "name": "Bronxville",
+          "lon": -73.835208,
+          "lat": 40.93978,
+          "gap_rate_quarter_mile": 0.0764,
+          "gap_rate_half_mile": 0.1543
+        },
+        {
+          "name": "Tuckahoe",
+          "lon": -73.830166,
+          "lat": 40.949393,
+          "gap_rate_quarter_mile": 0.12,
+          "gap_rate_half_mile": 0.1341
+        },
+        {
+          "name": "Crestwood",
+          "lon": -73.820564,
+          "lat": 40.958997,
+          "gap_rate_quarter_mile": 0.0656,
+          "gap_rate_half_mile": 0.1689
+        },
+        {
+          "name": "Scarsdale",
+          "lon": -73.808634,
+          "lat": 40.989168,
+          "gap_rate_quarter_mile": 0.2357,
+          "gap_rate_half_mile": 0.2993
+        },
+        {
+          "name": "Hartsdale",
+          "lon": -73.796407,
+          "lat": 41.010333,
+          "gap_rate_quarter_mile": 0.3408,
+          "gap_rate_half_mile": 0.5835
+        },
+        {
+          "name": "White Plains",
+          "lon": -73.775208,
+          "lat": 41.032589,
+          "gap_rate_quarter_mile": 0.0732,
+          "gap_rate_half_mile": 0.1119
+        },
+        {
+          "name": "North White Plains",
+          "lon": -73.773142,
+          "lat": 41.049806,
+          "gap_rate_quarter_mile": 0.4208,
+          "gap_rate_half_mile": 0.4208
+        },
+        {
+          "name": "Valhalla",
+          "lon": -73.772599,
+          "lat": 41.072819,
+          "gap_rate_quarter_mile": 0.3618,
+          "gap_rate_half_mile": 0.5786
+        },
+        {
+          "name": "Mt Pleasant",
+          "lon": -73.793822,
+          "lat": 41.095877,
+          "gap_rate_quarter_mile": 0.6378,
+          "gap_rate_half_mile": 0.7071
+        },
+        {
+          "name": "Hawthorne",
+          "lon": -73.79625,
+          "lat": 41.108581,
+          "gap_rate_quarter_mile": 0.4704,
+          "gap_rate_half_mile": 0.701
+        },
+        {
+          "name": "Pleasantville",
+          "lon": -73.792661,
+          "lat": 41.135222,
+          "gap_rate_quarter_mile": 0.1548,
+          "gap_rate_half_mile": 0.2716
+        },
+        {
+          "name": "Chappaqua",
+          "lon": -73.774885,
+          "lat": 41.158015,
+          "gap_rate_quarter_mile": 0.3059,
+          "gap_rate_half_mile": 0.5276
+        },
+        {
+          "name": "Mt Kisco",
+          "lon": -73.729778,
+          "lat": 41.208242,
+          "gap_rate_quarter_mile": 0.0192,
+          "gap_rate_half_mile": 0.2648
+        },
+        {
+          "name": "Bedford Hills",
+          "lon": -73.699936,
+          "lat": 41.237316,
+          "gap_rate_quarter_mile": 0.0922,
+          "gap_rate_half_mile": 0.3475
+        },
+        {
+          "name": "Katonah",
+          "lon": -73.684155,
+          "lat": 41.259552,
+          "gap_rate_quarter_mile": 0.2063,
+          "gap_rate_half_mile": 0.4507
+        },
+        {
+          "name": "Goldens Bridge",
+          "lon": -73.677655,
+          "lat": 41.294338,
+          "gap_rate_quarter_mile": 0.5985,
+          "gap_rate_half_mile": 0.8507
+        },
+        {
+          "name": "Purdy's",
+          "lon": -73.659061,
+          "lat": 41.325775,
+          "gap_rate_quarter_mile": 0.4744,
+          "gap_rate_half_mile": 0.8253
+        },
+        {
+          "name": "Croton Falls",
+          "lon": -73.662269,
+          "lat": 41.347722,
+          "gap_rate_quarter_mile": 0.4962,
+          "gap_rate_half_mile": 0.738
+        },
+        {
+          "name": "Mt Vernon East ",
+          "lon": -73.832185,
+          "lat": 40.912161,
+          "gap_rate_quarter_mile": 0.0023,
+          "gap_rate_half_mile": 0.0006
+        },
+        {
+          "name": "Pelham",
+          "lon": -73.810242,
+          "lat": 40.910321,
+          "gap_rate_quarter_mile": 0.0073,
+          "gap_rate_half_mile": 0.0179
+        },
+        {
+          "name": "New Rochelle",
+          "lon": -73.783807,
+          "lat": 40.911605,
+          "gap_rate_quarter_mile": 0.0014,
+          "gap_rate_half_mile": 0.0147
+        },
+        {
+          "name": "Larchmont",
+          "lon": -73.759792,
+          "lat": 40.933394,
+          "gap_rate_quarter_mile": 0.0095,
+          "gap_rate_half_mile": 0.1044
+        },
+        {
+          "name": "Mamaroneck",
+          "lon": -73.736125,
+          "lat": 40.954061,
+          "gap_rate_quarter_mile": 0.0213,
+          "gap_rate_half_mile": 0.0869
+        },
+        {
+          "name": "Harrison",
+          "lon": -73.712964,
+          "lat": 40.969432,
+          "gap_rate_quarter_mile": 0.0018,
+          "gap_rate_half_mile": 0.1001
+        },
+        {
+          "name": "Rye",
+          "lon": -73.682553,
+          "lat": 40.985922,
+          "gap_rate_quarter_mile": 0.1535,
+          "gap_rate_half_mile": 0.2642
+        },
+        {
+          "name": "Port Chester",
+          "lon": -73.6647,
+          "lat": 41.000732,
+          "gap_rate_quarter_mile": 0.0,
+          "gap_rate_half_mile": 0.0
+        },
+        {
+          "name": "Greenwich",
+          "lon": -73.624621,
+          "lat": 41.021277,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        },
+        {
+          "name": "Cos Cob",
+          "lon": -73.598306,
+          "lat": 41.030171,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        },
+        {
+          "name": "Riverside",
+          "lon": -73.588173,
+          "lat": 41.031682,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        },
+        {
+          "name": "Old Greenwich",
+          "lon": -73.565859,
+          "lat": 41.033817,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        },
+        {
+          "name": "Stamford",
+          "lon": -73.542846,
+          "lat": 41.046611,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        },
+        {
+          "name": "Glenbrook",
+          "lon": -73.520021,
+          "lat": 41.070547,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        },
+        {
+          "name": "Springdale MW Facility",
+          "lon": -73.519675,
+          "lat": 41.082147,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        },
+        {
+          "name": "Springdale",
+          "lon": -73.517828,
+          "lat": 41.08876,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        },
+        {
+          "name": "Talmadge Hill",
+          "lon": -73.498149,
+          "lat": 41.116012,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        },
+        {
+          "name": "New Canaan",
+          "lon": -73.495626,
+          "lat": 41.146305,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        },
+        {
+          "name": "Noroton Heights",
+          "lon": -73.49788,
+          "lat": 41.069041,
+          "gap_rate_quarter_mile": null,
+          "gap_rate_half_mile": null
+        }
+      ]
+    }
+  }
+}
