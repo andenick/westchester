@@ -98,6 +98,17 @@ test('toggling Schools adds dest=schools to the hash and restores on reload', as
   expect(await layout(page, 'ov-schools')).toBe('visible');
 });
 
+test('toggling Bee-Line bus stops adds dest=beeline to the hash and restores on reload', async ({ page }) => {
+  await page.locator('#overlays-panel input[data-destination="beeline"]').check();
+  await expect.poll(() => page.url()).toContain('dest=beeline');
+
+  await page.reload();
+  await waitForOverlays(page);
+
+  await expect(page.locator('#overlays-panel input[data-destination="beeline"]')).toBeChecked();
+  expect(await layout(page, 'ov-beeline')).toBe('visible');
+});
+
 test('opacity slider live-updates the active choropleth fill-opacity', async ({ page }) => {
   await page.locator('#overlays-panel input[data-choropleth="demographics"]').check();
   const slider = page.locator('#overlay-opacity');

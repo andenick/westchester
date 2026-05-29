@@ -40,7 +40,7 @@ interface HashParams {
   an?: string;    // csv of active analysis overlays, e.g. "islands,walksheds"
 }
 
-const DEST_KEYS: DestinationKey[] = ['schools', 'metronorth', 'parks'];
+const DEST_KEYS: DestinationKey[] = ['schools', 'metronorth', 'parks', 'beeline'];
 const ANALYSIS_KEYS: AnalysisKey[] = ['islands', 'walksheds'];
 const CHOROPLETH_KEYS: ChoroplethKey[] = [
   'none', 'demographics', 'svi', 'cejst', 'hudlmi', 'priority',

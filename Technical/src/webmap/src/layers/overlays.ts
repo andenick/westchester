@@ -158,7 +158,8 @@ export function addOverlayLayers(map: maplibregl.Map): void {
   map.addSource('destinations', {
     type: 'vector',
     url: 'pmtiles:///data/overlays-destinations.pmtiles',
-    attribution: 'Westchester County GIS · Metro-North · NYS parks',
+    attribution:
+      'Westchester County GIS · Metro-North · NYS parks · Bee-Line bus stops © Westchester County (open data)',
   });
   map.addSource('crashes', {
     type: 'vector',
@@ -334,6 +335,7 @@ export function addOverlayLayers(map: maplibregl.Map): void {
   addPoints('ov-schools', 'schools', '#0072B2');
   addPoints('ov-metronorth', 'metronorth', '#CC79A7');
   addPoints('ov-parks', 'parks', '#009E73');
+  addPoints('ov-beeline', 'beeline', '#E69F00'); // Bee-Line bus stops (amber)
 
   // --- Crashes (mostly empty placeholder) ---------------------------------
   // Also above 'sidewalks-line' (no beforeId) so crash points are visible.

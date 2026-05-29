@@ -16,7 +16,7 @@ export type ChoroplethKey =
 export interface OverlayState {
   choropleth: ChoroplethKey;
   demographicVar: string; // active variable for the demographics choropleth
-  destinations: { schools: boolean; metronorth: boolean; parks: boolean };
+  destinations: { schools: boolean; metronorth: boolean; parks: boolean; beeline: boolean };
   crashes: boolean;
   opacity: number; // fill-opacity applied to the active choropleth (0.2-0.9)
   // Network-analysis overlays (Task 4.B): sidewalk connectivity islands +
@@ -45,7 +45,7 @@ const DEFAULT_STATE: AppState = {
   overlays: {
     choropleth: 'none',
     demographicVar: 'pct_poverty',
-    destinations: { schools: false, metronorth: false, parks: false },
+    destinations: { schools: false, metronorth: false, parks: false, beeline: false },
     crashes: false,
     opacity: 0.7,
     analysis: { islands: false, walksheds: false },

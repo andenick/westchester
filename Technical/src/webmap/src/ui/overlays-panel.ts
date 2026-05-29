@@ -34,11 +34,13 @@ const DEST_LAYER: Record<DestinationKey, string> = {
   schools: 'ov-schools',
   metronorth: 'ov-metronorth',
   parks: 'ov-parks',
+  beeline: 'ov-beeline',
 };
 const DEST_LABELS: Record<DestinationKey, string> = {
   schools: 'Schools',
   metronorth: 'Metro-North',
   parks: 'Parks',
+  beeline: 'Bee-Line bus stops',
 };
 
 // Network-analysis overlays (Task 4.B). Independent checkboxes.

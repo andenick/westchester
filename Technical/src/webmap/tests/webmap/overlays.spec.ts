@@ -40,8 +40,8 @@ test('overlays panel renders choropleth picker + destination checkboxes', async 
   await expect(page.locator('#overlays-panel')).toContainText(/Overlays/i);
   // 6 choropleth radios (None / Demographics / SVI / CEJST / HUD LMI / Priority).
   await expect(page.locator('#overlays-panel input[data-choropleth]')).toHaveCount(6);
-  // 3 destination checkboxes + 1 crashes checkbox.
-  await expect(page.locator('#overlays-panel input[data-destination]')).toHaveCount(3);
+  // 4 destination checkboxes (Schools / Metro-North / Parks / Bee-Line) + 1 crashes checkbox.
+  await expect(page.locator('#overlays-panel input[data-destination]')).toHaveCount(4);
   await expect(page.locator('#overlays-panel input[data-crashes]')).toHaveCount(1);
 });
 
@@ -103,6 +103,18 @@ test('toggling Schools makes ov-schools visible', async ({ page }) => {
     (window as unknown as {
       __map: { getLayoutProperty: (id: string, n: string) => unknown };
     }).__map.getLayoutProperty('ov-schools', 'visibility'),
+  );
+  expect(vis).toBe('visible');
+});
+
+test('toggling Bee-Line bus stops makes ov-beeline visible', async ({ page }) => {
+  const cb = page.locator('#overlays-panel input[data-destination="beeline"]');
+  await expect(cb).not.toBeChecked();
+  await cb.check();
+  const vis = await page.evaluate(() =>
+    (window as unknown as {
+      __map: { getLayoutProperty: (id: string, n: string) => unknown };
+    }).__map.getLayoutProperty('ov-beeline', 'visibility'),
   );
   expect(vis).toBe('visible');
 });
