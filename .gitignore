@@ -146,3 +146,37 @@ dmypy.json
 
 # Local Netlify folder
 .netlify
+
+# --- Publication hygiene (Arcanum Publication Hygiene Standard v1.0) ---
+# Internal session/process/agent docs
+.claude/
+CLAUDE.md
+AGENTS.md
+.cursor/
+**/Handoffs/
+**/HANDOFF_*.md
+**/PROGRESS_LOG.md
+HANDOFF_DOCUMENTATION.md
+HANDOFF_DOCUMENTATION_UPDATED.md
+FINAL_HANDOFF_DOCUMENTATION.md
+SESSION_HANDOFF_SUMMARY.md
+# Internal progress/status/completion/session reports and wishlists
+PROGRESS_REPORT.md
+PROGRESS_REPORT_UPDATED.md
+ENHANCEMENT_COMPLETE_REPORT.md
+FINAL_LAUNCH_REPORT.md
+DATA_QUALITY_FIXES_REPORT.md
+DEPLOYMENT_READY_SUMMARY.md
+SAMPLE_DATA_ELIMINATION_SUMMARY.md
+SAMPLE_DATA_REPLACEMENT_FINAL_REPORT.md
+MANUAL_DOWNLOAD_WISHLIST.md
+**/*WISHLIST*
+# Dated internal session/status docs ([YYYY.MM.DD] prefixed, root-level).
+# NB: '[' is a gitignore glob char-class metachar, so escape it with backslash.
+/\[2025.10.12] *.md
+/\[2025.10.13] *.md
+/\[2025.10.14] *.md
+/\[2025.10.15] *.md
+/\[2025.11.06] *.md
+# Dated internal one-shot budget-extraction scripts (session artifacts)
+Technical/src/data_importers/\[2025.10.15] *.py
