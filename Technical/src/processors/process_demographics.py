@@ -8,7 +8,7 @@ import pandas as pd
 import json
 from pathlib import Path
 from typing import Dict, List
-from excel_generator import DruckExcelGenerator
+from excel_generator import ExcelGenerator
 
 
 class DemographicsProcessor:
@@ -97,7 +97,7 @@ class DemographicsProcessor:
         df_clean = df[list(available_cols.keys())].rename(columns=available_cols)
         
         # Generate Excel
-        generator = DruckExcelGenerator()
+        generator = ExcelGenerator()
         filepath = generator.create_excel_file(
             df_clean,
             "westchester_county_demographics",
@@ -138,7 +138,7 @@ class DemographicsProcessor:
         if top_n:
             df_clean = df_clean.head(top_n)
         
-        generator = DruckExcelGenerator()
+        generator = ExcelGenerator()
         filepath = generator.create_excel_file(
             df_clean,
             "westchester_census_tracts",
@@ -185,7 +185,7 @@ class DemographicsProcessor:
                 df_clean['Unemployed'] / df_clean['Labor Force'] * 100
             ).round(2)
         
-        generator = DruckExcelGenerator()
+        generator = ExcelGenerator()
         filepath = generator.create_excel_file(
             df_clean,
             "westchester_municipalities",

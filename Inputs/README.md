@@ -4,14 +4,14 @@
 **Updated**: November 3, 2025
 **Purpose**: Untouched reference baseline of all input files
 **Status**: Read-only originals - NEVER modify files in this folder
-**Compliance**: MANDATORY per Druck standards (Arcanum workspace requirement)
+**Compliance**: MANDATORY per project standards
 **Structure**: FLAT structure (updated October 29, 2025)
 
 ---
 
 ## Folder Philosophy
 
-This `Inputs/` folder follows the **Druck standard** (Arcanum workspace best practice) by maintaining clean separation:
+This `Inputs/` folder follows the **project standard** of maintaining clean separation:
 
 - **Inputs/** = Original files (this folder) - untouched, read-only
 - **Technical/** = Processing, scripts, intermediate work - where AI agents work
@@ -21,7 +21,7 @@ This `Inputs/` folder follows the **Druck standard** (Arcanum workspace best pra
 1. **Troubleshooting**: If processing goes wrong, clean originals exist here
 2. **Provenance**: Clear record of what was provided vs what was generated
 3. **Reproducibility**: Anyone can start from these originals and reproduce the work
-4. **Druck Compliance**: MANDATORY per Arcanum workspace standards
+4. **Standards Compliance**: MANDATORY per project standards
 
 ---
 
@@ -39,7 +39,7 @@ Inputs/
 - **Smart filename encoding** - Context preserved in filename
 - **Automatic version control** - Sequential versions tracked
 
-**Design**: Flat structure following updated Druck specifications.
+**Design**: Flat structure following updated project specifications.
 
 ---
 
@@ -117,11 +117,10 @@ Inputs/
 ## Related Documentation
 
 - **Westchester README.md** - Project overview and documentation
-- **Druck Standards** - ` for workspace requirements
 
 ---
 
 **This folder contains original input materials for Westchester. Treat these files as authoritative originals and preserve their integrity.**
 
-*Organized following updated Druck standards - Arcanum workspace best practices*
+*Organized following updated project standards*
 *Last Updated: November 3, 2025 - Migrated to flat structure*

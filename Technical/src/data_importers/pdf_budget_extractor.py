@@ -1,7 +1,7 @@
 """
 Westchester County Budget PDF Extractor
 
-Uses DALM (Direct Agent LLM Method) via Robert to extract budget data from
+Uses an LLM-based PDF extraction step to extract budget data from
 Westchester County adopted operating budget PDFs.
 
 This script processes budget PDFs and extracts:
@@ -25,9 +25,9 @@ from typing import Dict, List, Optional
 PROJECT_ROOT = Path(__file__).parent.parent.parent.parent
 sys.path.append(str(PROJECT_ROOT))
 
-# DALM Integration
-# For PDFs > 5 MB, use: Council/Robert/Reference/pdf_processing/dalm_orchestrator.py
-# For PDFs <= 5 MB, use Claude's Read tool directly
+# LLM Extraction Integration
+# For larger PDFs, use your PDF extraction pipeline
+# For smaller PDFs, an LLM Read step is sufficient
 
 
 class BudgetPDFExtractor:
@@ -58,9 +58,9 @@ class BudgetPDFExtractor:
         """
         Extract budget data from a single PDF file.
 
-        This function uses DALM (Direct Agent LLM Method) to extract structured
-        budget data. For PDFs <= 5 MB, Claude Read tool is sufficient.
-        For larger PDFs, use dalm_orchestrator.py
+        This function uses an LLM extraction step to extract structured
+        budget data. For smaller PDFs, an LLM Read step is sufficient.
+        For larger PDFs, use your PDF extraction pipeline.
 
         Args:
             pdf_path: Path to budget PDF file
@@ -85,15 +85,15 @@ class BudgetPDFExtractor:
             })
             return None
 
-        # TODO: Implement DALM extraction
+        # TODO: Implement LLM extraction
         # For now, return template structure
-        # ACTUAL IMPLEMENTATION: Use Robert/DALM to read PDF and extract tables
+        # ACTUAL IMPLEMENTATION: Use an LLM extraction step to read PDF and extract tables
 
         budget_data = {
             "year": year,
             "file_source": str(pdf_path.name),
             "extraction_date": datetime.now().isoformat(),
-            "extraction_method": "DALM" if file_size_mb > 5 else "Claude Read",
+            "extraction_method": "LLM" if file_size_mb > 5 else "Claude Read",
             "total_budget": None,  # To be extracted from PDF
             "departments": {
                 # Department name: budget amount
@@ -119,9 +119,9 @@ class BudgetPDFExtractor:
 
    To extract budget data, use one of these methods:
 
-   1. AUTOMATED (Recommended): Use Robert/DALM
-      - For PDFs <= 5 MB: Use Claude Read tool directly
-      - For PDFs > 5 MB: Use Council/Robert/Reference/pdf_processing/dalm_orchestrator.py
+   1. AUTOMATED (Recommended): Use an LLM extraction step
+      - For PDFs <= 5 MB: Use an LLM Read tool directly
+      - For PDFs > 5 MB: use your PDF extraction pipeline
 
    2. SEMI-AUTOMATED: Use this Python script with pdfplumber
       - Install: pip install pdfplumber
@@ -243,7 +243,7 @@ class BudgetPDFExtractor:
         print(f"Years covered:        {min(b['year'] for b in extracted_budgets) if extracted_budgets else 'N/A'}-"
               f"{max(b['year'] for b in extracted_budgets) if extracted_budgets else 'N/A'}")
         print(f"\n⚠️  NEXT STEPS:")
-        print(f"   1. Use Robert/DALM to extract data from PDFs")
+        print(f"   1. Use an LLM extraction step to extract data from PDFs")
         print(f"   2. Populate JSON templates in: {self.output_dir}")
         print(f"   3. Run validation script: python validate_extracted_data.py")
         print("=" * 70 + "\n")

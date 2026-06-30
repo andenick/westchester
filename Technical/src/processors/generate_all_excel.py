@@ -1,7 +1,7 @@
 """
 Generate All Excel Files
 
-Master script to run all data processors and generate Druck-compliant Excel files.
+Master script to run all data processors and generate machine-readable Excel files.
 """
 
 import sys
@@ -18,10 +18,10 @@ def main():
     """Run all Excel generation"""
     print("="*80)
     print(" WESTCHESTER COUNTY DATA PLATFORM")
-    print(" Druck-Compliant Excel File Generation")
+    print(" Machine-Readable Excel File Generation")
     print("="*80)
     print()
-    print("This script will generate all Excel files following Druck standards:")
+    print("This script will generate all Excel files following machine-readable data standards:")
     print("  - ONE sheet per file (no multi-tab workbooks)")
     print("  - Machine-readable columns with proper headers")
     print("  - Timestamped filenames [YYYY.MM.DD]")
@@ -93,7 +93,7 @@ def main():
         print("Next Steps:")
         print("  1. Validate files: python Technical/scripts/validate_excel.py")
         print("  2. Review data in Excel application")
-        print("  3. Confirm Druck compliance (one sheet per file)")
+        print("  3. Confirm the one-sheet-per-file Excel convention")
         print()
     else:
         print("[WARNING] No Excel files were generated.")

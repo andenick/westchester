@@ -13,7 +13,7 @@ Features:
 - Progress tracking and recovery
 - Error handling and retry logic
 - Comprehensive reporting
-- Druck standards compliance monitoring
+- Data-format validation monitoring
 """
 
 import os
@@ -160,7 +160,7 @@ class WestchesterAutomationOrchestrator:
             'quality_metrics': {
                 'validation_pass_rate': 0,
                 'average_quality_score': 0,
-                'druck_compliance_rate': 0,
+                'compliance_rate': 0,
                 'data_completeness_rate': 0
             },
             'time_tracking': {
@@ -359,7 +359,7 @@ This directory should contain PDF files to be processed by the automation system
         """
         logger.info(f"\n{'='*80}")
         logger.info("STARTING PHASE 3: DATA VALIDATION")
-        logger.info(f"Validating all collected data for quality and Druck compliance")
+        logger.info(f"Validating all collected data for quality and data-format compliance")
         logger.info(f"{'='*80}")
 
         self.current_session['phase'] = 'validation'
@@ -374,24 +374,24 @@ This directory should contain PDF files to be processed by the automation system
             self.current_session['statistics']['validation_passed'] = results.get('summary', {}).get('valid_files', 0)
             self.current_session['statistics']['validation_failed'] = results.get('summary', {}).get('invalid_files', 0)
 
-            # Calculate Druck compliance rate
+            # Calculate data-format compliance rate
             total_validated = results.get('summary', {}).get('total_files', 0)
-            druck_compliant = results.get('summary', {}).get('valid_files', 0)
+            compliant_files = results.get('summary', {}).get('valid_files', 0)
             if total_validated > 0:
-                druck_compliance_rate = druck_compliant / total_validated
+                compliance_rate = compliant_files / total_validated
             else:
-                druck_compliance_rate = 0
+                compliance_rate = 0
 
             # Calculate processing time
             processing_time = (datetime.now() - start_time).total_seconds()
             results['processing_time'] = processing_time
-            results['druck_compliance_rate'] = druck_compliance_rate
+            results['compliance_rate'] = compliance_rate
 
             logger.info(f"✅ Validation phase completed in {processing_time:.2f}s")
             logger.info(f"   Files validated: {total_validated}")
-            logger.info(f"   Passed validation: {druck_compliant}")
+            logger.info(f"   Passed validation: {compliant_files}")
             logger.info(f"   Failed validation: {results.get('summary', {}).get('invalid_files', 0)}")
-            logger.info(f"   Druck compliance rate: {druck_compliance_rate:.1%}")
+            logger.info(f"   Data-format compliance rate: {compliance_rate:.1%}")
 
             return results
 
@@ -555,8 +555,8 @@ Based on automation results, **{manual_reqs['total_files_needed']} files** requi
 - **Passed Validation**: {self.current_session['statistics']['validation_passed']}
 - **Failed Validation**: {self.current_session['statistics']['validation_failed']}
 
-### Druck Standards Compliance
-All Excel files have been validated for Druck compliance:
+### Machine-Readable Data Standards Compliance
+All Excel files have been validated for data-format compliance:
 - ✅ One sheet per file rule
 - ✅ Machine-readable column names
 - ✅ Professional B&W formatting
@@ -646,7 +646,7 @@ All Excel files have been validated for Druck compliance:
 - **Files Validated**: {summary.get('total_files', 0)}
 - **Passed Validation**: {summary.get('valid_files', 0)}
 - **Failed Validation**: {summary.get('invalid_files', 0)}
-- **Druck Compliance**: {results.get('druck_compliance_rate', 0):.1%}
+- **Data-Format Compliance**: {results.get('compliance_rate', 0):.1%}
 - **Processing Time**: {results.get('processing_time', 0):.2f}s
 """
 

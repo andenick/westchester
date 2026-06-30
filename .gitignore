@@ -147,7 +147,7 @@ dmypy.json
 # Local Netlify folder
 .netlify
 
-# --- Publication hygiene (Arcanum Publication Hygiene Standard v1.0) ---
+# --- Publication hygiene ---
 # Internal session/process/agent docs
 .claude/
 CLAUDE.md

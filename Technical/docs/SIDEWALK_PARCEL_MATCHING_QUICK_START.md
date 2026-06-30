@@ -243,7 +243,7 @@ Once you have sidewalk-to-parcel matches, you can:
 
 ### YOUR DATA:
 ```
-D:\Arcanum\Projects\Westchester\
+.\
 ├── Technical\data\raw\infrastructure\
 │   ├── westchester_sidewalks.geojson ← Load this
 │   └── westchester_sidewalks_comprehensive.geojson
@@ -254,7 +254,7 @@ D:\Arcanum\Projects\Westchester\
 
 ### DOCUMENTATION:
 ```
-D:\Arcanum\Projects\Westchester\Technical\docs\
+Technical\docs\
 ├── ARCGIS_PRO_SIDEWALK_TO_PARCEL_GUIDE.md ← Full guide (15 pages)
 └── SIDEWALK_PARCEL_MATCHING_QUICK_START.md ← This document
 ```
@@ -373,4 +373,4 @@ C            → Zoom to previous extent
 
 **Ready to start? Open the full guide and follow Step 1!**
 
-Full Guide: `D:\Arcanum\Projects\Westchester\Technical\docs\ARCGIS_PRO_SIDEWALK_TO_PARCEL_GUIDE.md`
+Full Guide: `Technical\docs\ARCGIS_PRO_SIDEWALK_TO_PARCEL_GUIDE.md`

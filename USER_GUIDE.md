@@ -429,7 +429,7 @@ All endpoints provide JSON data that can be:
 
 ### Data Quality
 - ✨ **6 sources** - Diverse, authoritative data
-- ✨ **100% Druck compliance** - Professional standards
+- ✨ **100% data-format compliance** - Professional standards
 - ✨ **Complete metadata** - Full documentation
 - ✨ **Regular updates** - Scheduled refresh
 

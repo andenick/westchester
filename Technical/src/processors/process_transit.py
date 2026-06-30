@@ -8,7 +8,7 @@ import pandas as pd
 import json
 from pathlib import Path
 from typing import Dict, List
-from excel_generator import DruckExcelGenerator
+from excel_generator import ExcelGenerator
 
 
 class TransitProcessor:
@@ -65,7 +65,7 @@ class TransitProcessor:
         # Sort by station name
         df_clean = df_clean.sort_values('Station Name')
         
-        generator = DruckExcelGenerator()
+        generator = ExcelGenerator()
         filepath = generator.create_excel_file(
             df_clean,
             "westchester_metro_north_stations",
@@ -118,7 +118,7 @@ class TransitProcessor:
         
         df = pd.DataFrame(analysis_data)
         
-        generator = DruckExcelGenerator()
+        generator = ExcelGenerator()
         filepath = generator.create_excel_file(
             df,
             "westchester_transit_accessibility",

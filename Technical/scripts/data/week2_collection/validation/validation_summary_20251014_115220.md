@@ -32,7 +32,7 @@ Generated: 2025-10-14 11:52:20
 ✅ **Excellent data quality!** Validation shows high compliance with standards.
 
 ## Priority Actions
-1. **Fix Druck violations** - Ensure all Excel files have exactly ONE sheet
+1. **Fix data-format violations** - Ensure all Excel files have exactly ONE sheet
 2. **Address common errors** - Focus on the most frequent validation issues
 3. **Improve data completeness** - Fill missing values in key columns
 4. **Standardize data formats** - Ensure consistent data types and formats

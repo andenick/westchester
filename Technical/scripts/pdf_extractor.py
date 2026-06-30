@@ -464,7 +464,7 @@ class WestchesterPDFExtractor:
         doc_dir.mkdir(exist_ok=True)
 
         try:
-            # Save each valid table as separate Excel file (Druck compliance: ONE SHEET PER FILE)
+            # Save each valid table as separate Excel file (one-sheet-per-file Excel convention)
             for i, table_info in enumerate(extraction_result['tables']):
                 if table_info['is_valid']:
                     table_df = table_info['data']
@@ -473,7 +473,7 @@ class WestchesterPDFExtractor:
                     filename = f"{pdf_name}_table_{i+1}.xlsx"
                     filepath = doc_dir / filename
 
-                    # Save as Excel ( Druck standards - B&W, one sheet)
+                    # Save as Excel (machine-readable data standards - B&W, one sheet)
                     with pd.ExcelWriter(filepath, engine='openpyxl') as writer:
                         table_df.to_excel(writer, sheet_name='Data', index=False)
 

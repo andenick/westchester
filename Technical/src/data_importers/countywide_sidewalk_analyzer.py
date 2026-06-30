@@ -10,7 +10,7 @@ Key Features:
 - Detects 1-side vs 2-side sidewalk coverage using spatial analysis
 - Calculates county-wide statistics and TOD-focused metrics
 - Implements industry-standard sidewalk/road ratio methodology
-- Generates Druck-compliant outputs (Excel, LaTeX, GeoJSON)
+- Generates machine-readable outputs (Excel, LaTeX, GeoJSON)
 
 Methodology:
 - Buffer-based side detection for road edges
@@ -549,7 +549,7 @@ class CountywideSidewalkAnalyzer:
             print(f"  Non-TOD area coverage: {tod_analysis['non_tod_statistics']['any_coverage_pct']:.1f}%")
 
         print(f"\nNext Steps:")
-        print(f"  [ ] Generate Druck-compliant Excel outputs (ONE SHEET per file)")
+        print(f"  [ ] Generate machine-readable Excel outputs (ONE SHEET per file)")
         print(f"  [ ] Create LaTeX analysis report")
         print(f"  [ ] Build backend API endpoints")
         print(f"  [ ] Build frontend dashboard")

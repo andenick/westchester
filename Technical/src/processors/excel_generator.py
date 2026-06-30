@@ -1,7 +1,7 @@
 """
-Druck-Compliant Excel File Generator
+Machine-Readable Excel File Generator
 
-Generates Excel files following Druck standards:
+Generates Excel files following machine-readable data standards:
 - One sheet per file (no multi-tab workbooks)
 - Machine-readable columns (no merged cells, proper headers)
 - Professional black & white formatting
@@ -16,8 +16,8 @@ import openpyxl
 from openpyxl.styles import Font, Alignment, Border, Side, PatternFill
 
 
-class DruckExcelGenerator:
-    """Generate Druck-compliant Excel files"""
+class ExcelGenerator:
+    """Generate machine-readable Excel files"""
     
     def __init__(self, output_dir: Optional[str] = None):
         """
@@ -43,7 +43,7 @@ class DruckExcelGenerator:
         add_timestamp: bool = True
     ) -> Path:
         """
-        Create a Druck-compliant Excel file
+        Create a machine-readable Excel file
         
         Args:
             data: DataFrame to save
@@ -54,7 +54,7 @@ class DruckExcelGenerator:
         Returns:
             Path to created file
         """
-        # Add timestamp prefix if requested (Druck standard)
+        # Add timestamp prefix if requested (one-sheet-per-file Excel convention)
         if add_timestamp:
             timestamp = datetime.now().strftime("[%Y.%m.%d]")
             filename = f"{timestamp} {filename}"
@@ -73,7 +73,7 @@ class DruckExcelGenerator:
             workbook = writer.book
             worksheet = workbook[sheet_name]
             
-            # Apply Druck formatting
+            # Apply standard formatting
             self._apply_formatting(worksheet, data)
         
         print(f"[SUCCESS] Created Excel file: {filepath}")
@@ -81,7 +81,7 @@ class DruckExcelGenerator:
     
     def _apply_formatting(self, worksheet, data: pd.DataFrame):
         """
-        Apply Druck-compliant formatting to worksheet
+        Apply machine-readable formatting to worksheet
         
         Args:
             worksheet: openpyxl worksheet object
@@ -215,7 +215,7 @@ class DruckExcelGenerator:
 def main():
     """Demo/test of Excel generator"""
     print("="*60)
-    print("Druck-Compliant Excel Generator - Test")
+    print("Machine-Readable Excel Generator - Test")
     print("="*60)
     print()
     
@@ -227,7 +227,7 @@ def main():
         'Area (sq mi)': [20.3, 13.2, 4.4, 10.0]
     })
     
-    generator = DruckExcelGenerator()
+    generator = ExcelGenerator()
     filepath = generator.create_excel_file(
         sample_data,
         "westchester_municipalities_sample",
@@ -238,7 +238,7 @@ def main():
     print("[SUCCESS] Sample Excel file created successfully")
     print(f"  Location: {filepath}")
     print()
-    print("File follows Druck standards:")
+    print("File follows machine-readable data standards:")
     print("  - One sheet per file [YES]")
     print("  - Machine-readable columns [YES]")
     print("  - Professional formatting [YES]")

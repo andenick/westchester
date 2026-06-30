@@ -167,7 +167,7 @@
   "metadata": {
     "extraction_date": "2025-10-15",
     "extractor": "Robert PDF extraction script",
-    "output_location": "D:\\Arcanum\\Projects\\Westchester\\Technical\\data\\processed\\planning_budget_final",
+    "output_location": "Technical/data/processed/planning_budget_final",
     "files_generated": {
       "transcripts": [
         "2022/planning_dept_2022_transcript.txt",

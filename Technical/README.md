@@ -2,7 +2,7 @@
 
 ## Architecture Overview
 
-This project follows the **Shaikh Tonak Pattern** (95% success rate per Druck standards) with a modern full-stack architecture:
+This project follows a structured data-construction pattern with a modern full-stack architecture:
 
 ```
 ┌─────────────────┐      ┌──────────────────┐      ┌──────────────────┐
@@ -26,7 +26,7 @@ This project follows the **Shaikh Tonak Pattern** (95% success rate per Druck st
 - **RESTful API**: Clean endpoint design with OpenAPI documentation
 - **Type Safety**: TypeScript frontend, Pydantic models backend
 - **Mobile-First**: Responsive design from the start
-- **Druck Compliance**: ONE SHEET Excel files, LaTeX reports, production quality
+- **Data-Format Validation**: ONE SHEET Excel files, LaTeX reports, production quality
 
 ## Technology Stack
 
@@ -69,7 +69,7 @@ This project follows the **Shaikh Tonak Pattern** (95% success rate per Druck st
 
 #### 1. Clone and Navigate
 ```bash
-cd D:\Arcanum\Projects\Westchester
+cd westchester
 ```
 
 #### 2. Backend Setup
@@ -117,7 +117,7 @@ Get Census API key: [api.census.gov/data/key_signup.html](https://api.census.gov
 
 #### Start Backend API
 ```bash
-cd D:\Arcanum\Projects\Westchester\Technical
+cd Technical
 .\venv\Scripts\activate  # Windows
 # or: source venv/bin/activate  # Mac/Linux
 
@@ -128,20 +128,20 @@ python src/api/main.py
 
 #### Start Frontend Development Server
 ```bash
-cd D:\Arcanum\Projects\Westchester\Technical\src\frontend
+cd Technical/src/frontend
 npm run dev
 ```
 **Result**: Frontend at http://localhost:5173
 
 #### Run Data Collection
 ```bash
-cd D:\Arcanum\Projects\Westchester\Technical
+cd Technical
 python scripts/download_all_data.py
 ```
 
 #### Compile LaTeX Reports
 ```bash
-cd D:\Arcanum\Projects\Westchester\Technical\docs
+cd Technical/docs
 pdflatex westchester_methodology_report.tex
 # Run twice for references
 pdflatex westchester_methodology_report.tex
@@ -208,7 +208,7 @@ Technical/
 ├── scripts/
 │   ├── download_all_data.py     # Master data acquisition script
 │   ├── validate_excel.py        # ONE SHEET validation
-│   └── validate_outputs.py      # Druck compliance check
+│   └── validate_outputs.py      # data-format validation check
 │
 ├── configs/
 │   └── data_sources.json        # Data source configuration
@@ -260,7 +260,7 @@ Technical/
 
 **Terminal 1 - Backend**:
 ```bash
-cd D:\Arcanum\Projects\Westchester\Technical
+cd Technical
 .\venv\Scripts\activate
 python src/api/main.py
 ```
@@ -270,7 +270,7 @@ python src/api/main.py
 
 **Terminal 2 - Frontend**:
 ```bash
-cd D:\Arcanum\Projects\Westchester\Technical\src\frontend
+cd Technical/src/frontend
 npm run dev
 ```
 - Hot module replacement (HMR)
@@ -279,7 +279,7 @@ npm run dev
 
 ## Data Processing Standards
 
-### Excel Export (CRITICAL - Druck Mandatory)
+### Excel Export (CRITICAL - Mandatory)
 **Rule**: ONE SHEET PER FILE - NO EXCEPTIONS
 
 ```python
@@ -351,7 +351,7 @@ allow_origins=["http://localhost:5173"]  # Add your frontend URL
 
 ## Development Best Practices
 
-### Druck Standards Compliance
+### Project Standards Compliance
 - ✅ ONE SHEET per Excel file
 - ✅ LaTeX for all final reports
 - ✅ Hyper-detailed PROGRESS_LOG.md
@@ -362,7 +362,7 @@ allow_origins=["http://localhost:5173"]  # Add your frontend URL
 
 ## Resources
 
-- **Druck Standards**: `
+- **Project Standards**: project conventions
 - **Project Index**: `../PROJECT_INDEX.md`
 - **Progress Log**: `PROGRESS_LOG.md`
 - **API Documentation**: http://localhost:8000/docs
@@ -370,7 +370,7 @@ allow_origins=["http://localhost:5173"]  # Add your frontend URL
 ## Current Development Status
 
 **Last Updated**: 2025-10-12
-**Completion**: ~10-15% (Druck formula)
+**Completion**: ~10-15% (the project completion formula)
 
 **Completed**:
 - ✅ Project structure (Shaikh Tonak)
@@ -389,5 +389,5 @@ allow_origins=["http://localhost:5173"]  # Add your frontend URL
 
 ---
 
-*This technical documentation follows Druck standards for comprehensive implementation guides.*
+*This technical documentation follows project standards for comprehensive implementation guides.*
 *All code follows production-ready standards per AGENT_STANDARDS_AND_BEST_PRACTICES.md Section 1.4.*

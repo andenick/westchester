@@ -281,9 +281,9 @@ The Department operates under the following laws and regulations:
 - `westchester_county_2025_operating_budget.pdf` - Pages 233-235 (806 pages total)
 
 ### Extracted Transcripts
-- `D:\Arcanum\Projects\Westchester\Technical\data\processed\planning_budget_final\2022\planning_dept_2022_transcript.txt`
-- `D:\Arcanum\Projects\Westchester\Technical\data\processed\planning_budget_final\2023\planning_dept_2023_transcript.txt`
-- `D:\Arcanum\Projects\Westchester\Technical\data\processed\planning_budget_final\2025\planning_dept_2025_transcript.txt`
+- `Technical/data/processed/planning_budget_final/2022/planning_dept_2022_transcript.txt`
+- `Technical/data/processed/planning_budget_final/2023/planning_dept_2023_transcript.txt`
+- `Technical/data/processed/planning_budget_final/2025/planning_dept_2025_transcript.txt`
 
 ### Complete JSON Data
 - `planning_dept_2022_complete.json`

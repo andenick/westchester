@@ -1,7 +1,5 @@
 # Westchester Sidewalk Public Web Map — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development` (recommended) or `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Build a public-facing, self-hosted interactive sidewalk coverage web map for Westchester County, NY, modeled on the DVRPC Greater Philadelphia Pedestrian Portal, deployed on a mini PC at home via Cloudflare Tunnel.
 
 **Architecture:** Static-first MapLibre GL JS + PMTiles + Caddy + Cloudflare Tunnel on a Debian + Docker Compose mini PC. Existing FastAPI sidecar retained for search, statistics, and crowd-edit submissions. Existing v5.3 sidewalk analysis (60,626 segments, 22.8% &ge;1-side coverage / 8.56% one-side-only — the latter was the historical headline figure but the broader &ge;1-side metric is what planners and grant applications cite; 100%-on-17 ground-truth validated) is the seed dataset; methodology upgrades to a 3-layer hybrid (authoritative municipal + Tile2Net DL + buffer reconciliation) in phase 2.
@@ -672,8 +670,7 @@ Westchester2_Final/
 │           ├── cloudflared.yml                             # Phase 6
 │           └── README.md                                   # Phase 6 deployment runbook
 └── docs/
-    └── superpowers/
-        └── plans/                                          # (writing-plans default; not used here)
+    └── plans/                                              # implementation plans
 ```
 
 ---

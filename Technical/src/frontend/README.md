@@ -215,7 +215,7 @@ npx tsc --noEmit
 
 ## 🤝 Contributing
 
-Follow Druck standards:
+Follow project standards:
 - Component-based architecture
 - TypeScript for type safety
 - Tailwind for styling

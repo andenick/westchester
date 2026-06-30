@@ -65,7 +65,7 @@
   "warnings": [],
   "environment": {
     "python_version": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
-    "working_directory": "D:\\Arcanum\\Projects\\Westchester\\Technical\\src\\data_importers",
+    "working_directory": "Technical/src/data_importers",
     "data_directory": "data\\raw\\enhanced_collection"
   },
   "end_time": "2025-10-15T20:41:45.935516"

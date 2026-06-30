@@ -81,7 +81,7 @@ After importing, verify:
 1. Visit https://aqs.epa.gov/data/api/signup
 2. Complete registration form
 3. Receive API key via email (may take 1-2 business days)
-4. Store API key in Robin: `Council/Robin/ADMIN/api-keys/[2025.09.28] api_keys.json`
+4. Store the key in a local `.env` file (see `Technical/.env.template`)
 
 #### Step 2: Download Data via Web Interface
 If API is not working:
@@ -311,7 +311,7 @@ Edit `DATA_SOURCES_CATALOG.md` to include:
 If data needs processing:
 1. Create processor in `Technical/src/processors/`
 2. Follow existing patterns
-3. Generate Druck-compliant Excel output
+3. Generate Excel output following the one-sheet-per-file convention
 
 ### 3. Update Backend API
 Add new endpoints in `Technical/src/api/main.py` if needed:

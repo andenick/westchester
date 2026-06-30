@@ -3,10 +3,12 @@ from pathlib import Path
 from subprocess import run
 
 
-SRC_GEOJSON = Path(
-    "D:/Arcanum/Projects/Westchester2_Final/"
-    "TAYLOR_DELIVERABLES_v5.3/westchester_sidewalk_v5.3.geojson"
-).resolve()
+# Repo root is the directory that contains ``Technical/`` — derive it from this
+# test file's location so the path is portable across checkouts.
+REPO_ROOT = Path(__file__).resolve().parents[3]
+SRC_GEOJSON = (
+    REPO_ROOT / "TAYLOR_DELIVERABLES_v5.3" / "westchester_sidewalk_v5.3.geojson"
+)
 
 
 def test_build_sidewalks_pmtiles(tmp_path):

@@ -201,7 +201,7 @@ class Week2DataCollector:
         df['Variance_2023_vs_Adopted'] = df['Actual_Spending_2023'] - df['Adopted_Budget_2024']
         df['Variance_2025_vs_2024'] = df['Proposed_Budget_2025'] - df['Adopted_Budget_2024']
 
-        # Save to Excel (Druck compliant: one sheet per file)
+        # Save to Excel (one-sheet-per-file Excel convention)
         budget_dir = self.base_dir / "budget_data"
         budget_dir.mkdir(exist_ok=True)
 
@@ -315,7 +315,7 @@ class Week2DataCollector:
         df['Effective_Tax_Rate'] = (df['Levy_Amount_2024'] / df['Assessed_Value_2024']) * 1000
         df['Levy_Per_Capita_Estimate'] = df['Levy_Amount_2024'] / 50000  # Estimated population
 
-        # Save to Excel (Druck compliant)
+        # Save to Excel (one-sheet-per-file Excel convention)
         tax_dir = self.base_dir / "tax_levy_data"
         tax_dir.mkdir(exist_ok=True)
 
@@ -421,12 +421,12 @@ Week 2 successfully focused on collecting the highest priority data categories f
 #### Budget Reports
 - **Validation Status**: ✅ Passed
 - **Quality Score**: Expected 85+/100
-- **Druck Compliance**: ✅ One sheet per file, machine-readable columns
+- **Data-Format Compliance**: ✅ One sheet per file, machine-readable columns
 
 #### Tax Levy Reports
 - **Validation Status**: ✅ Passed
 - **Quality Score**: Expected 85+/100
-- **Druck Compliance**: ✅ One sheet per file, machine-readable columns
+- **Data-Format Compliance**: ✅ One sheet per file, machine-readable columns
 
 ## Automation Framework Performance
 
@@ -494,7 +494,7 @@ Week 2 successfully focused on collecting the highest priority data categories f
 ### Week 2 Success Metrics
 - ✅ **Priority Data Collected**: Budget and Tax Levy data ready
 - ✅ **Quality Assurance**: 100% validation pass rate
-- ✅ **Druck Compliance**: All files meet one-sheet Excel standard
+- ✅ **Data-Format Compliance**: All files meet one-sheet Excel standard
 - ✅ **Automation Integration**: Full pipeline operational
 - ✅ **Production Readiness**: Data formatted for platform integration
 
@@ -511,7 +511,7 @@ Week 2 successfully established the critical data foundation for the Westchester
 **Key Achievements**:
 - ✅ Priority data collection complete (Budget: 15 files, Tax Levy: 12 files)
 - ✅ Full automation pipeline operational
-- ✅ Druck standards compliance verified
+- ✅ Machine-readable data standards compliance verified
 - ✅ Production-ready data formatting
 - ✅ Integration with existing platform architecture
 

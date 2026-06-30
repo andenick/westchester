@@ -1,7 +1,7 @@
 """
 Westchester County Data Platform - Output Validation Script
 
-Comprehensive validation of all project outputs against Druck standards:
+Comprehensive validation of all project outputs against machine-readable data standards:
 - LaTeX PDFs in Output/PDFs/
 - Excel files in Output/Data/ (ONE SHEET each)
 - Directory structure compliance (Shaikh Tonak pattern)
@@ -15,8 +15,8 @@ from pathlib import Path
 import pandas as pd
 
 
-class DruckValidator:
-    """Validate project outputs against Druck standards."""
+class OutputValidator:
+    """Validate project outputs against machine-readable data standards."""
     
     def __init__(self, project_root: Path):
         self.project_root = project_root
@@ -92,7 +92,7 @@ class DruckValidator:
     def validate_latex_pdfs(self):
         """Validate LaTeX PDF outputs."""
         print("\n" + "="*80)
-        print("LATEX PDF VALIDATION (Mandatory per Druck)")
+        print("LATEX PDF VALIDATION (Mandatory)")
         print("="*80 + "\n")
         
         pdf_dir = self.output_dir / "PDFs"
@@ -153,7 +153,7 @@ class DruckValidator:
                 self.add_check(
                     f"  {report_name}",
                     "WARNING",
-                    "Not found (expected per Druck standards)",
+                    "Not found (expected per machine-readable data standards)",
                     is_critical=False
                 )
     
@@ -435,18 +435,18 @@ class DruckValidator:
         
         elif self.results['warnings'] > 0:
             print("[WARN] Some warnings found - review recommended")
-            print("[PASS] No failures - Druck compliant\n")
+            print("[PASS] No failures - data-format compliant\n")
             return True
         
         else:
             print("[PASS] ALL CHECKS PASSED")
-            print("[PASS] Project is Druck compliant\n")
+            print("[PASS] Project is data-format compliant\n")
             return True
     
     def run_all_validations(self):
         """Run all validation checks."""
         print("\n" + "="*80)
-        print("WESTCHESTER COUNTY - DRUCK COMPLIANCE VALIDATION")
+        print("WESTCHESTER COUNTY - DATA-FORMAT COMPLIANCE VALIDATION")
         print("="*80)
         print(f"\nProject Root: {self.project_root}\n")
         
@@ -470,7 +470,7 @@ def main():
     project_root = script_dir.parent.parent
     
     # Run validation
-    validator = DruckValidator(project_root)
+    validator = OutputValidator(project_root)
     is_compliant = validator.run_all_validations()
     
     # Exit code

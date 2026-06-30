@@ -3,6 +3,7 @@ Comprehensive Data.ny.gov Search and Download
 Searches for all Westchester County datasets on data.ny.gov using Socrata API
 """
 
+import os
 import requests
 import json
 from pathlib import Path
@@ -18,8 +19,10 @@ class DataNYGovSearcher:
         self.data_dir = data_dir
         self.data_dir.mkdir(parents=True, exist_ok=True)
         
-        # Socrata API configuration from Robin
-        self.app_token = "SOCRATA_TOKEN_REMOVED"
+        # Socrata API configuration.
+        # Optional app token raises the anonymous rate limit; set the
+        # SOCRATA_APP_TOKEN environment variable to use one (free, no rotation).
+        self.app_token = os.environ.get("SOCRATA_APP_TOKEN")
         self.api_base = "https://data.ny.gov/api/catalog/v1"
         self.download_base = "https://data.ny.gov/resource"
         
@@ -49,10 +52,8 @@ class DataNYGovSearcher:
             'only': 'datasets',
             'limit': 100
         }
-        headers = {
-            'X-App-Token': self.app_token
-        }
-        
+        headers = {'X-App-Token': self.app_token} if self.app_token else {}
+
         try:
             response = requests.get(url, params=params, headers=headers, timeout=30)
             response.raise_for_status()
@@ -105,10 +106,8 @@ class DataNYGovSearcher:
         params = {
             '$limit': 50000
         }
-        headers = {
-            'X-App-Token': self.app_token
-        }
-        
+        headers = {'X-App-Token': self.app_token} if self.app_token else {}
+
         try:
             response = requests.get(download_url, params=params, headers=headers, timeout=60)
             response.raise_for_status()
@@ -147,7 +146,7 @@ class DataNYGovSearcher:
         logger.info("\n" + "="*80)
         logger.info("DATA.NY.GOV COMPREHENSIVE SEARCH")
         logger.info("="*80)
-        logger.info(f"App Token: {self.app_token}")
+        logger.info(f"App Token configured: {bool(self.app_token)}")
         logger.info(f"Search Queries: {len(self.search_queries)}")
         
         all_datasets = []

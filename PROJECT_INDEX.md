@@ -7,7 +7,7 @@ Comprehensive data platform for Westchester County providing demographic, econom
 
 ### For Users
 1. Navigate to `Output/PDFs/` for professional reports on methodology, analysis, and findings
-2. Access Excel datasets in `Output/Data/` (each file contains ONE sheet per Druck standards)
+2. Access Excel datasets in `Output/Data/` (each file contains ONE sheet per the one-sheet-per-file Excel convention)
 3. Review `Output/README.md` for user-facing quick start guide
 
 ### For Developers
@@ -20,7 +20,7 @@ Comprehensive data platform for Westchester County providing demographic, econom
 ## Deliverables Inventory
 
 ### Output/Data/
-**Excel files following ONE SHEET per file rule** (Druck mandatory standard):
+**Excel files following ONE SHEET per file rule** (mandatory project standard):
 - `Robin/` - Data sourced from Robin master database
   - Robin data integration documented per `USER_PROJECT_ORGANIZATION_STANDARD.md`
 - `Source/` - Original/raw data from external sources
@@ -28,7 +28,7 @@ Comprehensive data platform for Westchester County providing demographic, econom
 - *(Files will be created as data processing progresses)*
 
 ### Output/PDFs/
-**LaTeX-generated professional reports** (Druck mandatory standard):
+**LaTeX-generated professional reports** (mandatory project standard):
 - `westchester_methodology_report.pdf` - Technical foundation and data sources
 - `westchester_analysis_report.pdf` - Findings with visualizations
 - `westchester_executive_summary.pdf` - Non-technical stakeholder overview
@@ -78,12 +78,12 @@ Comprehensive data platform for Westchester County providing demographic, econom
 - `analysis_report_template.tex`
 - `executive_summary_template.tex`
 - `reporting_strategy_template.tex`
-- *(Templates copied from Druck, ready for customization)*
+- *(Report templates, ready for customization)*
 
 #### Technical/scripts/
 - `download_all_data.py` - Automated data acquisition
 - `validate_excel.py` - Validates ONE SHEET per file rule
-- `validate_outputs.py` - Checks Druck compliance
+- `validate_outputs.py` - Checks data-format compliance
 
 #### Technical/data/
 - `raw/` - Unprocessed source data
@@ -100,7 +100,7 @@ Comprehensive data platform for Westchester County providing demographic, econom
 
 1. **Start Backend API**:
    ```bash
-   cd D:\Arcanum\Projects\Westchester\Technical
+   cd Technical
    python src/api/main.py
    # API available at http://localhost:8000
    # Interactive docs at http://localhost:8000/docs
@@ -108,7 +108,7 @@ Comprehensive data platform for Westchester County providing demographic, econom
 
 2. **Start Frontend Application**:
    ```bash
-   cd D:\Arcanum\Projects\Westchester\Technical\src\frontend
+   cd Technical/src/frontend
    npm run dev
    # Frontend available at http://localhost:5173
    ```
@@ -120,11 +120,11 @@ Comprehensive data platform for Westchester County providing demographic, econom
 
 ### Running Data Collection
 ```bash
-cd D:\Arcanum\Projects\Westchester\Technical
+cd Technical
 python scripts/download_all_data.py
 ```
 
-### Validating Druck Compliance
+### Validating Data-Format Compliance
 ```bash
 # Validate Excel files (ONE SHEET rule)
 python Technical/scripts/validate_excel.py
@@ -135,7 +135,7 @@ python Technical/scripts/validate_outputs.py
 
 ### Compiling LaTeX Reports
 ```bash
-cd D:\Arcanum\Projects\Westchester\Technical\docs
+cd Technical/docs
 pdflatex westchester_methodology_report.tex
 pdflatex westchester_analysis_report.tex
 pdflatex westchester_executive_summary.tex
@@ -146,12 +146,11 @@ pdflatex westchester_reporting_strategy.tex
 ## Development Continuation
 
 ### Current Status (As of 2025-10-12)
-**Completion: ~10-15%** (using Druck formula)
+**Completion: ~10-15%**
 - ✅ Directory structure (Shaikh Tonak pattern)
 - ✅ Backend API framework with endpoints
 - ✅ Frontend routing and basic structure
 - ✅ LaTeX templates in place
-- ✅ .claude/ configuration created
 - ✅ Progress logging established
 - ⏳ Data collection scripts (partial)
 - ❌ Frontend components (minimal - needs charts, maps, dashboards)
@@ -177,7 +176,7 @@ pdflatex westchester_reporting_strategy.tex
 
 3. **Data Processing & Excel Outputs** (3-4 hours):
    - Process raw data into analysis-ready format
-   - Generate Excel files (ONE SHEET each - Druck mandatory)
+   - Generate Excel files (ONE SHEET each - mandatory project standard)
    - Validate using validate_excel.py
    - Document processing steps in DATA_PROCESSING_LOG.md
 
@@ -192,7 +191,7 @@ pdflatex westchester_reporting_strategy.tex
    - Fresh environment test
    - Mobile responsiveness (375px, 768px, 1920px)
    - Performance benchmarking (< 2 second loads)
-   - Druck compliance verification
+   - Data-format compliance verification
 
 ### Enhancement Opportunities
 - Real-time data updates via scheduled jobs
@@ -210,13 +209,11 @@ pdflatex westchester_reporting_strategy.tex
 - Missing automated tests
 
 ### Resources
-- **Druck Standards**: `
-- **Claude Configuration**: `.claude/instructions.md`
 - **Progress Log**: `Technical/PROGRESS_LOG.md`
 - **Handoff Documentation**: `HANDOFF_DOCUMENTATION.md`
 
 ---
 
-*This index follows Druck standards for comprehensive project navigation.*
+*This index follows project standards for comprehensive project navigation.*
 *Last updated: 2025-10-12*
 *Maintained per AGENT_STANDARDS_AND_BEST_PRACTICES.md Section 4.1*

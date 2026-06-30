@@ -1,7 +1,7 @@
 """
-Generate Druck-Compliant Excel Reports for Sidewalk Coverage Analysis
+Generate Machine-Readable Excel Reports for Sidewalk Coverage Analysis
 
-CRITICAL: Each Excel file must have ONE SHEET ONLY (Druck standard)
+CRITICAL: Each Excel file must have ONE SHEET ONLY (one-sheet-per-file Excel convention)
 
 Purpose: Create Excel outputs that answer Taylor's question front and center
 with supporting data below.
@@ -320,9 +320,9 @@ class ExcelReportGenerator:
         return output_file
 
     def generate_all_reports(self):
-        """Generate all four Druck-compliant Excel reports (ONE SHEET each)"""
+        """Generate all four machine-readable Excel reports (ONE SHEET each)"""
         print("\n" + "="*80)
-        print("GENERATING DRUCK-COMPLIANT EXCEL REPORTS")
+        print("GENERATING MACHINE-READABLE EXCEL REPORTS")
         print("CRITICAL: Each file has ONE SHEET ONLY")
         print("="*80)
 
@@ -339,7 +339,7 @@ class ExcelReportGenerator:
         for f in files:
             print(f"  • {f.name}")
         print(f"\nLocation: {self.output_dir}")
-        print("\nDruck compliance: [OK] ONE SHEET per file")
+        print("\nData-format compliance: [OK] ONE SHEET per file")
         print("Answer placement: [OK] Front and center in Executive Summary")
 
         return files

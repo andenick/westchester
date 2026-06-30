@@ -62,7 +62,7 @@ Implemented Delaware Valley Regional Planning Commission (DVRPC) methodology, a 
 |--------|---------|---------------|----------|
 | `countywide_sidewalk_analyzer.py` | Main analysis engine implementing DVRPC methodology | 652 | `Technical/src/data_importers/` |
 | `transit_sidewalk_analyzer.py` | TOD buffer analysis and TOD vs non-TOD comparison | ~400 | `Technical/src/data_importers/` |
-| `generate_excel_reports.py` | Druck-compliant Excel report generator | 352 | `Technical/src/data_importers/` |
+| `generate_excel_reports.py` | machine-readable Excel report generator | 352 | `Technical/src/data_importers/` |
 
 ---
 
@@ -124,18 +124,18 @@ Implemented Delaware Valley Regional Planning Commission (DVRPC) methodology, a 
 
 ## 4. Output Files
 
-### 4.1 Excel Reports (Druck-Compliant)
+### 4.1 Excel Reports (Machine-Readable)
 
 **Location:** `Output/Excel/`
 
 | File | Description | Sheets | Compliance |
 |------|-------------|--------|------------|
-| `1_EXECUTIVE_SUMMARY.xlsx` | Answer front and center with complete breakdown | 1 (Executive Summary) | Druck-compliant |
-| `2_TOD_COMPARISON.xlsx` | Side-by-side TOD vs Non-TOD analysis | 1 (TOD Comparison) | Druck-compliant |
-| `3_ROAD_TYPE_ANALYSIS.xlsx` | Coverage by road type classification | 1 (Road Type Analysis) | Druck-compliant |
-| `4_AREA_ANALYSIS.xlsx` | Coverage statistics by area (acres) | 1 (Area Analysis) | Druck-compliant |
+| `1_EXECUTIVE_SUMMARY.xlsx` | Answer front and center with complete breakdown | 1 (Executive Summary) | machine-readable |
+| `2_TOD_COMPARISON.xlsx` | Side-by-side TOD vs Non-TOD analysis | 1 (TOD Comparison) | machine-readable |
+| `3_ROAD_TYPE_ANALYSIS.xlsx` | Coverage by road type classification | 1 (Road Type Analysis) | machine-readable |
+| `4_AREA_ANALYSIS.xlsx` | Coverage statistics by area (acres) | 1 (Area Analysis) | machine-readable |
 
-**Druck Standard:** ONE SHEET per Excel file (non-negotiable)
+**Excel standard:** ONE SHEET per Excel file (non-negotiable)
 
 **Answer Placement:** Executive Summary has TOD coverage (54.9%) highlighted in yellow with bold formatting front and center
 
@@ -282,7 +282,7 @@ Implemented Delaware Valley Regional Planning Commission (DVRPC) methodology, a 
 | Oct 13, 2025 | TOD buffer generation and analysis | Complete |
 | Oct 13, 2025 | GeoJSON export (7 files, 596 MB) | Complete |
 | Oct 13, 2025 | Statistical summary generation (JSON) | Complete |
-| Oct 16, 2025 | Excel report generation (4 Druck-compliant files) | Complete |
+| Oct 16, 2025 | Excel report generation (4 machine-readable files) | Complete |
 | Oct 16, 2025 | Executive Summary LaTeX PDF (5 pages) | Complete |
 | Oct 16, 2025 | Technical Analysis LaTeX PDF (12 pages) | Complete |
 | Oct 16, 2025 | DATA_PROCESSING_LOG.md documentation | Complete |
@@ -347,7 +347,7 @@ Implemented Delaware Valley Regional Planning Commission (DVRPC) methodology, a 
 
 ## 11. Data Handoff Checklist
 
-- [x] All 4 Druck-compliant Excel files generated (ONE SHEET each)
+- [x] All 4 machine-readable Excel files generated (ONE SHEET each)
 - [x] All 7 GeoJSON files exported (596 MB total, EPSG:4326)
 - [x] County-wide and TOD statistics JSON files generated
 - [x] Executive Summary PDF (5 pages, 123 KB)
@@ -390,7 +390,7 @@ python src/data_importers/transit_sidewalk_analyzer.py
 python src/data_importers/generate_excel_reports.py
 ```
 
-**Output:** 4 Druck-compliant Excel files (ONE SHEET each)
+**Output:** 4 machine-readable Excel files (ONE SHEET each)
 
 ### Step 5: LaTeX PDF Compilation
 

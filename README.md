@@ -85,7 +85,7 @@ westchester/
 
 - **Python 3.11+** — backend and data processing
 - **Node.js 18+** — frontend
-- **No API keys required** — all data is from public open data portals
+- **No API keys required to run** — all data is from public open data portals. An optional Socrata app token (`SOCRATA_APP_TOKEN`, free, no rotation) can be set to raise the anonymous rate limit for `data.ny.gov` downloads; see `Technical/.env.template`.
 
 ---
 

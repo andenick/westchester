@@ -8,7 +8,7 @@
 
 This directory tracks all interactions with Robin, the Arcanum workspace's master database containing 9,764+ observations of economic and social data.
 
-Per Druck standards, **all data pulls from Robin must be documented** with complete audit trails.
+Per project standards, **all data pulls from Robin must be documented** with complete audit trails.
 
 ---
 
@@ -77,15 +77,13 @@ When Westchester primary data collection is complete, consider Robin integration
 
 ## 📚 Robin Documentation References
 
-- **Robin Overview**: `../../../Council/Robin/README.md`
 - **Robin Data Catalog**: Check Robin's data inventory
-- **Integration Standards**: `../../../Council/Druck/docs/ROBIN_INTEGRATION_GUIDE.md`
 
 ---
 
 ## 🎯 Integration Principles
 
-### Data Authenticity (Druck Standard)
+### Data Authenticity
 - Document **exact source** within Robin
 - Include **timestamp** of data pull
 - Record **purpose** and **methodology**
@@ -119,4 +117,4 @@ When Westchester primary data collection is complete, consider Robin integration
 ---
 
 *Part of the Westchester County Data Platform*  
-*Follows Druck standards for Robin integration*
+*Follows project data-format standards for Robin integration*

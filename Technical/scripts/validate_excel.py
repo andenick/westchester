@@ -1,7 +1,7 @@
 """
 Westchester County Data Platform - Excel Validation Script
 
-Validates that all Excel files follow Druck mandatory standards:
+Validates that all Excel files follow mandatory machine-readable data standards:
 - ONE SHEET PER FILE (no exceptions)
 - Machine-readable column names
 - Black & White formatting (no colors)
@@ -110,7 +110,7 @@ def validate_formatting(excel_file: Path) -> tuple[bool, str]:
         else:
             cells_str = ", ".join(colored_cells[:5])  # Show first 5
             more = f" and {len(colored_cells) - 5} more" if len(colored_cells) > 5 else ""
-            return False, f"[WARNING] {excel_file.name}: Colored cells found: {cells_str}{more}\n    (Should be B&W only per Druck standards)"
+            return False, f"[WARNING] {excel_file.name}: Colored cells found: {cells_str}{more}\n    (Should be B&W only per machine-readable data standards)"
     
     except Exception as e:
         return True, f"[WARNING] {excel_file.name}: Could not validate formatting - {str(e)}\n    (Proceeding with validation)"
@@ -171,7 +171,7 @@ def validate_all_excel_files(data_directory: Path) -> dict:
     
     print(f"\n{'='*80}")
     print(f"WESTCHESTER COUNTY - EXCEL VALIDATION REPORT")
-    print(f"Druck Standard: ONE SHEET PER FILE (Mandatory)")
+    print(f"Standard: ONE SHEET PER FILE (Mandatory)")
     print(f"{'='*80}\n")
     print(f"Directory: {data_directory}")
     print(f"Files found: {len(excel_files)}\n")
@@ -258,7 +258,7 @@ def print_summary(results: dict):
     
     if results['violations'] > 0:
         print("🚨 CRITICAL VIOLATIONS FOUND 🚨")
-        print("The following files violate Druck mandatory standards:\n")
+        print("The following files violate mandatory machine-readable data standards:\n")
         
         for file_result in results['files']:
             if file_result['status'] == 'VIOLATION':
@@ -273,11 +273,11 @@ def print_summary(results: dict):
     
     elif results['warnings'] > 0:
         print("[WARNING]  Some warnings found - review recommended")
-        print("[SUCCESS] No critical violations - Druck compliant\n")
+        print("[SUCCESS] No critical violations - data-format compliant\n")
         return True
     
     else:
-        print("[SUCCESS] ALL FILES PASS DRUCK STANDARDS")
+        print("[SUCCESS] ALL FILES PASS MACHINE-READABLE DATA STANDARDS")
         print("[SUCCESS] Ready for production use\n")
         return True
 

@@ -26,7 +26,7 @@
 
 \section{Overview}
 
-This document catalogs all outputs from the Westchester County Data Platform project and provides guidance on accessing, using, and maintaining the various deliverables. The platform follows Druck organizational standards with a two-folder structure (Output/ and Technical/) ensuring clear separation between user-facing deliverables and implementation details.
+This document catalogs all outputs from the Westchester County Data Platform project and provides guidance on accessing, using, and maintaining the various deliverables. The platform follows project organizational standards with a two-folder structure (Output/ and Technical/) ensuring clear separation between user-facing deliverables and implementation details.
 
 \section{Output Structure}
 
@@ -51,8 +51,8 @@ Westchester/
 
 \section{Excel Data Files}
 
-\subsection{Druck Compliance Standards}
-All Excel files follow mandatory Druck standards:
+\subsection{Data-Format Compliance Standards}
+All Excel files follow the mandatory one-sheet-per-file Excel convention:
 \begin{itemize}
     \item \textbf{ONE sheet per file} (no multi-tab workbooks)
     \item Machine-readable column names
@@ -246,7 +246,7 @@ Excel Files & After data updates & \texttt{python src/processors/generate\_all\_
     \item Run data download script
     \item Verify data quality
     \item Regenerate Excel files
-    \item Validate Druck compliance
+    \item Validate data-format compliance
     \item Update documentation if needed
     \item Restart web platform
 \end{enumerate}

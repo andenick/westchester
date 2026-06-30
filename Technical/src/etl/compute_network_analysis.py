@@ -4,7 +4,7 @@
 Mirrors DVRPC's ``network-routing`` (which is Pandana-based) but is built on
 **networkx** + shapely. Rationale / engine note:
 
-    Pandana *does* import cleanly in the Arcanum venv (a cp313 wheel builds), but
+    Pandana *does* import cleanly in the project venv (a cp313 wheel builds), but
     every quantity this task needs maps directly and legibly onto networkx
     primitives — ``connected_components`` for islands and
     ``single_source_dijkstra_path_length(cutoff=...)`` for walksheds — at a scale

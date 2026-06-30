@@ -711,11 +711,11 @@ class WestchesterDataValidator:
                 # Excel file - validate one sheet rule
                 excel_file = pd.ExcelFile(filepath)
                 if len(excel_file.sheet_names) > 1:
-                    logger.error(f"DRUCK VIOLATION: {filepath.name} has {len(excel_file.sheet_names)} sheets (must have exactly ONE)")
+                    logger.error(f"ONE-SHEET VIOLATION: {filepath.name} has {len(excel_file.sheet_names)} sheets (must have exactly ONE)")
                     return {
                         'filename': filepath.name,
                         'is_valid': False,
-                        'errors': [f"DRUCK VIOLATION: Multiple sheets found ({len(excel_file.sheet_names)}). Must have exactly ONE sheet."],
+                        'errors': [f"ONE-SHEET VIOLATION: Multiple sheets found ({len(excel_file.sheet_names)}). Must have exactly ONE sheet."],
                         'warnings': [],
                         'quality_score': 0
                     }
@@ -957,7 +957,7 @@ class WestchesterDataValidator:
 
         summary.append("")
         summary.append("## Priority Actions")
-        summary.append("1. **Fix Druck violations** - Ensure all Excel files have exactly ONE sheet")
+        summary.append("1. **Fix one-sheet violations** - Ensure all Excel files have exactly ONE sheet")
         summary.append("2. **Address common errors** - Focus on the most frequent validation issues")
         summary.append("3. **Improve data completeness** - Fill missing values in key columns")
         summary.append("4. **Standardize data formats** - Ensure consistent data types and formats")

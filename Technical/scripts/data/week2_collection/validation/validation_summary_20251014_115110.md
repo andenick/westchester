@@ -42,7 +42,7 @@ Generated: 2025-10-14 11:51:10
 ❌ **Data quality needs significant improvement.** Review failed files and address validation issues.
 
 ## Priority Actions
-1. **Fix Druck violations** - Ensure all Excel files have exactly ONE sheet
+1. **Fix data-format violations** - Ensure all Excel files have exactly ONE sheet
 2. **Address common errors** - Focus on the most frequent validation issues
 3. **Improve data completeness** - Fill missing values in key columns
 4. **Standardize data formats** - Ensure consistent data types and formats

@@ -26,7 +26,7 @@ A comprehensive data platform providing demographic, economic, transit, and geog
 
 ### For Data Users
 1. **Navigate to `Data/` directory** for Excel datasets
-   - Each file contains **ONE sheet** (Druck standard for machine readability)
+   - Each file contains **ONE sheet** (one-sheet-per-file convention for machine readability)
    - Files organized by source and theme
    - Machine-readable column names compatible with R, Python, Excel
 
@@ -195,6 +195,6 @@ Please cite original sources as documented in the methodology report:
 
 ---
 
-*This platform follows Druck standards for professional data delivery.*
+*This platform follows machine-readable data standards for professional data delivery.*
 *All Excel files contain ONE sheet per file for maximum compatibility.*
 *Reports generated using LaTeX for publication-quality output.*
