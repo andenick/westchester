@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "Westchester County Data Platform"
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - family-names: Anderson
+    given-names: Nicholas
+    email: nickawebbox@gmail.com
+    affiliation: "The New School for Social Research"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"  # Nick to fill
+repository-code: "https://github.com/andenick/westchester"
+abstract: >-
+  A full-stack web application for Westchester County, NY open data: demographic
+  analysis, sidewalk infrastructure planning, transit accessibility, property-tax
+  exploration, and interactive mapping. It combines county GIS, US Census/ACS,
+  MTA/Metro-North, municipal budget, and USDA SNAP data into interactive
+  dashboards for municipal planners, researchers, and residents. React frontend
+  with a FastAPI backend.
+keywords:
+  - civic-data
+  - open-data
+  - westchester
+  - data-platform
+  - react
+  - fastapi
+# version:        # no tagged release; Nick to fill
+# date-released:  # no tagged release; Nick to fill
+license: MIT
