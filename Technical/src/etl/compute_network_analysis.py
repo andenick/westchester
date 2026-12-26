@@ -37,6 +37,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -99,7 +100,7 @@ def build_graph_from_lines(lines, snap_tol: float = SNAP_TOL_FT) -> nx.Graph:
         coords = list(line.coords)
         if len(coords) < 2:
             continue
-        (x0, y0), (x1, y1) = coords[0], coords[-1]
+        (x0, y0), (x1, y1) = coords[0][:2], coords[-1][:2]
         u = _node_key(x0, y0, snap_tol)
         v = _node_key(x1, y1, snap_tol)
         length = float(line.length)
@@ -135,9 +136,9 @@ def compute_islands(g: nx.Graph) -> tuple[dict, dict]:
     comp_lengths = []
     for nodes in comps:
         sub = g.subgraph(nodes)
-        total = sum(d["length"] for _, _, d in sub.edges(data=True))
+        total = math.fsum(d["length"] for _, _, d in sub.edges(data=True))
         comp_lengths.append((total, nodes))
-    comp_lengths.sort(key=lambda t: t[0], reverse=True)
+    comp_lengths.sort(key=lambda t: (-t[0], min(t[1])))
 
     edge_island: dict = {}
     island_len: dict = {}
@@ -159,11 +160,17 @@ def gap_rate_in_buffer(lengths, coverage_types):
     that fall inside a buffer. Returns a float in [0, 1], or ``None`` if there are
     no segments (undefined, not a divide-by-zero).
     """
-    total = float(sum(lengths))
-    if total <= 0:
-        return None
-    gap = float(sum(l for l, c in zip(lengths, coverage_types) if c == "none"))
-    return gap / total
+    total = gap = 0.0
+    for value, label in zip(lengths, coverage_types, strict=True):
+        length = float(value)
+        if not math.isfinite(length) or length < 0:
+            raise ValueError("Road length must be finite and non-negative")
+        if label not in {"none", "one_side", "both_sides"}:
+            raise ValueError("Unknown coverage type")
+        total += length
+        if label == "none":
+            gap += length
+    return gap / total if total else None
 
 
 def _hull_area(nodes) -> float:
@@ -278,7 +285,8 @@ def build_islands_geojson(sw_graph: nx.Graph) -> tuple[gpd.GeoDataFrame, dict]:
         rows.append({"island_id": int(island_id),
                      "island_miles": round(miles, 4),
                      "geometry": geom})
-    gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs=FEET_CRS).to_crs("EPSG:4326")
+    cols = ['island_id', 'island_miles', 'geometry']
+    gdf = gpd.GeoDataFrame(rows, columns=cols, geometry="geometry", crs=FEET_CRS).to_crs("EPSG:4326")
 
     total_miles = sum(island_len.values()) / FT_PER_MILE
     largest_miles = (max(island_len.values()) / FT_PER_MILE) if island_len else 0.0
@@ -341,7 +349,8 @@ def build_walksheds_geojson(stations_4326: gpd.GeoDataFrame,
             "geometry": hull_ft,
         })
 
-    gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs=FEET_CRS).to_crs("EPSG:4326")
+    cols = ['station', 'sidewalk_score', 'n_sidewalk_nodes', 'n_street_nodes', 'geometry']
+    gdf = gpd.GeoDataFrame(rows, columns=cols, geometry="geometry", crs=FEET_CRS).to_crs("EPSG:4326")
     valid = [s for s in scores if s is not None]
     report = {
         "n_stations": len(rows),
@@ -359,12 +368,18 @@ def build_gap_rates(sidewalk_v6_ft: gpd.GeoDataFrame,
     Segment membership is by centroid-within-buffer. Returns a JSON-able dict
     with per-type aggregate gap rates + a per-destination list for the frontend.
     """
-    seg = sidewalk_v6_ft.copy()
-    seg["_centroid"] = seg.geometry.centroid
-    seg_cent = gpd.GeoSeries(seg["_centroid"], crs=FEET_CRS)
-    lengths = seg["road_length_ft"].to_numpy(dtype=float)
-    coverage = seg["coverage_type"].to_numpy()
-    # Build a spatial index over centroids for fast buffer queries.
+    # Precompute centroid coordinates once. Spatial index hits are positions,
+    # including when the GeoDataFrame has non-contiguous row labels.
+    seg_cent = sidewalk_v6_ft.geometry.centroid
+    xs = seg_cent.x.to_numpy()
+    ys = seg_cent.y.to_numpy()
+    lengths = sidewalk_v6_ft["road_length_ft"].to_numpy(dtype=float)
+    labels = sidewalk_v6_ft["coverage_type"]
+    if not np.isfinite(lengths).all() or (lengths < 0).any():
+        raise ValueError("Road lengths must be finite and non-negative")
+    if not labels.isin(["none", "one_side", "both_sides"]).all():
+        raise ValueError("Unknown coverage type")
+    uncovered = labels.eq("none").to_numpy(dtype=bool)
     sindex = seg_cent.sindex
 
     radii = {"quarter_mile": 0.25 * FT_PER_MILE, "half_mile": 0.5 * FT_PER_MILE}
@@ -389,20 +404,15 @@ def build_gap_rates(sidewalk_v6_ft: gpd.GeoDataFrame,
                     rec[f"gap_rate_{r_name}"] = None
                     continue
                 cand = np.asarray(cand)
-                cx = np.asarray([seg_cent.iloc[i].x for i in cand])
-                cy = np.asarray([seg_cent.iloc[i].y for i in cand])
-                d2 = (cx - pt.x) ** 2 + (cy - pt.y) ** 2
+                d2 = (xs[cand] - pt.x) ** 2 + (ys[cand] - pt.y) ** 2
                 within = cand[d2 <= r_ft ** 2]
-                if len(within) == 0:
-                    rec[f"gap_rate_{r_name}"] = None
-                    continue
                 w_len = lengths[within]
-                w_cov = coverage[within]
-                rate = gap_rate_in_buffer(list(w_len), list(w_cov))
+                total = float(w_len.sum())
+                gap = float(w_len[uncovered[within]].sum())
+                rate = gap / total if total else None
                 rec[f"gap_rate_{r_name}"] = round(rate, 4) if rate is not None else None
-                gap = float(w_len[w_cov == "none"].sum())
                 agg[r_name]["gap_ft"] += gap
-                agg[r_name]["total_ft"] += float(w_len.sum())
+                agg[r_name]["total_ft"] += total
                 if rate is not None:
                     agg[r_name]["rates"].append(rate)
             per_dest.append(rec)
