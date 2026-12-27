@@ -334,10 +334,12 @@ def build_walksheds_geojson(stations_4326: gpd.GeoDataFrame,
 
         # Sidewalk walkshed polygon (convex hull). Fall back to the station point
         # buffered slightly so the feature is always valid geometry.
-        if len(sw_nodes) >= 3:
-            hull_ft = MultiPoint([Point(x, y) for x, y in sw_nodes]).convex_hull
-        elif sw_nodes:
-            hull_ft = MultiPoint([Point(x, y) for x, y in sw_nodes]).buffer(50.0)
+        if sw_nodes:
+            points = MultiPoint([Point(x, y) for x, y in sw_nodes])
+            hull_ft = points.convex_hull
+            # Any number of collinear nodes yields a line, not an area.
+            if hull_ft.geom_type != "Polygon":
+                hull_ft = hull_ft.buffer(50.0) if len(sw_nodes) >= 3 else points.buffer(50.0)
         else:
             hull_ft = stations_ft.geometry.iloc[i].buffer(50.0)
 
